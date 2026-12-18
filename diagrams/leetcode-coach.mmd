@@ -1,0 +1,11 @@
+flowchart TD
+    A[Developer] --> B[Telegram chat]
+    B --> C[Telegram Bot]
+    C --> D[Spring Boot backend]
+    D --> E[AI integration layer]
+    E --> F[LLM]
+    F --> E
+    E --> D
+    D --> C
+    C --> B
+    B --> A

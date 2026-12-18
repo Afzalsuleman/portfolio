@@ -1,0 +1,7 @@
+flowchart TD
+    A[Authenticated user] --> B[Authorization layer]
+    B --> C{Role / permissions}
+    C -->|SuperAdmin| D[Platform-level administrative capabilities]
+    C -->|Tenant role| E[Access within resolved tenant context]
+    D --> F[Administrative operations]
+    E --> G[Tenant-scoped operations]

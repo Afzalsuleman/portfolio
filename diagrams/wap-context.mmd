@@ -1,0 +1,9 @@
+flowchart TD
+    A[Workforce user] --> B[Workforce Access Portal]
+    B --> C[Unified Authentication Gateway]
+    C --> D[Configured authentication flow]
+    D --> E[Identity or authentication provider]
+    E --> F[Authentication result]
+    F --> C
+    C --> G[JWT-based authenticated access]
+    B -. broader platform event-driven context .-> H[Kafka]

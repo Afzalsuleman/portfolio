@@ -1,0 +1,8 @@
+flowchart TD
+    A[Spring Boot application] --> B[Tenant resolution and routing]
+    B --> C[Tenant A datasource]
+    B --> D[Tenant B datasource]
+    B --> E[Tenant C datasource]
+    C --> F[(Tenant A MySQL database)]
+    D --> G[(Tenant B MySQL database)]
+    E --> H[(Tenant C MySQL database)]

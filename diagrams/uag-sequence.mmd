@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant U as Workforce User / Client
+    participant G as Unified Authentication Gateway
+    participant C as Tenant Configuration
+    participant P as Configured Identity Provider
+    participant R as Redis
+    participant A as Protected Application
+
+    U->>G: Authentication request
+    G->>C: Resolve tenant-specific configuration
+    C-->>G: Authentication configuration
+    G->>P: Execute configured authentication flow
+    P-->>G: Authentication result
+    G-->>U: JWT after successful authentication
+    U->>A: Request with JWT
+    A->>G: Validate / authenticate request (conceptual)
+    G->>R: Check logout blacklist (where applicable)
+    R-->>G: Blacklist lookup result
+    G-->>A: Authentication decision (conceptual)
