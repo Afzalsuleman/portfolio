@@ -16,7 +16,7 @@ export const heroConfig = {
   // Headline + subheadline
   headline: 'I build and operate backend systems for real workforces.',
   subheadline:
-    'Backend engineer with 4+ years building production Java and Spring Boot systems: integrations, authentication, databases, and event-driven services. At Thoughtworks I own the Unified Authentication Gateway inside a multi-market workforce platform for Coupang India.',
+    'Backend engineer with 4+ years building production Java and Spring Boot systems: integrations, authentication, databases, and event-driven services. I own the Unified Authentication Gateway inside a multi-market workforce platform.',
 
   // Skills (names used by the AI assistant prompt + hero stack line)
   skills: [

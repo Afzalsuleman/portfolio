@@ -127,6 +127,7 @@ export default async function ProjectCaseStudyPage({
                           <h3 className="text-lg font-semibold group-hover:text-primary">
                             {project.frontmatter.title}
                           </h3>
+                          {project.frontmatter.status && (
                           <div className="text-xs">
                             <div
                               className={`inline-block rounded px-2 py-1 text-xs font-medium ${
@@ -143,6 +144,7 @@ export default async function ProjectCaseStudyPage({
                                 project.frontmatter.status.slice(1)}
                             </div>
                           </div>
+                          )}
                         </div>
                         <p className="text-sm text-muted-foreground line-clamp-2">
                           {project.frontmatter.description}

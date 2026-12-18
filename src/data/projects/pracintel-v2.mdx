@@ -34,51 +34,21 @@ A database-per-tenant design gives each tenant a separate database boundary, but
 
 ## Request and tenant routing
 
-Known design elements: a `TenantInterceptor` resolves the tenant, a `ThreadLocal` holds tenant context during the request, and that context selects the tenant's database.
+Known design elements: a **TenantInterceptor** resolves the tenant, a **ThreadLocal** holds tenant context during the request, and that context selects the tenant's database.
 
-<Mermaid
-  caption="Conceptual flow of the architectural intent, not a verified execution path."
-  chart={`flowchart TD
-    A[Incoming API request] --> B[TenantInterceptor]
-    B --> C[Resolve tenant identity]
-    C --> D[Set tenant context in ThreadLocal]
-    D --> E[Backend service]
-    E --> F[Database routing]
-    F --> G[Select tenant datasource]
-    G --> H[HikariCP connection pool]
-    H --> I[MySQL tenant database]
-    I --> J[Return result]
-    J --> K[Clear request tenant context]`}
-/>
+<Diagram id="pracintel-resolution" />
+
+<Diagram id="pracintel-routing" />
 
 ## Database-per-tenant architecture
 
-<Mermaid
-  caption="Tenant labels are illustrative. They are not customer names or a confirmed tenant count."
-  chart={`flowchart TD
-    A[Spring Boot application] --> B[Tenant resolution and routing]
-    B --> C[Tenant A datasource]
-    B --> D[Tenant B datasource]
-    B --> E[Tenant C datasource]
-    C --> F[(Tenant A MySQL database)]
-    D --> G[(Tenant B MySQL database)]
-    E --> H[(Tenant C MySQL database)]`}
-/>
+<Diagram id="pracintel-tenancy" />
 
 ## Administration and authorization
 
 SuperAdmin functionality and role-based access control are part of the design. Platform-level administration is kept separate from tenant-scoped access.
 
-<Mermaid
-  caption="The SuperAdmin and RBAC concepts, not a complete permission matrix."
-  chart={`flowchart TD
-    A[Authenticated user] --> B[Authorization layer]
-    B --> C{Role / permissions}
-    C -->|SuperAdmin| D[Platform-level administrative capabilities]
-    C -->|Tenant role| E[Access within resolved tenant context]
-    D --> F[Administrative operations]
-    E --> G[Tenant-scoped operations]`}
-/>
+<Diagram id="pracintel-admin" />
 
 ## Stack
 

@@ -34,7 +34,9 @@ export function ProjectContent({ frontmatter, content }: ProjectContentProps) {
       ? { label: 'Completed', className: 'stamp-paid' }
       : status === 'in-progress'
         ? { label: 'In progress', className: 'stamp-pending' }
-        : { label: 'Archived', className: 'text-muted-foreground' };
+        : status === 'archived'
+          ? { label: 'Archived', className: 'text-muted-foreground' }
+          : null;
 
   const meta = [
     { label: 'Timeline', value: timeline },
@@ -46,9 +48,11 @@ export function ProjectContent({ frontmatter, content }: ProjectContentProps) {
     <article className="mx-auto max-w-4xl">
       <header className="mb-12">
         <div className="flex flex-wrap items-center gap-3">
-          <span className={`stamp ${statusStamp.className}`}>
-            {statusStamp.label}
-          </span>
+          {statusStamp && (
+            <span className={`stamp ${statusStamp.className}`}>
+              {statusStamp.label}
+            </span>
+          )}
           {category && (
             <span className="font-narrow text-muted-foreground text-sm font-semibold">
               {category}

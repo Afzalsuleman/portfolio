@@ -90,7 +90,7 @@ export const stages: Stage[] = [
 
 export const titleBlock = [
   { label: 'Drawn by', value: 'Afzal Sulemani' },
-  { label: 'Role', value: 'Consultant Developer' },
-  { label: 'Employer', value: 'Thoughtworks' },
+  { label: 'Role', value: 'Backend Engineer' },
+  { label: 'Module', value: 'Authentication gateway' },
   { label: 'Location', value: '[Add location]' },
 ];

@@ -7,10 +7,9 @@ technologies: ['Java', 'Spring Boot', 'JWT', 'Redis', 'Okta', 'Grafana']
 github: ''
 live: ''
 image: ''
-timeline: 'Thoughtworks engagement, Aug 2025 – Present'
+timeline: '[Add timeline]'
 role: 'Backend developer and module owner'
 team: '[Add team size]'
-status: 'in-progress'
 featured: true
 confidential: true
 challenges:
@@ -26,7 +25,7 @@ isPublished: true
 
 ## Context
 
-The Unified Authentication Gateway (UAG) is a standalone authentication module developed inside the Workforce Access Portal (WAP) codebase, a client platform delivered through Thoughtworks. It gives a workforce platform a common authentication layer across tenants, markets, workforce categories, user identifiers, and authentication providers.
+The Unified Authentication Gateway (UAG) is a standalone authentication module developed inside the Workforce Access Portal (WAP) codebase, a production workforce platform. It gives a workforce platform a common authentication layer across tenants, markets, workforce categories, user identifiers, and authentication providers.
 
 I developed and owned the UAG module. I did not build the whole WAP platform: see the [Workforce Access Portal](/projects/workforce-access-portal) page for the broader product context.
 
@@ -48,68 +47,17 @@ Integrations are described as work the gateway supports. They do not all share o
 
 ## Architecture
 
-<Mermaid
-  caption="Conceptual architecture: responsibilities and relationships at a high level, not a source-derived component diagram."
-  chart={`flowchart TD
-    A[Workforce client / WAP] --> B[Unified Authentication Gateway]
-    B --> C[Tenant configuration]
-    B --> D[Identifier handling]
-    D --> E[Phone number]
-    D --> F[Email address]
-    D --> G[Custom identifier]
-    B --> H[Configured authentication integration]
-    H --> I[SMS]
-    H --> J[Email]
-    H --> K[Okta]
-    H --> L[WMS]
-    H --> M[Physical card swipe]
-    H --> N[Authentication result]
-    N --> B
-    B --> O[JWT-based authentication]
-    O --> P[Authenticated access]
-    B --> Q[Redis logout blacklist]
-    B --> R[Grafana monitoring]`}
-/>
+<Diagram id="uag-architecture" />
 
 ## Authentication flow
 
-<Mermaid
-  caption="Conceptual sequence. Endpoint order, validation placement, and provider callbacks are intentionally high level."
-  chart={`sequenceDiagram
-    participant U as Workforce user / client
-    participant G as Unified Authentication Gateway
-    participant C as Tenant configuration
-    participant P as Configured identity provider
-    participant R as Redis
-    participant A as Protected application
-
-    U->>G: Authentication request
-    G->>C: Resolve tenant-specific configuration
-    C-->>G: Authentication configuration
-    G->>P: Execute configured authentication flow
-    P-->>G: Authentication result
-    G-->>U: JWT after successful authentication
-    U->>A: Request with JWT
-    A->>G: Validate request (conceptual)
-    G->>R: Check logout blacklist
-    R-->>G: Lookup result
-    G-->>A: Authentication decision (conceptual)`}
-/>
+<Diagram id="uag-sequence" />
 
 ## Logout and token invalidation
 
 JWT keeps authentication stateless, so logout needs a separate mechanism. Redis holds a blacklist: a logged-out token is added to it, and later authentication checks reject any blacklisted token.
 
-<Mermaid
-  caption="Conceptual logout flow. Key format, expiry, and validation placement are not described here."
-  chart={`flowchart TD
-    A[User initiates logout] --> B[Logout handling]
-    B --> C[Token added to Redis blacklist]
-    C --> D[Subsequent authentication checks]
-    D --> E{Token blacklisted?}
-    E -->|Yes| F[Reject token]
-    E -->|No| G[Continue normal token validation]`}
-/>
+<Diagram id="uag-logout" />
 
 ## Key decisions
 

@@ -32,7 +32,8 @@ export interface ProjectCaseStudyFrontmatter {
   timeline: string;
   role: string;
   team?: string;
-  status: 'completed' | 'in-progress' | 'archived';
+  /** Omit when the status is not confirmed; no stamp is shown. */
+  status?: 'completed' | 'in-progress' | 'archived';
   featured: boolean;
   confidential?: boolean;
   challenges?: string[];
