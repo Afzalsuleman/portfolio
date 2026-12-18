@@ -1,42 +1,186 @@
-import { notFound } from "next/navigation";
-import { Chip, Section } from "@/components/Shell";
-import { clientName, getProject, projects } from "@/data/projects";
+import Container from '@/components/common/Container';
+import { ProjectContent } from '@/components/projects/ProjectContent';
+import { ProjectNavigation } from '@/components/projects/ProjectNavigation';
+import ArrowLeft from '@/components/svgs/ArrowLeft';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { siteConfig } from '@/config/Meta';
+import {
+  getProjectCaseStudyBySlug,
+  getProjectNavigation,
+  getPublishedProjectCaseStudies,
+  getRelatedProjectCaseStudies,
+} from '@/lib/project';
+import { Metadata } from 'next';
+import { Link } from 'next-view-transitions';
+import { notFound } from 'next/navigation';
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+interface ProjectCaseStudyPageProps {
+  params: Promise<{
+    slug: string;
+  }>;
 }
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+// Generate static paths for published project case studies only
+export async function generateStaticParams() {
+  const caseStudies = getPublishedProjectCaseStudies();
+
+  return caseStudies.map(({ slug }) => ({
+    slug,
+  }));
+}
+
+// Generate metadata for each project case study
+export async function generateMetadata({
+  params,
+}: ProjectCaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProject(slug);
-  if (!p) notFound();
-  const List = ({ items }: { items: string[] }) => (
-    <ul className="list-disc space-y-2 pl-5 text-muted">{items.map((i) => <li key={i}>{i}</li>)}</ul>
-  );
+  const caseStudy = await getProjectCaseStudyBySlug(slug);
+
+  if (!caseStudy || !caseStudy.frontmatter.isPublished) {
+    return {
+      title: 'Project Not Found',
+    };
+  }
+
+  const { title, description, image } = caseStudy.frontmatter;
+  const ogImage = image || siteConfig.ogImage;
+  const url = `${siteConfig.url}/projects/${slug}`;
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: `${title} - Project Case Study`,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: `${title} - Project Case Study`,
+      description,
+      url,
+      siteName: siteConfig.title,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} - Project Case Study`,
+      description,
+      images: [ogImage],
+    },
+  };
+}
+
+export default async function ProjectCaseStudyPage({
+  params,
+}: ProjectCaseStudyPageProps) {
+  const { slug } = await params;
+  const caseStudy = await getProjectCaseStudyBySlug(slug);
+
+  if (!caseStudy || !caseStudy.frontmatter.isPublished) {
+    notFound();
+  }
+
+  const navigation = await getProjectNavigation(slug);
+  const relatedProjects = await getRelatedProjectCaseStudies(slug, 2);
+
   return (
-    <>
-      <section className="mx-auto max-w-4xl px-6 pb-4 pt-16">
-        <p className="font-mono text-xs text-accent">{p.category} · {clientName(p)}</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight">{p.title}</h1>
-        <p className="mt-4 max-w-2xl text-muted">{p.summary}</p>
-        <div className="mt-5 flex flex-wrap gap-2">{p.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
-      </section>
-      <Section n="01" title="Context"><p className="text-muted">{p.context}</p></Section>
-      <Section n="02" title="Problem"><List items={p.problem} /></Section>
-      <Section n="03" title="Architecture">
-        <ol className="grid gap-3 sm:grid-cols-2">
-          {p.architecture.map((s) => (
-            <li key={s.n} className="rounded border border-line p-4">
-              <span className="font-mono text-xs text-accent">{s.n}</span>
-              <p className="font-medium">{s.title}</p>
-              <p className="text-sm text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-      <Section n="04" title="Implementation"><List items={p.implementation} /></Section>
-      <Section n="05" title="Results"><List items={p.results} /></Section>
-      <Section n="06" title="Lessons"><List items={p.lessons} /></Section>
-    </>
+    <Container className="py-16">
+      <div className="space-y-12">
+        {/* Back Button */}
+        <div>
+          <Button variant="ghost" asChild className="group">
+            <Link href="/projects" className="flex items-center space-x-2">
+              <ArrowLeft className="size-4" />
+              <span>Back to Projects</span>
+            </Link>
+          </Button>
+        </div>
+
+        {/* Project Content */}
+        <ProjectContent
+          frontmatter={caseStudy.frontmatter}
+          content={caseStudy.content}
+        />
+
+        {/* Project Navigation */}
+        <ProjectNavigation
+          previous={navigation.previous}
+          next={navigation.next}
+        />
+
+        {/* Related Projects */}
+        {relatedProjects.length > 0 && (
+          <div className="space-y-6">
+            <Separator />
+            <div className="space-y-6">
+              <h2 className="text-2xl font-semibold">Related Projects</h2>
+              <div className="grid gap-6 md:grid-cols-2">
+                {relatedProjects.map((project) => (
+                  <div
+                    key={project.slug}
+                    className="group rounded-lg border bg-card p-6 transition-colors hover:bg-muted/50"
+                  >
+                    <Link href={`/projects/${project.slug}`}>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-lg font-semibold group-hover:text-primary">
+                            {project.frontmatter.title}
+                          </h3>
+                          <div className="text-xs">
+                            <div
+                              className={`inline-block rounded px-2 py-1 text-xs font-medium ${
+                                project.frontmatter.status === 'completed'
+                                  ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
+                                  : project.frontmatter.status === 'in-progress'
+                                    ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
+                                    : 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
+                              }`}
+                            >
+                              {project.frontmatter.status
+                                .charAt(0)
+                                .toUpperCase() +
+                                project.frontmatter.status.slice(1)}
+                            </div>
+                          </div>
+                        </div>
+                        <p className="text-sm text-muted-foreground line-clamp-2">
+                          {project.frontmatter.description}
+                        </p>
+                        <div className="flex flex-wrap gap-1">
+                          {project.frontmatter.technologies
+                            .slice(0, 3)
+                            .map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded bg-muted px-2 py-1 text-xs"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          {project.frontmatter.technologies.length > 3 && (
+                            <span className="rounded bg-muted px-2 py-1 text-xs">
+                              +{project.frontmatter.technologies.length - 3}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Back to Projects CTA */}
+        <div className="text-center">
+          <Separator className="mb-8" />
+          <Button asChild size="lg">
+            <Link href="/projects">View All Projects</Link>
+          </Button>
+        </div>
+      </div>
+    </Container>
   );
 }

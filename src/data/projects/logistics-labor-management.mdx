@@ -1,0 +1,77 @@
+---
+title: 'Logistics & Labor Management Systems'
+category: 'Logistics platform'
+description: 'Event-driven backend services for workforce operations across multiple countries, supporting real-time workforce tracking and task allocation across interconnected platforms.'
+problem: 'Process high-volume real-time operational events reliably, with strict SLAs, across several distributed platforms.'
+technologies: ['Java', 'Spring Boot', 'Kafka', 'AWS', 'PostgreSQL']
+github: ''
+live: ''
+image: ''
+timeline: 'Aug 2025 - Present'
+role: 'Consultant Developer, Thoughtworks'
+team: '[Add team size]'
+status: 'in-progress'
+featured: true
+confidential: true
+challenges:
+  - 'Strict SLAs and scalability requirements on production systems'
+  - 'Consistent data flow between multiple distributed platforms'
+  - '[Add challenge]'
+learnings:
+  - '[Add what you learned]'
+isPublished: true
+---
+
+## Context
+
+I work as a Consultant Developer at Thoughtworks on large-scale Logistics and Labor Management Systems (LMS) for a global e-commerce client, powering operations across Korea, Taiwan, and other regions. The work spans interconnected platforms (FATS, LMS, and ATS) used for workforce planning, tracking, and operational efficiency.
+
+## Problem
+
+- High-volume, real-time logistics and operational events must be processed at scale.
+- Several distributed platforms need a consistent flow of operational data.
+- Critical logistics workflows depend on responsive APIs and database queries.
+- Services run under strict SLAs with global teams contributing.
+
+## Architecture
+
+```text
+Operational events
+      |
+      v
+Kafka topics  -->  Event-driven microservices (Java, Spring Boot)
+                          |
+            +-------------+--------------+
+            v                            v
+ Real-time workforce tracking     Task allocation
+            \                            /
+             +--- FATS · LMS · ATS ------+
+```
+
+[Add: a more precise diagram if you can share one safely.]
+
+## Implementation
+
+**Event-driven services.** Designed and enhanced Kafka-based services to support real-time workforce tracking and task allocation.
+
+**Asynchronous processing.** Used asynchronous messaging and distributed workflows to improve scalability and fault tolerance across services.
+
+**Performance.** Optimized high-volume APIs and database queries to improve responsiveness for critical logistics workflows.
+
+**Integration.** Kept data flowing between FATS, LMS, and ATS so operational data stays consistent across platforms.
+
+## Key Tradeoffs
+
+- [Add tradeoff 1, e.g. why async messaging over synchronous calls]
+- [Add tradeoff 2]
+
+## Results
+
+- Improved responsiveness of critical logistics workflows.
+- Better scalability and fault tolerance across services.
+- [Add measurable numbers you can share: throughput, latency, scale.]
+
+## Lessons
+
+- [Add lesson 1]
+- [Add lesson 2]

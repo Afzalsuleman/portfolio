@@ -1,23 +1,390 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
 
-:root {
-  --bg: #0b0d10;
-  --fg: #e8e9ec;
-  --muted: #8b919c;
-  --line: #232830;
-  --accent: #5eead4;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-fg: var(--fg);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-muted: var(--brand-muted);
+  --color-ink: var(--ink);
+  --color-construct: var(--construct);
+  --color-sheet: var(--sheet);
+  --color-pending: var(--pending);
+  --color-paid: var(--paid);
+  --color-denied: var(--denied);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-::selection { background: var(--accent); color: #000; }
+/*
+ * Workflow schematic design system.
+ * Light = drafting vellum with graphite ink; dark = blueprint.
+ * Claim-state colours (pending / paid / denied) carry meaning — use them only
+ * for state, never as decoration.
+ */
+:root {
+  --radius: 0.2rem;
+
+  --background: #e7e8e3; /* vellum */
+  --sheet: #eeefea; /* raised sheet */
+  --foreground: #1c1f23; /* graphite ink */
+  --ink: #1c1f23;
+  --construct: #8db6cf; /* construction-line blue */
+  --brand: #1f56a5; /* drafting-ink blue */
+  --brand-foreground: #f4f5f1;
+  --brand-muted: rgb(31 86 165 / 9%);
+
+  --pending: #a86d12;
+  --paid: #2c7a4b;
+  --denied: #b0392c;
+
+  --card: #eeefea;
+  --card-foreground: #1c1f23;
+  --popover: #f4f5f1;
+  --popover-foreground: #1c1f23;
+  --primary: #1c1f23;
+  --primary-foreground: #eeefea;
+  --secondary: #dcded8;
+  --secondary-foreground: #1c1f23;
+  --muted: #dcded8;
+  --muted-foreground: #565c63;
+  --accent: #dcded8;
+  --accent-foreground: #1c1f23;
+  --destructive: #b0392c;
+  --border: #c3c7c2;
+  --input: #c3c7c2;
+  --ring: #1f56a5;
+
+  --chart-1: #1f56a5;
+  --chart-2: #2c7a4b;
+  --chart-3: #a86d12;
+  --chart-4: #b0392c;
+  --chart-5: #565c63;
+  --sidebar: #eeefea;
+  --sidebar-foreground: #1c1f23;
+  --sidebar-primary: #1c1f23;
+  --sidebar-primary-foreground: #eeefea;
+  --sidebar-accent: #dcded8;
+  --sidebar-accent-foreground: #1c1f23;
+  --sidebar-border: #c3c7c2;
+  --sidebar-ring: #1f56a5;
+}
+
+.dark {
+  --background: #0e2940; /* blueprint */
+  --sheet: #113150;
+  --foreground: #e6eef5;
+  --ink: #e6eef5;
+  --construct: #3d6a91;
+  --brand: #8fd0ff;
+  --brand-foreground: #0e2940;
+  --brand-muted: rgb(143 208 255 / 12%);
+
+  --pending: #f0bd5e;
+  --paid: #74d6a1;
+  --denied: #ff9483;
+
+  --card: #113150;
+  --card-foreground: #e6eef5;
+  --popover: #113150;
+  --popover-foreground: #e6eef5;
+  --primary: #e6eef5;
+  --primary-foreground: #0e2940;
+  --secondary: #173b5c;
+  --secondary-foreground: #e6eef5;
+  --muted: #173b5c;
+  --muted-foreground: #9db7cc;
+  --accent: #173b5c;
+  --accent-foreground: #e6eef5;
+  --destructive: #ff9483;
+  --border: #2b5377;
+  --input: #2b5377;
+  --ring: #8fd0ff;
+
+  --chart-1: #8fd0ff;
+  --chart-2: #74d6a1;
+  --chart-3: #f0bd5e;
+  --chart-4: #ff9483;
+  --chart-5: #9db7cc;
+  --sidebar: #113150;
+  --sidebar-foreground: #e6eef5;
+  --sidebar-primary: #e6eef5;
+  --sidebar-primary-foreground: #0e2940;
+  --sidebar-accent: #173b5c;
+  --sidebar-accent-foreground: #e6eef5;
+  --sidebar-border: #2b5377;
+  --sidebar-ring: #8fd0ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: 106.25%; /* 17px body */
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    line-height: 1.6;
+    /* Drafting grid: fine 8px construction lines with a stronger 64px major grid */
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--construct) 16%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--construct) 16%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--construct) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--construct) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size:
+      64px 64px,
+      64px 64px,
+      8px 8px,
+      8px 8px;
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-foreground);
+  }
+}
+
+/* Archivo's width axis is part of the design: wide for display, narrow for labels. */
+.font-wide {
+  font-stretch: 125%;
+}
+.font-narrow {
+  font-stretch: 72%;
+}
+
+.text-secondary {
+  color: var(--muted-foreground);
+}
+
+/* Legacy class names kept so older pages pick up the new typeface. */
+.font-hanken-grotesk,
+.font-hanken-grotesk-italic {
+  font-family: var(--font-sans);
+}
+
+.prose pre {
+  @apply relative;
+}
+
+.prose .group:hover .opacity-0 {
+  @apply opacity-100;
+}
+
+/* Single page-load reveal; no per-section motion. */
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-fade-in-blur {
+  animation: sheetIn 0.4s ease-out both;
+}
+
+/* ---- Shared vocabulary ---- */
+
+/* Small drafting label: condensed, sentence case. */
+.eyebrow {
+  font-stretch: 72%;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted-foreground);
+}
+
+/* Technology tag: plain text with a leader tick, not a pill. */
+.tech-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-stretch: 85%;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.tech-chip::before {
+  content: '';
+  width: 0.45rem;
+  height: 1px;
+  background: var(--construct);
+}
+a.tech-chip:hover {
+  color: var(--foreground);
+}
+
+.metric-value {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+/* Drawing sheet: a raised panel with registration ticks at its corners. */
+.sheet {
+  position: relative;
+  background: var(--sheet);
+  border: 1px solid var(--border);
+}
+.sheet::before,
+.sheet::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ink);
+  pointer-events: none;
+}
+.sheet::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.sheet::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+/* Claim-state stamp */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border: 1.5px solid currentColor;
+  font-stretch: 75%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.stamp-paid {
+  color: var(--paid);
+}
+.stamp-pending {
+  color: var(--pending);
+}
+.stamp-denied {
+  color: var(--denied);
+}
+
+/* Dimension line: a rule with end ticks, used between sections. */
+.section-rule {
+  height: 9px;
+  background:
+    linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) left center / 1.5px 9px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right center / 1.5px 9px no-repeat;
+}
+
+/* Retired decorations from the previous theme: kept as no-ops. */
+.bg-dot-grid,
+.bg-brand-glow {
+  background: none;
+}
+.text-gradient {
+  color: inherit;
+}
+.card-hover {
+  transition: border-color 0.2s ease;
+}
+.card-hover:hover {
+  border-color: var(--ink);
+}
+
+.link-ink {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.link-ink:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-blur {
+    animation: none;
+  }
+}
+
+.schematic-node:focus-visible > rect:first-child {
+  stroke: var(--ring);
+  stroke-width: 3px;
+}
+
+/* Code blocks: Shiki dual themes on the drawing sheet colours. */
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+}
+.prose pre.shiki {
+  background-color: var(--sheet) !important;
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
