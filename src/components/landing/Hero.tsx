@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
         {/* Left: introduction + stack */}
         <div>
-          <p className="font-narrow text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+          <p className="font-narrow text-brand text-sm font-semibold tracking-wide uppercase">
             {kicker}
           </p>
           <h1 className="font-wide mt-3 text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.025em] text-balance">
@@ -43,17 +43,17 @@ export default function Hero() {
           </div>
 
           <div className="mt-8">
-            <p className="font-narrow text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+            <p className="font-narrow text-brand text-xs font-semibold tracking-wide uppercase">
               Tech I work with
             </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {skills.map((skill) => (
                 <li key={skill.name}>
                   <a
                     href={skill.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border-border hover:bg-sheet inline-block border px-3 py-1.5 text-sm transition-colors"
+                    className="border-brand/30 bg-brand-muted hover:border-brand hover:text-brand inline-block border px-2.5 py-1 text-xs font-medium transition-colors"
                   >
                     {skill.name}
                   </a>
@@ -65,7 +65,7 @@ export default function Hero() {
 
         {/* Right: outcomes */}
         <aside className="sheet flex flex-col p-6" aria-label="Outcomes">
-          <p className="font-narrow text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+          <p className="font-narrow text-brand text-xs font-semibold tracking-wide uppercase">
             {outcomesConfig.kicker}
           </p>
           <h2 className="font-wide mt-2 text-2xl leading-tight font-semibold tracking-tight text-balance">
@@ -75,7 +75,7 @@ export default function Hero() {
           <dl className="mt-5 grid grid-cols-2 gap-px">
             {outcomesConfig.stats.map((stat) => (
               <div key={stat.label} className="border-border border p-3">
-                <dt className="font-wide text-2xl font-semibold">
+                <dt className="font-wide text-brand text-2xl font-semibold">
                   {stat.value}
                 </dt>
                 <dd className="text-muted-foreground mt-1 text-xs leading-snug">
@@ -88,7 +88,7 @@ export default function Hero() {
           <div className="mt-5 space-y-4">
             {outcomesConfig.blocks.map((block) => (
               <div key={block.title}>
-                <p className="font-semibold">{block.title}</p>
+                <p className="text-brand font-semibold">{block.title}</p>
                 <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
                   {block.text}
                 </p>

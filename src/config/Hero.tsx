@@ -27,7 +27,10 @@ export const heroConfig = {
     { name: 'AWS (EC2 · S3 · CloudFront)', href: 'https://aws.amazon.com/' },
     { name: 'PostgreSQL', href: 'https://www.postgresql.org/' },
     { name: 'Docker / Jenkins', href: 'https://www.docker.com/' },
-    { name: 'Python', href: 'https://www.python.org/' },
+    { name: 'Python / FastAPI', href: 'https://fastapi.tiangolo.com/' },
+    { name: 'TypeScript', href: 'https://www.typescriptlang.org/' },
+    { name: 'React / Next.js', href: 'https://nextjs.org/' },
+    { name: 'Node.js', href: 'https://nodejs.org/' },
   ],
 
   // Buttons Configuration (3 CTAs)
