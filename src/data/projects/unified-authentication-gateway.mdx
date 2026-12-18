@@ -1,0 +1,132 @@
+---
+title: 'Designing a Multi-Tenant, Pluggable Authentication Gateway for Workforce Operations'
+category: 'Production backend module'
+description: 'The Unified Authentication Gateway (UAG): a standalone, configuration-driven authentication module inside a multi-market workforce platform, supporting different tenants, identifiers, and identity providers without per-tenant hardcoding.'
+problem: 'Different markets and business entities have different identity requirements. Without a common abstraction, every new tenant or provider means duplicated code and tightly coupled provider logic.'
+technologies: ['Java', 'Spring Boot', 'JWT', 'Redis', 'Okta', 'Grafana']
+github: ''
+live: ''
+image: ''
+timeline: 'Thoughtworks engagement, Aug 2025 – Present'
+role: 'Backend developer and module owner'
+team: '[Add team size]'
+status: 'in-progress'
+featured: true
+confidential: true
+challenges:
+  - 'Supporting multiple tenants without duplicating authentication implementations'
+  - 'Accommodating phone, email, and custom identifiers'
+  - 'Integrating different identity providers and mechanisms'
+  - 'Keeping shared logic reusable while allowing tenant-specific configuration'
+  - 'Supporting a multi-market rollout with operational visibility'
+learnings:
+  - '[Add what you learned from owning this module]'
+isPublished: true
+---
+
+## Context
+
+The Unified Authentication Gateway (UAG) is a standalone authentication module developed inside the Workforce Access Portal (WAP) codebase, a client platform delivered through Thoughtworks. It gives a workforce platform a common authentication layer across tenants, markets, workforce categories, user identifiers, and authentication providers.
+
+I developed and owned the UAG module. I did not build the whole WAP platform: see the [Workforce Access Portal](/projects/workforce-access-portal) page for the broader product context.
+
+## Problem
+
+Users in different markets may be identified by a phone number, an email address, or a custom identifier, and authenticated through different providers or mechanisms. A rigid, per-tenant implementation would mean duplicated logic and growing maintenance cost for every new tenant or integration.
+
+## What I owned
+
+- Developing the UAG backend module with Java and Spring Boot.
+- Reusable authentication functionality whose tenant-specific behaviour is controlled by configuration.
+- Support for phone number, email address, and custom identifiers.
+- Integrations with SMS, email, Okta, WMS, and physical card-swipe flows.
+- JWT-based stateless authentication, with a Redis-backed logout blacklist.
+- Grafana dashboards for authentication and onboarding visibility.
+- Rollout support: I contributed directly to three markets within a broader six-market gateway migration.
+
+Integrations are described as work the gateway supports. They do not all share one protocol or flow.
+
+## Architecture
+
+<Mermaid
+  caption="Conceptual architecture: responsibilities and relationships at a high level, not a source-derived component diagram."
+  chart={`flowchart TD
+    A[Workforce client / WAP] --> B[Unified Authentication Gateway]
+    B --> C[Tenant configuration]
+    B --> D[Identifier handling]
+    D --> E[Phone number]
+    D --> F[Email address]
+    D --> G[Custom identifier]
+    B --> H[Configured authentication integration]
+    H --> I[SMS]
+    H --> J[Email]
+    H --> K[Okta]
+    H --> L[WMS]
+    H --> M[Physical card swipe]
+    H --> N[Authentication result]
+    N --> B
+    B --> O[JWT-based authentication]
+    O --> P[Authenticated access]
+    B --> Q[Redis logout blacklist]
+    B --> R[Grafana monitoring]`}
+/>
+
+## Authentication flow
+
+<Mermaid
+  caption="Conceptual sequence. Endpoint order, validation placement, and provider callbacks are intentionally high level."
+  chart={`sequenceDiagram
+    participant U as Workforce user / client
+    participant G as Unified Authentication Gateway
+    participant C as Tenant configuration
+    participant P as Configured identity provider
+    participant R as Redis
+    participant A as Protected application
+
+    U->>G: Authentication request
+    G->>C: Resolve tenant-specific configuration
+    C-->>G: Authentication configuration
+    G->>P: Execute configured authentication flow
+    P-->>G: Authentication result
+    G-->>U: JWT after successful authentication
+    U->>A: Request with JWT
+    A->>G: Validate request (conceptual)
+    G->>R: Check logout blacklist
+    R-->>G: Lookup result
+    G-->>A: Authentication decision (conceptual)`}
+/>
+
+## Logout and token invalidation
+
+JWT keeps authentication stateless, so logout needs a separate mechanism. Redis holds a blacklist: a logged-out token is added to it, and later authentication checks reject any blacklisted token.
+
+<Mermaid
+  caption="Conceptual logout flow. Key format, expiry, and validation placement are not described here."
+  chart={`flowchart TD
+    A[User initiates logout] --> B[Logout handling]
+    B --> C[Token added to Redis blacklist]
+    C --> D[Subsequent authentication checks]
+    D --> E{Token blacklisted?}
+    E -->|Yes| F[Reject token]
+    E -->|No| G[Continue normal token validation]`}
+/>
+
+## Key decisions
+
+- **Configuration over code.** Tenant differences live in configuration, so adding a tenant does not mean writing a new hardcoded flow.
+- **One abstraction for identifiers.** Phone, email, and custom IDs go through shared logic rather than separate implementations.
+- **Stateless tokens plus a small blacklist.** JWT avoids server-side sessions; Redis covers the logout case.
+- **Observability from the start.** Grafana dashboards give visibility into authentication and onboarding.
+
+## Results
+
+- A common authentication capability supported multiple markets.
+- I directly contributed to three markets within a broader six-market gateway migration.
+- The platform supported a move from paper-based toward digital workforce onboarding.
+
+[Add: any further outcome you can verify and share. A roughly 70% onboarding-digitization figure has been discussed but is deliberately not published until its definition, baseline, and attribution are confirmed.]
+
+## Lessons
+
+- [Add lesson 1]
+- [Add lesson 2]

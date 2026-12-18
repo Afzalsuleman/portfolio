@@ -16,14 +16,14 @@ export const siteConfig = {
   name: heroConfig.name,
   title: `${heroConfig.name} — ${heroConfig.title}`,
   description:
-    'Afzal Sulemani is a Software Engineer building scalable, event-driven distributed systems and backend platforms with Java, Spring Boot, Kafka, and AWS.',
+    'Afzal Sulemani is a backend engineer building production Java and Spring Boot systems: authentication, integrations, multi-tenant architecture, and event-driven services.',
   url: process.env.NEXT_PUBLIC_URL || 'http://localhost:3000',
   ogImage: '/meta/opengraph-image.png', // TODO: add /public/meta/opengraph-image.png
   author: {
     name: about.name,
-    twitter: '@your-handle', // TODO
-    github: 'your-handle', // TODO
-    linkedin: 'your-handle', // TODO
+    twitter: '', // TODO: add if you create an X profile
+    github: 'Afzalsuleman',
+    linkedin: 'afzalsulemani',
     email: 'afzalsulemani9939@gmail.com',
   },
   keywords: [
@@ -169,8 +169,12 @@ export function generateMetadata(pathname: string): Metadata {
       card: pageMeta.twitterCard || 'summary_large_image',
       title: pageMeta.title,
       description: pageMeta.description,
-      site: siteConfig.author.twitter,
-      creator: siteConfig.author.twitter,
+      ...(siteConfig.author.twitter
+        ? {
+            site: siteConfig.author.twitter,
+            creator: siteConfig.author.twitter,
+          }
+        : {}),
       images: [pageMeta.ogImage || siteConfig.ogImage],
     },
     robots: {

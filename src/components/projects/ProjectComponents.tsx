@@ -13,6 +13,7 @@ import Image from 'next/image';
 import React from 'react';
 
 import { CodeCopyButton } from '../blog/CodeCopyButton';
+import { Mermaid } from './Mermaid';
 
 // Technology mapping for dynamic components
 const TechnologyComponents: Record<string, React.ComponentType> = {
@@ -165,6 +166,7 @@ const Learnings = ({ learnings }: { learnings: string[] }) => {
 };
 
 export const ProjectComponents = {
+  Mermaid,
   // Inherit blog components for basic markdown
   img: ({
     src,

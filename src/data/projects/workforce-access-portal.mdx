@@ -1,0 +1,82 @@
+---
+title: 'Workforce Access Portal: Onboarding and Access Across Markets'
+category: 'Production client platform'
+description: 'The product context around UAG: a workforce onboarding and access platform for different worker categories, business entities, and markets, delivered through Thoughtworks.'
+problem: 'A workforce platform spanning several markets and business entities cannot run on one rigid onboarding and identity flow.'
+technologies: ['Java', 'Spring Boot', 'Kafka', 'MySQL', 'Redis', 'JWT', 'Grafana']
+github: ''
+live: ''
+image: ''
+timeline: 'Thoughtworks engagement, Aug 2025 – Present'
+role: 'Consultant Developer (backend-focused contribution)'
+team: '[Add team size]'
+status: 'in-progress'
+featured: true
+confidential: true
+challenges:
+  - 'Different workforce types, entities, and identity mechanisms per market'
+  - 'A single platform that stays configurable rather than forked per market'
+learnings:
+  - '[Add what you learned]'
+isPublished: true
+---
+
+## Context
+
+The Workforce Access Portal (WAP) is a workforce onboarding and access platform used in an operational delivery-workforce setting. It onboards different categories of workers: individual delivery agents, contractors, and on-staff employees. The wider platform has an event-driven architecture, with Kafka part of its technology context.
+
+I worked on the platform as a backend-focused Consultant Developer at Thoughtworks. My strongest contribution is the Unified Authentication Gateway module, covered in its [own case study](/projects/unified-authentication-gateway). I did not build or own the whole platform, and I do not claim ownership of all its Kafka flows.
+
+## Problem
+
+The product had to support different business entities, workforce types, identity mechanisms, and market-specific requirements. That calls for reusable authentication capabilities that accept different identifiers and providers and are configured per market.
+
+## Product context
+
+<Mermaid
+  caption="Conceptual product context. It separates the portal from the UAG contribution and is not a verified end-to-end implementation sequence."
+  chart={`flowchart TD
+    A[Workforce user] --> B[Workforce Access Portal]
+    B --> C[Unified Authentication Gateway]
+    C --> D[Configured authentication flow]
+    D --> E[Identity or authentication provider]
+    E --> F[Authentication result]
+    F --> C
+    C --> G[JWT-based authenticated access]
+    B -. broader platform event-driven context .-> H[Kafka]`}
+/>
+
+## Market rollout
+
+I contributed directly to three markets within a broader six-market gateway migration, working with Korea and Taiwan market configurations and the CLS and CFS business entities.
+
+<Mermaid
+  caption="Summary of known rollout context. It is not a deployment topology, and markets do not map one-to-one to entities."
+  chart={`flowchart TD
+    A[WAP / UAG rollout] --> B[Multiple markets]
+    B --> C[Direct contribution: 3 markets]
+    B --> D[Broader gateway migration: 6 markets]
+    C --> E[Korea and Taiwan market context]
+    E --> F[CLS and CFS business entities]`}
+/>
+
+## My contribution
+
+- Developed and owned the UAG module within the WAP repository.
+- Java and Spring Boot backend work.
+- A configuration-driven, tenant-agnostic approach to authentication.
+- Support for phone, email, and custom identifiers, and integrations with SMS, email, Okta, WMS, and card swipe.
+- Grafana dashboards for authentication and onboarding visibility.
+- A MySQL master-data migration (see the [migration case study](/projects/mysql-master-data-migration)).
+
+## Results
+
+- A common authentication capability across multiple markets.
+- Support for a move from paper-based toward digital workforce onboarding.
+
+[Add: verified, shareable outcomes.]
+
+## Lessons
+
+- [Add lesson 1]
+- [Add lesson 2]

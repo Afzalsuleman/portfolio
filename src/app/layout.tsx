@@ -24,11 +24,10 @@ const personJsonLd = {
   '@type': 'Person',
   name: siteConfig.author.name,
   url: siteConfig.url,
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Backend Engineer',
   sameAs: [
     `https://github.com/${siteConfig.author.github}`,
     `https://linkedin.com/in/${siteConfig.author.linkedin}`,
-    `https://x.com/${siteConfig.author.twitter.replace('@', '')}`,
   ],
 };
 

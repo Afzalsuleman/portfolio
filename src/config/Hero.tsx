@@ -1,31 +1,31 @@
 import Github from '@/components/svgs/Github';
 import LinkedIn from '@/components/svgs/LinkedIn';
 import Mail from '@/components/svgs/Mail';
-import X from '@/components/svgs/X';
 
 // PLACEHOLDERS: search the repo for "your-" and "[Add" to find everything still to fill in.
 export const heroConfig = {
   // Personal Information
   name: 'Afzal Sulemani',
-  title: 'Software Engineer',
+  title: 'Backend Engineer',
   avatar: '/assets/logo.png', // TODO: add /public/assets/logo.png
 
   // Kicker + role line shown above/below the name
   kicker: 'Engineer / Builder / Problem Solver',
-  role: 'Product-Oriented Full-Stack Engineer', // TODO: confirm wording (resume is backend-focused)
+  role: 'Backend Engineer · Java & Distributed Systems',
 
   // Headline + subheadline
-  headline: 'I build and operate event-driven distributed systems.',
+  headline: 'I build and operate backend systems for real workforces.',
   subheadline:
-    'Software Engineer with 4+ years building scalable distributed systems and high-throughput backend platforms with Java, Spring Boot, Kafka, and AWS. Currently a Consultant Developer at Thoughtworks, working on large-scale logistics and labor management systems for Coupang India.',
+    'Backend engineer with 4+ years building production Java and Spring Boot systems: integrations, authentication, databases, and event-driven services. At Thoughtworks I own the Unified Authentication Gateway inside a multi-market workforce platform for Coupang India.',
 
   // Skills (names used by the AI assistant prompt + hero stack line)
   skills: [
     { name: 'Java / Spring Boot', href: 'https://spring.io/projects/spring-boot' },
+    { name: 'JWT / Redis', href: 'https://redis.io/' },
     { name: 'Kafka', href: 'https://kafka.apache.org/' },
     { name: 'Microservices', href: 'https://microservices.io/' },
     { name: 'AWS (EC2 · S3 · CloudFront)', href: 'https://aws.amazon.com/' },
-    { name: 'PostgreSQL', href: 'https://www.postgresql.org/' },
+    { name: 'MySQL / PostgreSQL', href: 'https://www.mysql.com/' },
     { name: 'Docker / Jenkins', href: 'https://www.docker.com/' },
     { name: 'Python / FastAPI', href: 'https://fastapi.tiangolo.com/' },
     { name: 'TypeScript', href: 'https://www.typescriptlang.org/' },
@@ -48,11 +48,11 @@ export const outcomesConfig = {
   blocks: [
     {
       title: 'End-to-end ownership',
-      text: 'From architecture and APIs to CI/CD and AWS: I own services through delivery and into production.',
+      text: 'I own the Unified Authentication Gateway module from design through rollout, including provider integrations and dashboards.',
     },
     {
-      title: 'Built for scale and recovery',
-      text: 'Kafka-based, asynchronous services designed for fault tolerance, strict SLAs, and high-volume real-time events.',
+      title: 'Built for many markets',
+      text: 'Configuration-driven authentication that serves different tenants, identifiers, and providers without per-tenant code.',
     },
   ],
   stats: [
@@ -67,18 +67,13 @@ export const outcomesConfig = {
 // Social Links Configuration
 export const socialLinks = [
   {
-    name: 'X',
-    href: 'https://x.com/your-handle', // TODO: real X/Twitter URL (or delete this entry)
-    icon: <X />,
-  },
-  {
     name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/your-handle', // TODO: real LinkedIn URL (resume handle: AfzalSulemani)
+    href: 'https://www.linkedin.com/in/afzalsulemani/',
     icon: <LinkedIn />,
   },
   {
     name: 'GitHub',
-    href: 'https://github.com/your-handle', // TODO: real GitHub URL (resume handle: afzalsulemani)
+    href: 'https://github.com/Afzalsuleman',
     icon: <Github />,
   },
   {

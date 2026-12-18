@@ -19,14 +19,14 @@ const channels = [
   {
     icon: Linkedin,
     label: 'LinkedIn',
-    value: 'linkedin.com/in/your-handle',
-    href: 'https://www.linkedin.com/in/your-handle/',
+    value: 'linkedin.com/in/afzalsulemani',
+    href: 'https://www.linkedin.com/in/afzalsulemani//',
   },
   {
     icon: Github,
     label: 'GitHub',
-    value: 'github.com/your-handle',
-    href: 'https://github.com/your-handle',
+    value: 'github.com/Afzalsuleman',
+    href: 'https://github.com/Afzalsuleman',
   },
   {
     icon: MapPin,

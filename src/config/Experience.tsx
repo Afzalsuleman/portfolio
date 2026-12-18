@@ -23,16 +23,16 @@ export const experiences: Experience[] = [
     location: '[Add location]',
     image: '', // TODO: add e.g. /company/thoughtworks.png
     description: [
-      'Contributing to large-scale *Logistics and Labor Management Systems (LMS)* powering operations across Korea, Taiwan, and other regions.',
-      'Working on interconnected platforms including *FATS, LMS, and ATS*, supporting workforce planning, tracking, and operational efficiency.',
-      'Developing and optimizing *event-driven microservices* using *Java, Spring Boot, Kafka, and AWS*, processing high-volume real-time logistics and operational event streams.',
-      'Using *asynchronous messaging and distributed workflows* to improve scalability and fault tolerance across services.',
+      'Developed and own the *Unified Authentication Gateway (UAG)*, a configuration-driven, multi-tenant authentication module inside the Workforce Access Portal: phone, email, and custom identifiers; SMS, email, Okta, WMS, and card-swipe integrations; *JWT* with a *Redis* logout blacklist.',
+      'Contributed directly to *3 markets* within a broader *6-market* gateway rollout, and built *Grafana* dashboards for authentication and onboarding visibility.',
+      'Worked on a production *MySQL master-data migration* aimed at zero or minimal downtime.',
+      'Contributing to large-scale logistics and labor management platforms across Korea, Taiwan, and other regions, with *event-driven microservices* on Java, Spring Boot, Kafka, and AWS.',
       'Collaborating with global teams on production-grade systems with *strict SLAs* and scalability requirements.',
     ],
     startDate: 'Aug 2025',
     endDate: 'Present',
     website: 'https://www.thoughtworks.com',
-    technologies: ['Java', 'Spring Boot', 'Kafka', 'AWS', 'PostgreSQL'],
+    technologies: ['Java', 'Spring Boot', 'JWT', 'Redis', 'Kafka', 'MySQL', 'Grafana', 'AWS'],
   },
   {
     isCurrent: false,

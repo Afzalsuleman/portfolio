@@ -20,11 +20,11 @@ const BOX: Record<string, Box> = {
 };
 
 const LAYER_DETAIL: Record<string, string> = {
-  workers: 'Kafka, distributed workflows',
-  aws: 'EC2, S3, CloudFront, Docker',
+  workers: 'Per-tenant behaviour driven by configuration',
+  aws: 'Grafana dashboards',
 };
 
-// The event's happy path, traced once on load.
+// The sign-in happy path, traced once on load.
 const PATH: [number, number][] = [
   [110, 110],
   [330, 110],
@@ -99,7 +99,7 @@ export default function WorkflowSchematic() {
     <figure className="sheet">
       <figcaption className="border-border flex flex-wrap items-baseline justify-between gap-2 border-b px-5 py-3">
         <span className="font-narrow text-sm font-semibold">
-          Fig. 1 — How an operational event moves through the platform
+          Fig. 1 — Conceptual: how a worker authenticates through the gateway
         </span>
         <span className="font-narrow text-muted-foreground text-sm">
           Select a stage to see what I built there
@@ -112,7 +112,7 @@ export default function WorkflowSchematic() {
           viewBox="0 0 1120 400"
           className="h-auto w-full select-none"
           role="group"
-          aria-label="Event pipeline schematic"
+          aria-label="Authentication flow schematic"
         >
           <defs>
             <marker
@@ -194,7 +194,7 @@ export default function WorkflowSchematic() {
             className="fill-muted-foreground text-[14px]"
             style={{ fontStretch: '80%' }}
           >
-            reprocessed asynchronously
+            blacklist checked on later requests
           </text>
 
           {stages.map((stage) => (

@@ -20,9 +20,9 @@ export const expertise: ExpertisePillar[] = [
       'AWS (EC2, S3, CloudFront), Docker, and Jenkins CI/CD pipelines. Cloud-native backends that cut infrastructure cost by 22% with 95% automated deployment reliability.',
   },
   {
-    title: 'Multi-Tenancy & Access Control',
+    title: 'Authentication & Multi-Tenancy',
     description:
-      'Secure multi-tenant architecture with a central tenant Master Service, RBAC, and a Super Admin role for organization-wide governance.',
+      'Configuration-driven, tenant-aware authentication with JWT and a Redis logout blacklist, plus a database-per-tenant SaaS design with RBAC and SuperAdmin access.',
   },
   {
     title: 'Performance & Data',
