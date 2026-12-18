@@ -4,6 +4,9 @@ export interface NavItem {
 }
 
 export const navbarConfig = {
+  mark: 'AS', // initials box in the header
+  wordmark: 'Systems',
+  subtitle: 'Field Notes',
   navItems: [
     { label: 'Work', href: '/projects' },
     { label: 'Experience', href: '/work-experience' },

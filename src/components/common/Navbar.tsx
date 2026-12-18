@@ -15,9 +15,16 @@ export default function Navbar() {
       <nav className="container mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
-          className="shrink-0 text-[1.05rem] font-semibold tracking-tight whitespace-nowrap sm:[font-stretch:125%]"
+          className="inline-flex shrink-0 items-center text-[1.05rem] font-semibold tracking-tight whitespace-nowrap sm:[font-stretch:125%]"
         >
-          Afzal Sulemani
+          <span className="border-foreground mr-2 inline-flex size-8 items-center justify-center border-2 text-xs font-bold tracking-tight">
+            {navbarConfig.mark}
+          </span>
+          <span>{navbarConfig.wordmark}</span>
+          <span className="text-muted-foreground hidden font-normal sm:inline">
+            {' '}
+            / {navbarConfig.subtitle}
+          </span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-6">
           <ul className="flex items-center gap-2.5 text-sm sm:gap-5">
