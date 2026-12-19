@@ -5,14 +5,14 @@ export interface ExpertisePillar {
 
 export const expertise: ExpertisePillar[] = [
   {
-    title: 'Event-Driven Microservices',
+    title: 'AI & Retrieval (RAG)',
     description:
-      'Java and Spring Boot services built around Kafka, processing high-volume real-time event streams with asynchronous messaging and distributed workflows.',
+      'Retrieval-augmented assistants grounded in a client’s own code, architecture and past tickets: similarity matching with match scores, and recommendations that name who solved it before and what to do next. Built to assist engineers, not replace them.',
   },
   {
-    title: 'Distributed Systems',
+    title: 'Event-Driven Microservices & Distributed Systems',
     description:
-      'Scalability and fault tolerance across interconnected platforms, working to strict SLAs with globally distributed teams.',
+      'Java and Spring Boot services built around Kafka, processing high-volume real-time event streams with asynchronous messaging, working to strict SLAs with globally distributed teams.',
   },
   {
     title: 'Cloud & DevOps',
