@@ -5,8 +5,6 @@
 export const diagramCaptions: Record<string, string> = {
   'uag-sequence':
     'Conceptual sequence. Endpoint order, validation placement, and provider callbacks are intentionally high level.',
-  'uag-logout':
-    'Conceptual logout flow. Key format, expiry, and where validation happens are not described here.',
   'wap-context':
     'Conceptual product context. It separates the portal from the gateway contribution and is not a verified end-to-end implementation sequence.',
   'wap-rollout': 'Summary of known rollout context. Not a deployment topology.',

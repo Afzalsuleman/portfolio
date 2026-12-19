@@ -1,7 +1,0 @@
-flowchart TD
-    A[User initiates logout] --> B[Logout handling]
-    B --> C[Token added to Redis-backed blacklist]
-    C --> D[Subsequent authentication checks]
-    D --> E{Token is blacklisted?}
-    E -->|Yes| F[Reject token]
-    E -->|No| G[Continue normal token validation]

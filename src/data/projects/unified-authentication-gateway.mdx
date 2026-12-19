@@ -7,9 +7,9 @@ technologies: ['Java', 'Spring Boot', 'JWT', 'Redis', 'Okta', 'Grafana']
 github: ''
 live: ''
 image: ''
-timeline: '[Add timeline]'
+timeline: 'About 2 months'
 role: 'Backend developer and module owner'
-team: '[Add team size]'
+team: 'Solo'
 featured: true
 confidential: true
 challenges:
@@ -19,7 +19,10 @@ challenges:
   - 'Keeping shared logic reusable while allowing tenant-specific configuration'
   - 'Supporting a multi-market rollout with operational visibility'
 learnings:
-  - '[Add what you learned from owning this module]'
+  - 'Put tenant differences in configuration early; it is far cheaper than untangling per-tenant code later'
+  - 'Treat every identity provider as its own contract behind one interface'
+  - 'Stateless tokens need a deliberate answer for logout and revocation'
+  - 'Operational visibility is part of the feature, not an afterthought'
 isPublished: true
 ---
 
@@ -55,12 +58,6 @@ The whole design on one page. Select any component for what it does.
 
 <Diagram id="uag-sequence" />
 
-## Logout and token invalidation
-
-JWT keeps authentication stateless, so logout needs a separate mechanism. Redis holds a blacklist: a logged-out token is added to it, and later authentication checks reject any blacklisted token.
-
-<Diagram id="uag-logout" />
-
 ## Key decisions
 
 - **Configuration over code.** Tenant differences live in configuration, so adding a tenant does not mean writing a new hardcoded flow.
@@ -74,9 +71,16 @@ JWT keeps authentication stateless, so logout needs a separate mechanism. Redis 
 - I directly contributed to three markets within a broader six-market gateway migration.
 - The platform supported a move from paper-based toward digital workforce onboarding.
 
-[Add: any further outcome you can verify and share. A roughly 70% onboarding-digitization figure has been discussed but is deliberately not published until its definition, baseline, and attribution are confirmed.]
-
 ## Lessons
 
-- [Add lesson 1]
-- [Add lesson 2]
+- **Design the abstraction before the second tenant arrives.** Identifiers, providers and tenant settings each got one seam, so the next market was configuration work, not a rewrite.
+- **Providers differ more than their names suggest.** SMS, email, Okta, WMS and card swipe do not share a protocol, so the gateway keeps the provider-specific part behind a common result.
+- **Stateless is not free.** JWT removes server-side sessions, but logout and revocation need their own mechanism.
+- **Roll out market by market.** Contributing to three markets of a six-market migration showed which assumptions only break in a real market.
+
+## Takeaways
+
+- Owning a module end to end, from design to rollout and monitoring, taught me to think about operability at the start.
+- Keep shared logic generic and push variation into configuration; review that boundary whenever a new requirement arrives.
+- A small, well-chosen piece of shared state (here a Redis blacklist) can solve a problem that stateless design leaves open.
+- Dashboards turn a rollout from guesswork into something you can watch.
