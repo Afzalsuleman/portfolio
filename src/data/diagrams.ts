@@ -14,12 +14,6 @@ export const diagramCaptions: Record<string, string> = {
   'wap-rollout': 'Summary of known rollout context. Not a deployment topology.',
   'mysql-migration':
     'Deliberately generic view of a controlled data migration. It does not describe the actual implementation.',
-  'pracintel-routing':
-    'Conceptual request and tenant-routing flow: the architectural intent, not a verified execution path.',
-  'pracintel-tenancy':
-    'Conceptual database-per-tenant architecture. Tenant labels are illustrative, not customer names or a confirmed tenant count.',
-  'pracintel-admin':
-    'The SuperAdmin and role-based access concepts. Not a complete permission matrix.',
   'leetcode-coach':
     'Broad interaction concept only. Prompt orchestration, model provider, and persistence are not described.',
 };

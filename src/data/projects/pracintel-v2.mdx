@@ -1,9 +1,9 @@
 ---
-title: 'Building a Database-per-Tenant SaaS Backend with Spring Boot, jOOQ and MySQL'
-category: 'Multi-tenant SaaS'
-description: 'PracIntel V2: an independent project exploring a database-per-tenant backend, with tenant resolution per request, datasource routing, connection pooling, and role-based administration.'
-problem: 'Isolate tenant data while keeping application logic maintainable, which raises questions of tenant identification, datasource selection, connection pools, request lifecycle, and admin access.'
-technologies: ['Java', 'Spring Boot', 'jOOQ', 'MySQL', 'HikariCP']
+title: 'A Multi-Tenant B2B Platform: Database per Firm, Four Microservices'
+category: 'Multi-tenant B2B SaaS'
+description: 'PracIntel V2: a B2B application for firms, mostly in the US, that manages the relationships and transactions between a firm and its clients. Each firm gets its own database, resolved per request by a tenant interceptor across four microservices.'
+problem: 'Keep every firm’s data isolated in its own database while four microservices find the right one on every request, without calling the configuration service each time.'
+technologies: ['Java', 'Spring Boot', 'Microservices', 'MySQL', 'Redis', 'jOOQ', 'HikariCP']
 github: ''
 live: ''
 image: ''
@@ -14,11 +14,10 @@ status: 'in-progress'
 featured: true
 confidential: false
 challenges:
-  - 'Resolving tenant identity consistently for every request'
-  - 'Routing database operations to the correct tenant database'
-  - 'Preventing tenant context from leaking between requests or reused threads'
-  - 'Managing datasource and HikariCP pool resources'
-  - 'Separating platform-level admin access from tenant-scoped access'
+  - 'Resolving the tenant on every request, before any service logic runs'
+  - 'Finding the right database without hitting the master service each time'
+  - 'Keeping tenant context from leaking between requests or reused threads'
+  - 'Managing connection pools across many tenant databases'
 learnings:
   - '[Add what you learned]'
 isPublished: true
@@ -26,37 +25,44 @@ isPublished: true
 
 ## Context
 
-PracIntel V2 is an independent SaaS project I use to explore and implement a multi-tenant backend. The design is database-per-tenant: each tenant has its own database, and the tenant resolved for a request decides which database serves it. [Add: product purpose, target users, and current deployment status.]
+PracIntel V2 is an independent project: a B2B application for firms, mostly in the US. It supports the relationships and transactions between a firm and its clients. Because every customer is a firm whose data must stay separate, the platform is multi-tenant, and each firm has its own database. The backend is split into four microservices: master, user, client, and LMS. [Add: current deployment status and what LMS stands for.]
 
 ## Problem
 
-A database-per-tenant design gives each tenant a separate database boundary, but it creates responsibilities: identifying the tenant, selecting the datasource, managing connection pools, handling the request lifecycle, and controlling administrative access.
+With a database per firm, every request has to be tied to a tenant and sent to that tenant's database. Doing that by calling a central configuration service on every request would make that service a bottleneck, so the lookup has to be cheap.
 
-## Request and tenant routing
+## Architecture
 
-Known design elements: a **TenantInterceptor** resolves the tenant, a **ThreadLocal** holds tenant context during the request, and that context selects the tenant's database.
+The diagram is the whole design on one page. Select any component for what it does.
 
-<Diagram id="pracintel-routing" />
+<Architecture id="pracintel" />
 
-## Database-per-tenant architecture
+## How a request flows
 
-<Diagram id="pracintel-tenancy" />
+1. A firm's request reaches the **tenant interceptor** before any service logic runs.
+2. The interceptor checks that the tenant exists.
+3. It needs that tenant's database configuration, so it looks in the **Redis cache** first.
+4. On a cache miss it calls the **master service**, which reads the **master database** and returns the configuration. The result is cached with a **TTL**, so later requests skip this step.
+5. The interceptor sets the configuration on the current request thread (a ThreadLocal tenant context).
+6. The request continues to the **user, client, or LMS service**, which reads and writes the firm's own database.
 
-## Administration and authorization
+## Key decisions
 
-SuperAdmin functionality and role-based access control are part of the design. Platform-level administration is kept separate from tenant-scoped access.
-
-<Diagram id="pracintel-admin" />
+- **Database per tenant.** Each firm's data sits behind its own database boundary, which suits a B2B product where firms expect their data kept apart.
+- **A master service owns configuration.** Where each firm's database lives is held in one place, rather than copied into every service.
+- **A distributed cache in front of it.** Redis with a TTL keeps the master service off the hot path of every request.
+- **Resolve the tenant once, up front.** The interceptor sets the tenant context at the start of the request, so the services themselves do not deal with tenant lookup.
 
 ## Stack
 
-Java, Spring Boot, jOOQ for database access, MySQL, and HikariCP for connection pooling and its configuration.
+Java and Spring Boot microservices, MySQL (one database per firm, plus a master database), Redis for the distributed cache, jOOQ for database access, and HikariCP for connection pooling. The design also includes SuperAdmin functionality and role-based access control.
 
 ## To add
 
-- [Add: how tenant identity is obtained (header, subdomain, token claim, or other).]
-- [Add: how datasources are registered, and whether pools are created eagerly or lazily.]
-- [Add: how tenant databases are provisioned and schema migrations run.]
+- [Add: how the tenant is identified on a request (header, subdomain, token claim, or other), and what happens when no tenant matches.]
+- [Add: the TTL value, and how a changed database configuration reaches the cache.]
+- [Add: how tenant databases are provisioned and how schema migrations run.]
+- [Add: what each of the user, client, and LMS services owns.]
 
 ## Results
 

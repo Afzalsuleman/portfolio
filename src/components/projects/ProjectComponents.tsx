@@ -13,6 +13,7 @@ import Image from 'next/image';
 import React from 'react';
 
 import { CodeCopyButton } from '../blog/CodeCopyButton';
+import { ArchitectureSchematic } from './ArchitectureSchematic';
 import { Diagram } from './Diagram';
 
 // Technology mapping for dynamic components
@@ -167,6 +168,7 @@ const Learnings = ({ learnings }: { learnings: string[] }) => {
 
 export const ProjectComponents = {
   Diagram,
+  Architecture: ArchitectureSchematic,
   // Inherit blog components for basic markdown
   img: ({
     src,
