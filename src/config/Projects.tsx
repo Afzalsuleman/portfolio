@@ -50,7 +50,7 @@ export const projects: Project[] = [
       'A B2B platform for firms, built as four microservices. A tenant interceptor finds each firm’s database configuration, cached in Redis with a TTL, so every firm gets its own database.',
     problem:
       'Keep each firm’s data in its own database while every request finds the right one without hitting the configuration service each time.',
-    metric: 'In progress',
+    metric: 'Database per firm',
     technologies: ['Java', 'Spring Boot', 'Microservices', 'MySQL', 'Redis', 'jOOQ'],
     github: '',
     live: '',

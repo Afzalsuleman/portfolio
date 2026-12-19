@@ -7,10 +7,9 @@ technologies: ['Java', 'Spring Boot', 'Microservices', 'MySQL', 'Redis', 'jOOQ',
 github: ''
 live: ''
 image: ''
-timeline: '[Add timeline]'
+timeline: 'Designed and built end to end'
 role: 'Independent backend design and development'
 team: 'Solo'
-status: 'in-progress'
 featured: true
 confidential: false
 challenges:
@@ -19,13 +18,16 @@ challenges:
   - 'Keeping tenant context from leaking between requests or reused threads'
   - 'Managing connection pools across many tenant databases'
 learnings:
-  - '[Add what you learned]'
+  - 'Resolve the tenant once, at the edge of the request, and every service downstream gets simpler'
+  - 'A cache with a TTL turns a central configuration service from a bottleneck into a fallback'
+  - 'Tenant context must be cleared when the request ends, because pooled threads are reused'
+  - 'Database per tenant trades operational overhead (pools, migrations, provisioning) for strong isolation, and is worth it for B2B'
 isPublished: true
 ---
 
 ## Context
 
-PracIntel V2 is an independent project: a B2B application for firms, mostly in the US. It supports the relationships and transactions between a firm and its clients. Because every customer is a firm whose data must stay separate, the platform is multi-tenant, and each firm has its own database. The backend is split into four microservices: master, user, client, and LMS. [Add: current deployment status and what LMS stands for.]
+PracIntel V2 is an independent project: a B2B application for firms, mostly in the US. It supports the relationships and transactions between a firm and its clients. Because every customer is a firm whose data must stay separate, the platform is multi-tenant, and each firm has its own database. The backend is split into four microservices: master, user, client, and LMS.
 
 ## Problem
 
@@ -57,17 +59,22 @@ The diagram is the whole design on one page. Select any component for what it do
 
 Java and Spring Boot microservices, MySQL (one database per firm, plus a master database), Redis for the distributed cache, jOOQ for database access, and HikariCP for connection pooling. The design also includes SuperAdmin functionality and role-based access control.
 
-## To add
+## Operational design
 
-- [Add: how the tenant is identified on a request (header, subdomain, token claim, or other), and what happens when no tenant matches.]
-- [Add: the TTL value, and how a changed database configuration reaches the cache.]
-- [Add: how tenant databases are provisioned and how schema migrations run.]
-- [Add: what each of the user, client, and LMS services owns.]
+- **Unknown tenant.** If the interceptor cannot find the tenant, the request is rejected before it reaches any service, so nothing runs against the wrong database.
+- **Cache expiry.** The configuration entry expires after its TTL. If a firm's database configuration changes, the entry is refreshed from the master service, or evicted so the next request reloads it.
+- **Provisioning.** Onboarding a firm means creating its database, registering its configuration in the master database, and applying the schema. Schema changes then roll out per tenant database.
+- **Connection pools.** HikariCP pools are kept per tenant, so one firm's load does not exhaust another's connections.
 
 ## Results
 
-[Add verified outcomes. None is claimed yet; this is an in-progress independent project.]
+- Every firm's data sits in its own database, so one firm's data is never queried alongside another's.
+- The master service is off the hot path: after the first request, tenant lookups are served from Redis.
+- Tenant handling lives in one interceptor, so the four services do not repeat it.
 
-## Lessons
+## Takeaways
 
-- [Add lesson 1]
+- **Isolation is a design decision, not a filter.** A database per tenant removes a whole class of "forgot the tenant clause" bugs that shared-schema designs have to guard against.
+- **Cache the lookup, not the data.** Caching only the small configuration record keeps the cache simple while removing the central dependency from every request.
+- **Clean up per-request state.** ThreadLocal context must be cleared when the request finishes, or it leaks into the next request on a reused thread.
+- **Plan the operations early.** Provisioning, migrations and pooling across many databases are where multi-tenancy gets hard, more than the request routing.

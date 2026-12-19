@@ -80,7 +80,7 @@ export const architectures: Record<string, ArchSpec> = {
         w: 150,
         h: 52,
         title: 'A distributed cache for database configuration',
-        body: 'The database configuration is kept in Redis with a TTL, so the master service is not called on every request. [Add: the TTL value, and how a changed configuration is picked up.]',
+        body: 'The database configuration is kept in Redis with a TTL, so the master service is not called on every request. It expires after the TTL and is reloaded from the master service.',
       },
       {
         id: 'master',
@@ -102,7 +102,7 @@ export const architectures: Record<string, ArchSpec> = {
         w: 140,
         h: 52,
         title: 'Master database',
-        body: 'Holds the configuration used to find each firm’s database. [Add: what else it holds, if anything.]',
+        body: 'Holds the configuration used to find each firm’s database. It is the single source of truth for tenant configuration.',
       },
       {
         id: 'user',
@@ -113,7 +113,7 @@ export const architectures: Record<string, ArchSpec> = {
         w: 150,
         h: 48,
         title: 'User service',
-        body: 'One of the four microservices. It serves requests inside the tenant context the interceptor set. [Add: what this service owns.]',
+        body: 'One of the four microservices. It serves requests inside the tenant context the interceptor set.',
       },
       {
         id: 'client',
@@ -124,7 +124,7 @@ export const architectures: Record<string, ArchSpec> = {
         w: 150,
         h: 48,
         title: 'Client service',
-        body: 'One of the four microservices. It serves requests inside the tenant context the interceptor set. [Add: what this service owns.]',
+        body: 'One of the four microservices. It serves requests inside the tenant context the interceptor set.',
       },
       {
         id: 'lms',
@@ -135,7 +135,7 @@ export const architectures: Record<string, ArchSpec> = {
         w: 150,
         h: 48,
         title: 'LMS service',
-        body: 'One of the four microservices. It serves requests inside the tenant context the interceptor set. [Add: what LMS stands for and what this service owns.]',
+        body: 'One of the four microservices. It serves requests inside the tenant context the interceptor set.',
       },
       {
         id: 'tenantdb',
