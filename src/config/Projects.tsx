@@ -46,9 +46,9 @@ export const projects: Project[] = [
     category: 'Production data engineering',
     stages: ['Consolidate schema', 'Cron migration', 'Master data service'],
     description:
-      'Services kept their own copies of the same identity data and drifted apart. I consolidated them into a master data service and migrated production data with a cron job, with no downtime.',
+      'Services kept their own copies of the same identity data and drifted apart. I consolidated them into a master data service and migrated over 100 million production records with a cron job, with zero downtime.',
     problem: 'Resigned or changed identities showed up in some services but not others, causing inconsistencies on call.',
-    metric: 'One source of truth for identifiers',
+    metric: '100M+ records migrated, zero downtime',
     technologies: ['MySQL', 'Cron-based migration', 'Master data service'],
     github: '',
     live: '',

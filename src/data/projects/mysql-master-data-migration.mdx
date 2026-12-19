@@ -1,7 +1,7 @@
 ---
 title: 'Master Data Migration: One Source of Truth for Identifiers'
 category: 'Production data engineering'
-description: 'Several independent services each kept their own copy of the same identity data and drifted apart. I designed a master data service, consolidated their schemas into it, and migrated production data across with a cron job, with no downtime.'
+description: 'Several independent services each kept their own copy of the same identity data and drifted apart. I designed a master data service, consolidated their schemas into it, and migrated over 100 million production records across with a cron job, with zero downtime.'
 problem: 'Services like LMS, FATS and ATS each held their own identifiers, so data became inconsistent across them, for example a resigned person disappearing from one service but not the others.'
 technologies: ['MySQL', 'Cron-based migration', 'Master data service']
 github: ''
@@ -27,7 +27,7 @@ isPublished: true
 
 ## Context
 
-Several independent services, among them LMS, FATS and ATS, used the same kind of identity data. Each had its own identifiers and its own database. There was no single master data service for identifiers and the core data around them.
+The work was for a large technology company operating in Korea and Taiwan, whose systems had accumulated a very large amount of data. Several independent services, among them LMS, FATS and ATS, used the same kind of identity data. Each had its own identifiers and its own database. There was no single master data service for identifiers and the core data around them.
 
 ## Problem
 
@@ -38,7 +38,7 @@ Because each service held its own copy, the copies drifted. When someone resigne
 I recommended a **master data service** that holds every identifier and its related core data, backed by a new database. It was built in two steps:
 
 1. **Consolidate the schema.** I went through the existing services, took their fields and the relations between them, and merged them into one schema in the new master data database.
-2. **Migrate the data with a cron job.** The job copied production data into the new database, with back-off checks so that production kept running with no downtime.
+2. **Migrate the data with a cron job.** The job copied production data into the new database, with back-off checks so that production kept running with zero downtime. The scale was over 100 million records.
 
 ## Architecture
 
@@ -56,7 +56,8 @@ The whole migration on one page. Select any component for what it does.
 
 - A master data service and database now hold the identifiers and core data in one place.
 - The services' data is consolidated into it, which removes the drift behind the on-call inconsistencies.
-- The migration ran against live production without downtime.
+- Over 100 million records were migrated into the new database.
+- The migration ran against live production with zero downtime.
 
 ## Takeaways
 
