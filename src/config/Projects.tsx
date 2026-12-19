@@ -5,6 +5,25 @@ import { Project } from '@/types/project';
 // Not listed on purpose: "Jarvis Phase 2" (hold until scope and contribution are confirmed).
 export const projects: Project[] = [
   {
+    title: 'On-Call Ticket Assistant (RAG)',
+    category: 'AI-enabled engineering tool',
+    stages: ['Knowledge base', 'Similar-ticket retrieval', 'Grounded recommendation'],
+    description:
+      'A retrieval-augmented assistant for a client’s on-call engineers. It matches each new ticket against their code, past tickets and playbooks, then recommends who to talk to and what to do next.',
+    problem:
+      'On-call engineers lost time diagnosing tickets and finding who had solved the same problem before.',
+    metric: 'Tickets closed ~80% faster (client-reported)',
+    technologies: ['RAG', 'Vector search', 'LLM', 'Knowledge base'],
+    github: '',
+    live: '',
+    link: '',
+    image: '',
+    projectDetailsPageSlug: '/projects/ticket-resolution-assistant',
+    details: true,
+    isWorking: true,
+    confidential: true,
+  },
+  {
     title: 'Unified Authentication Gateway',
     category: 'Production backend module',
     stages: ['Tenant config', 'Identity providers', 'JWT + Redis'],
@@ -58,21 +77,5 @@ export const projects: Project[] = [
     details: true,
     isWorking: true,
     confidential: true,
-  },
-  {
-    title: 'LeetCode AI Coach',
-    category: 'AI-enabled developer tool (independent)',
-    description:
-      'An AI coding coach delivered through a Telegram bot, on a Java and Spring Boot backend.',
-    problem: 'Make coding-problem practice conversational.',
-    metric: 'In progress',
-    technologies: ['Java', 'Spring Boot', 'Gradle', 'Telegram Bot API'],
-    github: '',
-    live: '',
-    link: '',
-    image: '',
-    projectDetailsPageSlug: '/projects/leetcode-ai-coach',
-    details: true,
-    isWorking: true,
   },
 ];

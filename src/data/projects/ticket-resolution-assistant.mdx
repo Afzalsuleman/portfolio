@@ -1,0 +1,68 @@
+---
+title: 'A RAG Assistant That Triages Support Tickets for On-Call Engineers'
+category: 'AI-enabled engineering tool'
+description: 'A retrieval-augmented assistant that reads each new ticket, finds similar past tickets and known fixes in a knowledge base of the codebase, architecture and earlier resolutions, and recommends who to talk to and what to do next.'
+problem: 'On-call engineers were spending too long diagnosing tickets and finding who had solved the same problem before.'
+technologies: ['RAG', 'Vector search', 'LLM', 'Knowledge base']
+github: ''
+live: ''
+image: ''
+timeline: 'Completed'
+role: 'Design and development'
+team: 'Small team'
+featured: true
+confidential: true
+challenges:
+  - 'Building a knowledge base from code, architecture, past tickets and playbooks'
+  - 'Matching a new ticket to similar past ones and scoring how close they are'
+  - 'Recommending a next step that is grounded in what was actually done before'
+  - 'Pointing engineers at the right person without exposing that to ticket requesters'
+learnings:
+  - 'Retrieval quality decides answer quality: the knowledge base matters more than the prompt'
+  - 'A match score lets engineers decide how much to trust a suggestion'
+  - 'Past resolutions are most useful when they name who fixed the problem'
+  - 'Keep a human in the loop: the assistant recommends, the engineer decides'
+isPublished: true
+---
+
+## Context
+
+This was built for a client whose on-call engineers were taking too long to resolve tickets. They came to me for a solution, and we built a retrieval-augmented generation (RAG) assistant that sits on the ticket portal.
+
+## Problem
+
+Most tickets look like something the team had seen before, but finding the earlier ticket, the fix, or the person who knew it meant searching by hand. Time went into diagnosis rather than resolution, and tickets piled up in the backlog.
+
+## How it works
+
+1. **A knowledge base** holds three kinds of material: the codebase and its architecture, past tickets with how they were resolved, and playbooks for recurring issues, such as the usual fix for a data inconsistency.
+2. **A new ticket** triggers the assistant. It searches the knowledge base for similar tickets and relevant knowledge, and scores each match by how closely it resembles the new ticket.
+3. **A recommendation** is generated from the ticket and the retrieved matches.
+   - If someone solved a similar ticket before, a **developer-only comment** says who, so the on-call engineer can go and speak to them.
+   - If the issue is a known one, the assistant recommends the resolution and **what to do next**.
+
+## Architecture
+
+The whole design on one page. Select any component for what it does.
+
+<Architecture id="ticketrag" />
+
+## Key decisions
+
+- **Ground the model in the client's own material.** Recommendations come from their code, tickets and playbooks, not from general knowledge.
+- **Show a match score.** Engineers can see how close a past ticket is and judge how far to trust the suggestion.
+- **Recommend people as well as steps.** A comment naming who fixed a similar issue often saves more time than a written procedure.
+- **Developer-only visibility.** The guidance is for engineers and is not shown to the people who raised the ticket.
+
+## Results
+
+- The client's on-call team reported closing tickets about 80% faster after the assistant went live, with very few backlogs. This is their own measure; I have not independently verified it.
+- Engineers start from a ranked set of similar past cases and a suggested next step, not from a blank ticket.
+- The knowledge of earlier fixes is now reusable, not dependent on remembering who solved what.
+
+## Takeaways
+
+- **RAG is a knowledge-base problem first.** The quality of what you index sets the ceiling for the answers.
+- **Confidence needs to be visible.** A score on every match turns a black-box answer into something an engineer can reason about.
+- **Capture how problems were solved.** Tickets with their resolutions become the most valuable data in the system.
+- **Assist, do not replace.** The assistant recommends and the engineer decides, which is why the team adopted it.
