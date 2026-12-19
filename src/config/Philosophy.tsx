@@ -3,18 +3,20 @@ export interface Principle {
   description: string;
 }
 
-// PLACEHOLDER: the resume has no "how I work" section. Replace with your own principles.
 export const philosophy: Principle[] = [
   {
-    title: '[Add principle 1]',
-    description: '[Add: one or two sentences on how you approach engineering.]',
+    title: 'Configuration over code',
+    description:
+      'Differences between tenants, markets and providers belong in configuration. One well-designed abstraction beats a new hardcoded flow for every customer.',
   },
   {
-    title: '[Add principle 2]',
-    description: '[Add: one or two sentences.]',
+    title: 'Design for failure, not just the happy path',
+    description:
+      'Caches expire, providers time out, threads get reused. I plan for the unhappy path early, with throttling, clean-up, fallbacks and visibility.',
   },
   {
-    title: '[Add principle 3]',
-    description: '[Add: one or two sentences.]',
+    title: 'Ground AI in real data, keep people in the loop',
+    description:
+      'AI works best when it is grounded in the system’s own code, tickets and history, and when it recommends rather than decides. I show confidence and leave the call to the engineer.',
   },
 ];
