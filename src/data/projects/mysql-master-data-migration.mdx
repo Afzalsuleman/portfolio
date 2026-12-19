@@ -1,51 +1,66 @@
 ---
-title: 'Production MySQL Master-Data Migration with Minimal Downtime'
+title: 'Master Data Migration: One Source of Truth for Identifiers'
 category: 'Production data engineering'
-description: 'A production master-data migration on MySQL using a Cron-based migration technology, aimed at zero or minimal downtime.'
-problem: 'Move master data in a live production system without disrupting operations.'
-technologies: ['MySQL', 'Cron-based migration']
+description: 'Several independent services each kept their own copy of the same identity data and drifted apart. I designed a master data service, consolidated their schemas into it, and migrated production data across with a cron job, with no downtime.'
+problem: 'Services like LMS, FATS and ATS each held their own identifiers, so data became inconsistent across them, for example a resigned person disappearing from one service but not the others.'
+technologies: ['MySQL', 'Cron-based migration', 'Master data service']
 github: ''
 live: ''
 image: ''
-timeline: '[Add timeline]'
-role: '[Add your exact ownership in the migration]'
-team: '[Add team size]'
+timeline: 'Completed'
+role: 'Design and migration'
+team: 'Solo'
 featured: false
 confidential: true
 challenges:
-  - 'Avoiding or minimizing production downtime'
-  - '[Add challenge]'
+  - 'Merging the fields and relations of several services into one schema'
+  - 'Copying live production data without downtime or loading production'
+  - 'Making sure the migrated data matches its source'
+  - 'Moving from many copies of the same identifiers to a single owner'
 learnings:
-  - '[Add what you learned]'
+  - 'Shared identity data needs one owner, or every service ends up with its own version of the truth'
+  - 'Design the target schema from the real data, not from the documentation'
+  - 'A throttled, checked, repeatable job is safer than a one-time bulk copy'
+  - 'Inconsistencies seen during on-call are a good source of requirements'
 isPublished: true
 ---
 
 ## Context
 
-On a production platform, I worked on a production master-data migration on MySQL, using a Cron-based migration technology. The goal was to move master data while avoiding or minimizing disruption to production.
+Several independent services, among them LMS, FATS and ATS, used the same kind of identity data. Each had its own identifiers and its own database. There was no single master data service for identifiers and the core data around them.
 
-## What I did
+## Problem
 
-- Worked on a master-data migration involving MySQL.
-- Used a Cron-based migration technology as part of the work.
-- Contributed to the production migration process, aiming for zero or minimal downtime.
+Because each service held its own copy, the copies drifted. When someone resigned, their identifier could disappear from one service and still be present in the others. These inconsistencies kept showing up while on call.
 
-The downtime target is an objective, not a measured result.
+## Approach
 
-## Migration flow
+I recommended a **master data service** that holds every identifier and its related core data, backed by a new database. It was built in two steps:
 
-<Diagram id="mysql-migration" />
+1. **Consolidate the schema.** I went through the existing services, took their fields and the relations between them, and merged them into one schema in the new master data database.
+2. **Migrate the data with a cron job.** The job copied production data into the new database, with back-off checks so that production kept running with no downtime.
 
-## To add
+## Architecture
 
-- [Add: source and target, data volume, and the migration mechanism you can share.]
-- [Add: how consistency, validation, and rollback were handled.]
-- [Add: the actual downtime achieved, if you can confirm it.]
+The whole migration on one page. Select any component for what it does.
+
+<Architecture id="masterdata" />
+
+## Key decisions
+
+- **One owner for identifiers.** Instead of reconciling many copies, one service owns them, so an inconsistency has one place to be fixed.
+- **Schema from the real services.** The target schema came from the fields and relations the services already used.
+- **A cron job with back-off checks.** The data moved in a controlled, repeatable way that eased off rather than competing with production traffic.
 
 ## Results
 
-[Add a verified outcome. None is published yet.]
+- A master data service and database now hold the identifiers and core data in one place.
+- The services' data is consolidated into it, which removes the drift behind the on-call inconsistencies.
+- The migration ran against live production without downtime.
 
-## Lessons
+## Takeaways
 
-- [Add lesson 1]
+- **Ownership fixes inconsistency better than syncing does.** Reconciling copies is a loop with no end; one owner ends it.
+- **Throttle by design.** Back-off checks let a migration share production safely instead of needing a maintenance window.
+- **Let on-call pain pick the project.** The recurring inconsistencies were the clearest case for building the service.
+- **Migrate in a way you can repeat.** A job you can rerun and check is easier to trust than a single large copy.

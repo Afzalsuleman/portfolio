@@ -8,8 +8,6 @@ export const diagramCaptions: Record<string, string> = {
   'wap-context':
     'Conceptual product context. It separates the portal from the gateway contribution and is not a verified end-to-end implementation sequence.',
   'wap-rollout': 'Summary of known rollout context. Not a deployment topology.',
-  'mysql-migration':
-    'Deliberately generic view of a controlled data migration. It does not describe the actual implementation.',
   'leetcode-coach':
     'Broad interaction concept only. Prompt orchestration, model provider, and persistence are not described.',
 };

@@ -42,12 +42,14 @@ export const projects: Project[] = [
     isWorking: true,
   },
   {
-    title: 'MySQL Master-Data Migration',
+    title: 'Master Data Migration',
     category: 'Production data engineering',
+    stages: ['Consolidate schema', 'Cron migration', 'Master data service'],
     description:
-      'A production master-data migration on MySQL with a Cron-based migration technology, aimed at zero or minimal downtime.',
-    problem: 'Move master data in a live system without disrupting operations.',
-    technologies: ['MySQL', 'Cron-based migration'],
+      'Services kept their own copies of the same identity data and drifted apart. I consolidated them into a master data service and migrated production data with a cron job, with no downtime.',
+    problem: 'Resigned or changed identities showed up in some services but not others, causing inconsistencies on call.',
+    metric: 'One source of truth for identifiers',
+    technologies: ['MySQL', 'Cron-based migration', 'Master data service'],
     github: '',
     live: '',
     link: '',
