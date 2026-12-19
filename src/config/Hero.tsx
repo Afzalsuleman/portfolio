@@ -6,17 +6,17 @@ import Mail from '@/components/svgs/Mail';
 export const heroConfig = {
   // Personal Information
   name: 'Afzal Sulemani',
-  title: 'Backend Engineer',
+  title: 'Product-Oriented Full-Stack Engineer',
   avatar: '/assets/logo.png', // TODO: add /public/assets/logo.png
 
   // Kicker + role line shown above/below the name
   kicker: 'Engineer / Builder / Problem Solver',
-  role: 'Backend Engineer · Java & Distributed Systems',
+  role: 'Product-oriented full-stack engineer',
 
   // Headline + subheadline
-  headline: 'I build and operate backend systems for real workforces.',
+  headline: 'I build and operate systems end to end.',
   subheadline:
-    'Backend engineer with 4+ years building production Java and Spring Boot systems: integrations, authentication, databases, and event-driven services. I own the Unified Authentication Gateway inside a multi-market workforce platform.',
+    'I build and operate end-to-end systems where product workflows, backend architecture, asynchronous processing, external integrations, data, code and cloud infrastructure meet.',
 
   // Skills (names used by the AI assistant prompt + hero stack line)
   skills: [

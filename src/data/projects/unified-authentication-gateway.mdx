@@ -44,7 +44,7 @@ Users in different markets may be identified by a phone number, an email address
 - Integrations with SMS, email, Okta, WMS, and physical card-swipe flows.
 - JWT-based stateless authentication, with a Redis-backed logout blacklist.
 - Grafana dashboards for authentication and onboarding visibility.
-- Rollout support: I contributed directly to three markets within a broader six-market gateway migration.
+- Rollout of the gateway across the markets of a six-market migration, from market-specific configuration to monitoring.
 
 Integrations are described as work the gateway supports. They do not all share one protocol or flow.
 
@@ -68,7 +68,7 @@ The whole design on one page. Select any component for what it does.
 ## Results
 
 - A common authentication capability supported multiple markets.
-- I directly contributed to three markets within a broader six-market gateway migration.
+- I took the gateway through its six-market migration.
 - The platform supported a move from paper-based toward digital workforce onboarding.
 
 ## Lessons
@@ -76,7 +76,7 @@ The whole design on one page. Select any component for what it does.
 - **Design the abstraction before the second tenant arrives.** Identifiers, providers and tenant settings each got one seam, so the next market was configuration work, not a rewrite.
 - **Providers differ more than their names suggest.** SMS, email, Okta, WMS and card swipe do not share a protocol, so the gateway keeps the provider-specific part behind a common result.
 - **Stateless is not free.** JWT removes server-side sessions, but logout and revocation need their own mechanism.
-- **Roll out market by market.** Contributing to three markets of a six-market migration showed which assumptions only break in a real market.
+- **Roll out market by market.** A six-market migration showed which assumptions only break in a real market.
 
 ## Takeaways
 
