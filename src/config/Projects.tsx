@@ -60,25 +60,6 @@ export const projects: Project[] = [
     confidential: true,
   },
   {
-    title: 'Workforce Access Portal',
-    category: 'Production client platform',
-    stages: ['Onboarding', 'UAG', 'Multi-market'],
-    description:
-      'The product context around UAG: workforce onboarding and access for delivery agents, contractors, and on-staff employees across markets and business entities.',
-    problem:
-      'One platform has to serve different workforce types, entities, and identity mechanisms per market.',
-    metric: 'Paper-based toward digital onboarding',
-    technologies: ['Java', 'Spring Boot', 'Kafka', 'MySQL', 'Redis'],
-    github: '',
-    live: '',
-    link: '',
-    image: '',
-    projectDetailsPageSlug: '/projects/workforce-access-portal',
-    details: true,
-    isWorking: true,
-    confidential: true,
-  },
-  {
     title: 'LeetCode AI Coach',
     category: 'AI-enabled developer tool (independent)',
     description:

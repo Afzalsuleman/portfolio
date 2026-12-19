@@ -28,8 +28,6 @@ export const stages: Stage[] = [
     kind: 'step',
     title: 'Workforce Access Portal',
     body: 'The portal handles onboarding and access across markets and business entities, and hands authentication to the gateway.',
-    href: '/projects/workforce-access-portal',
-    linkText: 'Read the platform case study',
   },
   {
     id: 'rules',
