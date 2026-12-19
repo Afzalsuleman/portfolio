@@ -1,0 +1,64 @@
+---
+title: 'Migrating a React Frontend to Next.js for Speed and SEO'
+category: 'Frontend performance and SEO'
+description: 'A client’s React app loaded slowly in distant regions and was hard for search engines to index. I migrated the whole frontend to Next.js with server-side rendering.'
+problem: 'Load times of around 3 seconds in other regions, and weak SEO because new pages needed a crawler to be discovered.'
+technologies: ['React', 'Next.js', 'Server-side rendering', 'SEO']
+github: ''
+live: ''
+image: ''
+timeline: 'Completed'
+role: 'Design and migration'
+team: 'Solo'
+featured: false
+confidential: true
+challenges:
+  - 'Moving a whole React frontend to Next.js without changing what users see'
+  - 'Choosing what to render on the server and what to leave on the client'
+  - 'Making new pages discoverable without a separate crawling step'
+  - 'Keeping the existing backend and its data flow unchanged'
+learnings:
+  - 'Where a page is rendered matters as much as how fast the code is'
+  - 'Search visibility is a rendering decision, not only a content one'
+  - 'Server-side rendering removes the need to work around crawlers'
+  - 'Measure load time per region, since distance changes the answer'
+isPublished: true
+---
+
+## Context
+
+A client ran an independent product with a frontend built in React. It was a client-rendered app: the browser downloaded JavaScript and built each page itself. They came to me with two problems.
+
+## Problem
+
+- **Slow loads in other regions.** Users far from the servers waited around 3 seconds for a page.
+- **Weak SEO.** Search engines see a client-rendered page as mostly empty until JavaScript runs, so the team had to run a crawler to get new pages discovered whenever they were added.
+
+## Approach
+
+I migrated the whole frontend from React to **Next.js** and rendered pages on the server. The browser and search crawlers now receive finished HTML on the first request, while the backend and its APIs stayed as they were.
+
+## Architecture
+
+The whole design on one page. Select any component for what it does.
+
+<Architecture id="nextjs" />
+
+## Key decisions
+
+- **Server-side rendering for the pages that matter.** Content that people and crawlers need arrives already rendered, instead of being built in the browser.
+- **Migrate the whole frontend, not a part.** One rendering model throughout, rather than a split app that is harder to reason about.
+- **Leave the backend alone.** The change was confined to how the frontend renders and is served, which kept the risk contained.
+
+## Results
+
+- Pages are rendered on the server, so they are readable by search engines on the first request.
+- New pages are indexable as soon as they exist, so the separate crawler step is no longer needed to discover them.
+- Pages reach users in other regions as finished HTML rather than as JavaScript the browser has to build from.
+
+## Takeaways
+
+- **Rendering location is an architecture choice.** Moving it to the server fixed both the speed and the SEO problem at once.
+- **Do not build workarounds for crawlers.** If the page is already HTML, the workaround goes away.
+- **Distance is a performance factor.** A single global average can hide how slow a page is for users far away.
+- **Keep the migration scope tight.** Changing the frontend alone, with the backend untouched, kept the rollout predictable.

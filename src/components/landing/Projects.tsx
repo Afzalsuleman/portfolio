@@ -6,7 +6,7 @@ import Section from '../common/Section';
 import { ProjectList } from '../projects/ProjectList';
 
 export default function Projects() {
-  const featured = projects.filter((p) => p.details && !p.earlier).slice(0, 3);
+  const featured = projects.filter((p) => p.details && !p.earlier && !p.hideOnHome).slice(0, 3);
 
   return (
     <Section

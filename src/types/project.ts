@@ -17,6 +17,8 @@ export interface Project {
   stages?: string[];
   /** Case study from a previous role — listed under "Earlier work". */
   earlier?: boolean;
+  /** Listed on /projects but kept off the home page. */
+  hideOnHome?: boolean;
 }
 
 export interface ProjectCaseStudyFrontmatter {

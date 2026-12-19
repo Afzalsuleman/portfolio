@@ -78,4 +78,24 @@ export const projects: Project[] = [
     isWorking: true,
     confidential: true,
   },
+  {
+    title: 'React to Next.js Migration',
+    category: 'Frontend performance and SEO',
+    stages: ['Client-rendered React', 'Next.js', 'Server-side rendering'],
+    description:
+      'A client’s React frontend was slow to load in distant regions and hard for search engines to index. I migrated the whole frontend to Next.js with server-side rendering.',
+    problem:
+      'Load times of around 3 seconds in other regions, and weak SEO because new pages needed a crawler to be discovered.',
+    metric: 'Server-rendered, SEO-ready pages',
+    technologies: ['React', 'Next.js', 'Server-side rendering', 'SEO'],
+    github: '',
+    live: '',
+    link: '',
+    image: '',
+    projectDetailsPageSlug: '/projects/react-to-nextjs-migration',
+    details: true,
+    isWorking: true,
+    confidential: true,
+    hideOnHome: true,
+  },
 ];
