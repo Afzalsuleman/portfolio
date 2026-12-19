@@ -102,9 +102,35 @@ export default function Hero() {
         </aside>
       </div>
 
-      <div className="mt-12">
+      <section className="mt-20 md:mt-28" aria-labelledby="featured-heading">
+        <div className="section-rule mb-8" />
+        <div className="mb-8 grid gap-4 md:grid-cols-[14rem_1fr] md:gap-12">
+          <div>
+            <p className="font-narrow text-brand text-xs font-semibold tracking-wide uppercase">
+              Featured work
+            </p>
+            <h2
+              id="featured-heading"
+              className="font-wide mt-2 text-2xl leading-tight font-semibold tracking-tight text-balance md:text-[1.7rem]"
+            >
+              The Unified Authentication Gateway
+            </h2>
+          </div>
+          <p className="text-muted-foreground max-w-[60ch] self-end leading-relaxed">
+            The module I designed, built and rolled out: one authentication
+            layer for a multi-market workforce platform. The figure below shows
+            how a worker signs in through it. Select any step for detail, or
+            read the full case study.
+          </p>
+        </div>
         <WorkflowSchematic />
-      </div>
+        <Link
+          href="/projects/unified-authentication-gateway"
+          className="link-ink mt-5 inline-block text-sm font-medium"
+        >
+          Read the case study
+        </Link>
+      </section>
     </Container>
   );
 }
