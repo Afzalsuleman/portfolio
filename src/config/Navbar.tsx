@@ -11,6 +11,6 @@ export const navbarConfig = {
     { label: 'Work', href: '/projects' },
     { label: 'Experience', href: '/work-experience' },
     { label: 'Writing', href: '/blog' },
-    { label: 'Résumé', href: '/resume' },
+    { label: 'Resume', href: '/resume' },
   ] as NavItem[],
 };

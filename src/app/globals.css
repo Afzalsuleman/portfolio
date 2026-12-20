@@ -388,3 +388,46 @@ a.tech-chip:hover {
   border: 1px solid var(--border);
   border-radius: 0;
 }
+
+/* ---- Alternative page backgrounds (chosen with the switcher, html[data-bg]) ---- */
+html[data-bg='aurora'] body,
+html[data-bg='spotlight'] body {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--brand) 22%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+  background-attachment: fixed;
+}
+html[data-bg='aurora'] body::before,
+html[data-bg='spotlight'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-bg='aurora'] body::before {
+  inset: -25%;
+  filter: blur(48px);
+  background:
+    radial-gradient(38% 38% at 18% 22%, color-mix(in srgb, var(--brand) 38%, transparent), transparent 70%),
+    radial-gradient(34% 34% at 82% 28%, rgb(139 108 255 / 26%), transparent 70%),
+    radial-gradient(40% 40% at 55% 88%, rgb(0 200 190 / 20%), transparent 70%);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+html[data-bg='spotlight'] body::before {
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 30%),
+    color-mix(in srgb, var(--brand) 22%, transparent),
+    transparent 70%
+  );
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); }
+  to { transform: translate3d(5%, 4%, 0) rotate(8deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-bg='aurora'] body::before { animation: none; }
+}

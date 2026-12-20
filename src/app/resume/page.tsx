@@ -15,7 +15,7 @@ export default function ResumePage() {
       <div className="space-y-8">
         <div className="flex flex-col gap-3">
           <PageHeader
-            title="Résumé"
+            title="Resume"
             description="A snapshot of my experience, skills, and projects."
             action={
               <Button variant="outline" asChild>

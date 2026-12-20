@@ -1,5 +1,4 @@
 import { socialLinks } from '@/config/Hero';
-import { Link } from 'next-view-transitions';
 import React from 'react';
 
 import Container from './Container';
@@ -17,7 +16,7 @@ export default function Footer() {
           <ul className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1">
             {socialLinks.map((link) => (
               <li key={link.name}>
-                <Link
+                <a
                   href={link.href}
                   {...(link.href.startsWith('mailto:')
                     ? {}
@@ -25,7 +24,7 @@ export default function Footer() {
                   className="link-ink font-medium"
                 >
                   {link.name === 'X' ? 'X (Twitter)' : link.name}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

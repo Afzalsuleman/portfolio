@@ -7,7 +7,7 @@ export const heroConfig = {
   // Personal Information
   name: 'Afzal Sulemani',
   title: 'Product-Oriented Full-Stack Engineer',
-  avatar: '/assets/logo.png', // TODO: add /public/assets/logo.png
+  avatar: '/assets/logo.svg',
 
   // Kicker + role line shown above/below the name
   kicker: 'Engineer / Builder / Problem Solver',
@@ -36,7 +36,7 @@ export const heroConfig = {
   // Buttons Configuration (3 CTAs)
   buttons: [
     { variant: 'default', text: 'See the work', href: '/projects', icon: 'Code' },
-    { variant: 'outline', text: 'Résumé', href: '/resume', icon: 'CV' },
+    { variant: 'outline', text: 'Resume', href: '/resume', icon: 'CV' },
     { variant: 'outline', text: 'Get in touch', href: '/contact', icon: 'Chat' },
   ],
 };
