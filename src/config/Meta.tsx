@@ -17,7 +17,7 @@ export const siteConfig = {
   title: `${heroConfig.name} — ${heroConfig.title}`,
   description:
     'Afzal Sulemani is a backend engineer building production Java and Spring Boot systems: authentication, integrations, multi-tenant architecture, and event-driven services.',
-  url: process.env.NEXT_PUBLIC_URL || 'http://localhost:3000',
+  url: process.env.NEXT_PUBLIC_URL || 'http://localhost:3001',
   ogImage: '/meta/opengraph-image.png', // TODO: add /public/meta/opengraph-image.png
   author: {
     name: about.name,
