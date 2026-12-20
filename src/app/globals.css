@@ -431,3 +431,9 @@ html[data-bg='spotlight'] body::before {
 @media (prefers-reduced-motion: reduce) {
   html[data-bg='aurora'] body::before { animation: none; }
 }
+
+/* Canvas backgrounds draw their own effect; drop the static grid behind them. */
+html[data-bg='network'] body,
+html[data-bg='rain'] body {
+  background-image: none;
+}

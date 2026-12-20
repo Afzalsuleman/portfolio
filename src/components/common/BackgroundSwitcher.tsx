@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from 'react';
 
+import BackgroundCanvas from './BackgroundCanvas';
+
 // Review aid: cycle through page backgrounds. The choice is kept in localStorage
 // and applied as <html data-bg="...">; the styles live in globals.css.
 const VARIANTS = [
+  { id: 'network', label: 'Live network' },
+  { id: 'rain', label: 'Code rain' },
   { id: 'grid', label: 'Drafting grid' },
   { id: 'aurora', label: 'Aurora' },
   { id: 'spotlight', label: 'Spotlight' },
@@ -34,14 +38,19 @@ export default function BackgroundSwitcher() {
     return () => window.removeEventListener('mousemove', move);
   }, [index]);
 
+  const id = VARIANTS[index].id;
+
   return (
-    <button
-      type="button"
-      onClick={() => setIndex((index + 1) % VARIANTS.length)}
-      className="border-border bg-background/80 text-muted-foreground hover:text-foreground fixed bottom-4 left-16 z-50 border px-3 py-1.5 text-xs backdrop-blur"
-      aria-label="Change background style"
-    >
-      Background: {VARIANTS[index].label}
-    </button>
+    <>
+      {(id === 'network' || id === 'rain') && <BackgroundCanvas effect={id} />}
+      <button
+        type="button"
+        onClick={() => setIndex((index + 1) % VARIANTS.length)}
+        className="border-border bg-background/80 text-muted-foreground hover:text-foreground fixed bottom-4 left-16 z-50 border px-3 py-1.5 text-xs backdrop-blur"
+        aria-label="Change background style"
+      >
+        Background: {VARIANTS[index].label}
+      </button>
+    </>
   );
 }
