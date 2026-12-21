@@ -40,11 +40,28 @@ export async function GET(request: Request) {
   }
 
   try {
-    const upstream = await fetch(target.href, {
-      headers: { 'User-Agent': 'Mozilla/5.0 (portfolio image proxy)' },
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!upstream.ok) return new Response('Upstream error', { status: 502 });
+    // Try Medium directly; if that network path is blocked, fall back to a public
+    // image relay (it only receives the public Medium image URL, nothing else).
+    const sources = [
+      target.href,
+      `https://images.weserv.nl/?url=${encodeURIComponent(target.hostname + target.pathname)}&w=1024`,
+    ];
+    let upstream: Response | null = null;
+    for (const source of sources) {
+      try {
+        const res = await fetch(source, {
+          headers: { 'User-Agent': 'Mozilla/5.0 (portfolio image proxy)' },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (res.ok) {
+          upstream = res;
+          break;
+        }
+      } catch {
+        // try the next source
+      }
+    }
+    if (!upstream) return new Response('Upstream error', { status: 502 });
     const type = upstream.headers.get('content-type') ?? 'image/png';
     if (!type.startsWith('image/'))
       return new Response('Not an image', { status: 502 });
