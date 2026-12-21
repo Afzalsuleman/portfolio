@@ -438,52 +438,16 @@ html[data-bg='rain'] body {
   background-image: none;
 }
 
-/* Writing cards: lifted, brand-edged cards that stand out from the page in both themes */
+/* Writing cards: a flat surface that is clearly a different shade from the page, in both themes */
 .writing-card {
-  position: relative;
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--brand) 10%, var(--card)) 0%,
-    var(--card) 60%
-  );
-  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
-  box-shadow:
-    5px 5px 0 -1px color-mix(in srgb, var(--brand) 20%, transparent),
-    0 14px 30px -18px color-mix(in srgb, var(--brand) 55%, transparent);
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+  background: var(--writing-card-bg);
+  border: 1px solid var(--writing-card-border);
 }
-.writing-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  z-index: 2;
-  background: linear-gradient(90deg, var(--brand), transparent 75%);
+:root {
+  --writing-card-bg: #fbfbf8; /* lighter than the vellum page */
+  --writing-card-border: #b9bdb7;
 }
-.writing-card:hover,
-.writing-card:focus-visible {
-  transform: translate(-4px, -4px);
-  border-color: var(--brand);
-  box-shadow:
-    10px 10px 0 -1px color-mix(in srgb, var(--brand) 30%, transparent),
-    0 22px 40px -18px color-mix(in srgb, var(--brand) 70%, transparent);
-}
-.writing-card .writing-cta svg {
-  transition: transform 0.2s ease;
-}
-.writing-card:hover .writing-cta svg {
-  transform: translateX(4px);
-}
-@media (prefers-reduced-motion: reduce) {
-  .writing-card,
-  .writing-card .writing-cta svg {
-    transition: none;
-  }
-  .writing-card:hover,
-  .writing-card:focus-visible {
-    transform: none;
-  }
+.dark {
+  --writing-card-bg: #071624; /* darker than the blueprint page */
+  --writing-card-border: #2b5377;
 }
