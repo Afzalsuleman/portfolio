@@ -2,8 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-type Effect = 'network' | 'rain';
-
 function brandColor(): [number, number, number] {
   const probe = document.createElement('span');
   probe.style.color = getComputedStyle(document.documentElement)
@@ -16,7 +14,7 @@ function brandColor(): [number, number, number] {
 }
 
 /** Fixed, full-screen animated backdrop drawn on a canvas behind the page. */
-export default function BackgroundCanvas({ effect }: { effect: Effect }) {
+export default function BackgroundCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -40,11 +38,7 @@ export default function BackgroundCanvas({ effect }: { effect: Effect }) {
     type Packet = { a: number; b: number; t: number; speed: number };
     let nodes: Node[] = [];
     let packets: Packet[] = [];
-    let cols: { y: number; speed: number; len: number; chars: string[] }[] = [];
-    const GLYPHS = '01{}[]<>/=;:+*#$%&';
-    const randGlyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
     const LINK = 150;
-    const FONT = 15;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -55,24 +49,14 @@ export default function BackgroundCanvas({ effect }: { effect: Effect }) {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (effect === 'network') {
-        const count = Math.min(110, Math.floor((w * h) / 14000));
-        nodes = Array.from({ length: count }, () => ({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-        }));
-        packets = [];
-      } else {
-        const n = Math.floor(w / (FONT * 1.3));
-        cols = Array.from({ length: n }, () => ({
-          y: Math.random() * h,
-          speed: 0.6 + Math.random() * 1.6,
-          len: 8 + Math.floor(Math.random() * 14),
-          chars: Array.from({ length: 22 }, randGlyph),
-        }));
-      }
+      const count = Math.min(110, Math.floor((w * h) / 14000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+      }));
+      packets = [];
     };
 
     const drawNetwork = () => {
@@ -146,29 +130,7 @@ export default function BackgroundCanvas({ effect }: { effect: Effect }) {
       }
     };
 
-    const drawRain = () => {
-      ctx.clearRect(0, 0, w, h);
-      ctx.font = `${FONT}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.textAlign = 'center';
-      cols.forEach((c, i) => {
-        c.y += c.speed;
-        if (Math.random() < 0.04)
-          c.chars[Math.floor(Math.random() * c.chars.length)] = randGlyph();
-        if (c.y - c.len * FONT > h) {
-          c.y = -Math.random() * 200;
-          c.speed = 0.6 + Math.random() * 1.6;
-        }
-        const x = i * FONT * 1.3 + FONT;
-        const near = Math.hypot(x - mouse.x, c.y - mouse.y) < 160;
-        for (let k = 0; k < c.len; k++) {
-          const a = (1 - k / c.len) * (k === 0 ? 0.55 : 0.17) * (near ? 1.8 : 1);
-          ctx.fillStyle = rgba(Math.min(a, 1));
-          ctx.fillText(c.chars[k % c.chars.length], x, c.y - k * FONT);
-        }
-      });
-    };
-
-    const draw = effect === 'network' ? drawNetwork : drawRain;
+    const draw = drawNetwork;
     let raf = 0;
     const loop = () => {
       draw();
@@ -211,7 +173,7 @@ export default function BackgroundCanvas({ effect }: { effect: Effect }) {
       document.removeEventListener('mouseleave', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [effect]);
+  }, []);
 
   return (
     <canvas

@@ -390,8 +390,7 @@ a.tech-chip:hover {
 }
 
 /* ---- Alternative page backgrounds (chosen with the switcher, html[data-bg]) ---- */
-html[data-bg='aurora'] body,
-html[data-bg='spotlight'] body {
+html[data-bg='aurora'] body {
   background-image: radial-gradient(
     circle at 1px 1px,
     color-mix(in srgb, var(--brand) 22%, transparent) 1px,
@@ -400,8 +399,7 @@ html[data-bg='spotlight'] body {
   background-size: 26px 26px;
   background-attachment: fixed;
 }
-html[data-bg='aurora'] body::before,
-html[data-bg='spotlight'] body::before {
+html[data-bg='aurora'] body::before {
   content: '';
   position: fixed;
   inset: 0;
@@ -417,13 +415,6 @@ html[data-bg='aurora'] body::before {
     radial-gradient(40% 40% at 55% 88%, rgb(0 200 190 / 20%), transparent 70%);
   animation: aurora-drift 26s ease-in-out infinite alternate;
 }
-html[data-bg='spotlight'] body::before {
-  background: radial-gradient(
-    520px circle at var(--mx, 50%) var(--my, 30%),
-    color-mix(in srgb, var(--brand) 22%, transparent),
-    transparent 70%
-  );
-}
 @keyframes aurora-drift {
   from { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); }
   to { transform: translate3d(5%, 4%, 0) rotate(8deg) scale(1.12); }
@@ -433,8 +424,7 @@ html[data-bg='spotlight'] body::before {
 }
 
 /* Canvas backgrounds draw their own effect; drop the static grid behind them. */
-html[data-bg='network'] body,
-html[data-bg='rain'] body {
+html[data-bg='network'] body {
   background-image: none;
 }
 
