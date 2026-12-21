@@ -1,3 +1,7 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
 // Reads the public Medium RSS feed for the profile below. Server-side only.
 // The Next.js fetch cache refreshes it every hour, so new Medium posts appear
 // on /blog without any code change.
@@ -67,8 +71,18 @@ function parseItem(item: string): MediumPost | null {
     date,
     tags: tags.slice(0, 3),
     summary,
-    image: img ?? '',
+    image: img ? `/api/medium-image?u=${encodeURIComponent(img)}` : '',
   };
+}
+
+const FEED_CACHE = path.join(tmpdir(), 'portfolio-medium-feed.json');
+
+async function readFeedCache(): Promise<MediumPost[]> {
+  try {
+    return JSON.parse(await readFile(FEED_CACHE, 'utf8')) as MediumPost[];
+  } catch {
+    return [];
+  }
 }
 
 export async function getMediumPosts(): Promise<MediumPost[]> {
@@ -77,14 +91,23 @@ export async function getMediumPosts(): Promise<MediumPost[]> {
       next: { revalidate: 3600 },
       headers: { 'User-Agent': 'Mozilla/5.0 (portfolio feed reader)' },
     });
-    if (!res.ok) return [];
+    if (!res.ok) return readFeedCache();
     const xml = await res.text();
-    return xml
+    const posts = xml
       .split('<item>')
       .slice(1)
       .map((chunk) => parseItem(chunk.split('</item>')[0]))
       .filter((p): p is MediumPost => p !== null);
+    if (posts.length > 0) {
+      try {
+        await mkdir(path.dirname(FEED_CACHE), { recursive: true });
+        await writeFile(FEED_CACHE, JSON.stringify(posts));
+      } catch {
+        // read-only filesystem: skip the cache
+      }
+    }
+    return posts.length > 0 ? posts : readFeedCache();
   } catch {
-    return [];
+    return readFeedCache();
   }
 }

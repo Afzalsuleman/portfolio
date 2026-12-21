@@ -1,6 +1,7 @@
 import type { MediumPost } from '@/lib/medium';
 
 import ArrowRight from '../svgs/ArrowRight';
+import { MediumThumb } from './MediumThumb';
 
 export function MediumCard({ post }: { post: MediumPost }) {
   const formattedDate = post.date
@@ -19,17 +20,7 @@ export function MediumCard({ post }: { post: MediumPost }) {
       className="writing-card group flex h-full flex-col overflow-hidden rounded-xl outline-none"
     >
       <div className="relative aspect-video overflow-hidden">
-        {post.image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={post.image}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="from-brand/30 to-brand/5 h-full w-full bg-gradient-to-br" />
-        )}
+        <MediumThumb src={post.image} title={post.title} />
         <span className="absolute bottom-3 left-3 rounded-sm bg-black/55 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
           Medium
         </span>
