@@ -21,17 +21,19 @@ export function BlogCard({ post }: BlogCardProps) {
   return (
     <Link
       href={`/blog/${slug}`}
-      className="card-hover group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
+      className="card-hover group border-border bg-card flex h-full flex-col overflow-hidden rounded-xl border"
     >
-      {/* Thumbnail */}
-      <div className="relative aspect-video overflow-hidden">
-        <Image
-          src={image}
-          alt={title}
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-        />
-      </div>
+      {/* Thumbnail (skipped when the post has no image) */}
+      {image && (
+        <div className="relative aspect-video overflow-hidden">
+          <Image
+            src={image}
+            alt={title}
+            fill
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </div>
+      )}
 
       {/* Body */}
       <div className="flex flex-1 flex-col gap-3 p-5">
@@ -47,23 +49,24 @@ export function BlogCard({ post }: BlogCardProps) {
           )}
         </div>
 
-        <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight transition-colors group-hover:text-brand">
+        <h3 className="group-hover:text-brand line-clamp-2 text-base leading-snug font-semibold tracking-tight transition-colors">
           {title}
         </h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+        <p className="text-muted-foreground line-clamp-2 text-sm leading-relaxed">
           {description}
         </p>
 
         {/* Footer row */}
         <div className="mt-auto flex items-center justify-between pt-2">
           <time
-            className="metric-value text-xs text-muted-foreground"
+            className="metric-value text-muted-foreground text-xs"
             dateTime={date}
           >
             {formattedDate}
           </time>
-          <span className="flex items-center gap-1 text-xs text-muted-foreground transition-colors group-hover:text-brand">
-            Read <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          <span className="text-muted-foreground group-hover:text-brand flex items-center gap-1 text-xs transition-colors">
+            Read{' '}
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>
