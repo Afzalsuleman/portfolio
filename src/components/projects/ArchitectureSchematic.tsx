@@ -1,6 +1,6 @@
 'use client';
 
-import { type ArchNode, type ArchSpec, architectures } from '@/data/architectures';
+import { type ArchNode, architectures } from '@/data/architectures';
 import React, { useState } from 'react';
 
 // Clickable architecture schematic in the same drawing style as the home-page
