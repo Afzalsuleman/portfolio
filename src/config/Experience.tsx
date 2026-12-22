@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
     isCurrent: true,
     company: 'Thoughtworks',
     position: 'Consultant Developer',
-    location: '[Add location]',
+    location: 'Bangalore, India',
     image: '', // TODO: add e.g. /company/thoughtworks.png
     description: [
       'Embedded with the cross-functional teams of a large e-commerce platform, working across *Korea, Taiwan and India*.',
@@ -37,7 +37,7 @@ export const experiences: Experience[] = [
     isCurrent: false,
     company: 'Hexaview Technologies',
     position: 'Application Engineer',
-    location: '[Add location]',
+    location: 'Remote',
     image: '', // TODO: add e.g. /company/hexaview.png
     description: [
       'Led development of *3+ enterprise fintech products* handling *$50M+ in annual transactions*.',
