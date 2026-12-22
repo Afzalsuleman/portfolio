@@ -1,3 +1,4 @@
+import DoodleLayer from '@/components/common/DoodleLayer';
 import DuneSun from '@/components/common/DuneSun';
 import ChatBubble from '@/components/common/ChatBubble';
 import Footer from '@/components/common/Footer';
@@ -64,6 +65,7 @@ export default function RootLayout({
             Skip to content
           </a>
           <DuneSun />
+          <DoodleLayer />
           <SmoothScroll>
             <Navbar />
             <div id="main-content">{children}</div>
