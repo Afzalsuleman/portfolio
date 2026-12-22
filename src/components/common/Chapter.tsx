@@ -1,6 +1,7 @@
 import React from 'react';
 
 import Container from './Container';
+import Reveal from './Reveal';
 
 interface ChapterProps {
   id: string;
@@ -23,6 +24,7 @@ export default function Chapter({
   return (
     <Container className="mt-28 max-w-6xl md:mt-40">
       <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24">
+        <Reveal>
         <div className="flex items-center gap-4">
           <span className="font-wide text-brand text-sm font-semibold">
             {num}
@@ -45,7 +47,10 @@ export default function Chapter({
             </p>
           )}
         </div>
-        <div className="mt-10 md:mt-12">{children}</div>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="mt-10 md:mt-12">{children}</div>
+        </Reveal>
       </section>
     </Container>
   );

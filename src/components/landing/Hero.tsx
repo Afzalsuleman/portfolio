@@ -3,7 +3,9 @@ import { Link } from 'next-view-transitions';
 import React from 'react';
 
 import Container from '../common/Container';
+import CountUp from '../common/CountUp';
 import { Button } from '../ui/button';
+import DustLetter from './DustLetter';
 
 export default function Hero() {
   const { name, kicker, role, headline, subheadline, buttons, skills } =
@@ -20,7 +22,10 @@ export default function Hero() {
         </p>
         <h1 className="font-wide mt-5 text-[clamp(3.2rem,11.5vw,8rem)] leading-[0.92] font-semibold tracking-[-0.035em]">
           <span className="block">{first}</span>
-          <span className="text-outline block md:ml-[7vw]">{last}</span>
+          <span className="text-outline block md:ml-[7vw]">
+            <DustLetter char={last.charAt(0)} />
+            {last.slice(1)}
+          </span>
         </h1>
 
         <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1fr_1.15fr] md:items-start md:gap-14">
@@ -61,7 +66,7 @@ export default function Hero() {
           {outcomesConfig.stats.map((stat) => (
             <div key={stat.label} className="px-4 py-6 first:pl-0 md:px-6">
               <dt className="font-wide text-brand text-[clamp(2rem,4.5vw,3.4rem)] leading-none font-semibold tracking-tight">
-                {stat.value}
+                <CountUp value={stat.value} />
               </dt>
               <dd className="text-muted-foreground mt-3 max-w-[22ch] text-sm leading-snug">
                 {stat.label}
