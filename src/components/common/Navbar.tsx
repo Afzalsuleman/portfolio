@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import React from 'react';
 
 import ThemeSwitch from './ThemeSwitch';
-import WormToggle from './WormToggle';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -49,10 +48,7 @@ export default function Navbar() {
               );
             })}
           </ul>
-          <div className="flex items-center gap-1">
-            <WormToggle />
-            <ThemeSwitch />
-          </div>
+          <ThemeSwitch />
         </div>
       </nav>
     </header>

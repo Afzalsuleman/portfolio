@@ -94,7 +94,7 @@ export default function Hero() {
         className="marquee border-border mt-14 border-y py-4 md:mt-20"
         aria-label="Tech I work with"
       >
-        <ul className="marquee-track font-narrow text-muted-foreground text-sm font-semibold tracking-widest uppercase">
+        <ul className="marquee-track font-narrow text-foreground text-sm font-semibold tracking-widest uppercase">
           {[...skills, ...skills].map((skill, i) => (
             <li
               key={`${skill.name}-${i}`}

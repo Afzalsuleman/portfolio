@@ -1,5 +1,4 @@
 import DuneSun from '@/components/common/DuneSun';
-import SandWorm from '@/components/common/SandWorm';
 import ChatBubble from '@/components/common/ChatBubble';
 import Footer from '@/components/common/Footer';
 import Navbar from '@/components/common/Navbar';
@@ -65,7 +64,6 @@ export default function RootLayout({
             Skip to content
           </a>
           <DuneSun />
-          <SandWorm />
           <SmoothScroll>
             <Navbar />
             <div id="main-content">{children}</div>

@@ -39,20 +39,10 @@ function stretchKeyword(value: string) {
   return 'normal';
 }
 
-function samplePoints(
-  glyph: string,
-  slot: HTMLElement,
-  w: number,
-  h: number,
-  dpr: number,
-) {
+const STROKE = 2.5; // matches .text-outline (-webkit-text-stroke)
+
+function prepare(ctx: CanvasRenderingContext2D, slot: HTMLElement) {
   const cs = getComputedStyle(slot);
-  const off = document.createElement('canvas');
-  off.width = Math.round(w * dpr);
-  off.height = Math.round(h * dpr);
-  const ctx = off.getContext('2d', { willReadFrequently: true });
-  if (!ctx) return [];
-  ctx.scale(dpr, dpr);
   ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   if ('fontStretch' in ctx) {
     (ctx as unknown as { fontStretch: string }).fontStretch = stretchKeyword(
@@ -61,14 +51,41 @@ function samplePoints(
   }
   ctx.textBaseline = 'alphabetic';
   ctx.lineJoin = 'round';
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#000';
+  ctx.lineWidth = STROKE;
+}
+
+/** Where a glyph is drawn so it sits in the slot like the real letter. */
+function place(
+  ctx: CanvasRenderingContext2D,
+  slot: HTMLElement,
+  glyph: string,
+) {
   const rect = slot.getBoundingClientRect();
-  const metrics = ctx.measureText(glyph);
-  const ascent = metrics.fontBoundingBoxAscent ?? parseFloat(cs.fontSize) * 0.9;
-  // Centre the glyph horizontally in the slot width.
-  const x = PAD.left + (rect.width - metrics.width) / 2;
-  const y = PAD.top + ascent;
+  const m = ctx.measureText(glyph);
+  const ascent =
+    m.fontBoundingBoxAscent ?? parseFloat(getComputedStyle(slot).fontSize) * 0.9;
+  return {
+    x: PAD.left + (rect.width - m.width) / 2,
+    y: PAD.top + ascent,
+  };
+}
+
+function samplePoints(
+  glyph: string,
+  slot: HTMLElement,
+  w: number,
+  h: number,
+  dpr: number,
+) {
+  const off = document.createElement('canvas');
+  off.width = Math.round(w * dpr);
+  off.height = Math.round(h * dpr);
+  const ctx = off.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return { pts: [] as Array<[number, number]>, x: 0, y: 0 };
+  ctx.scale(dpr, dpr);
+  prepare(ctx, slot);
+  ctx.strokeStyle = '#000';
+  const { x, y } = place(ctx, slot, glyph);
   ctx.strokeText(glyph, x, y);
 
   const data = ctx.getImageData(0, 0, off.width, off.height).data;
@@ -81,12 +98,11 @@ function samplePoints(
       }
     }
   }
-  // Shuffle
   for (let i = pts.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pts[i], pts[j]] = [pts[j], pts[i]];
   }
-  return pts;
+  return { pts, x, y };
 }
 
 export default function DustLetter({
@@ -128,8 +144,10 @@ export default function DustLetter({
         canvas.style.left = `${-PAD.left}px`;
         canvas.style.top = `${-PAD.top}px`;
 
-        const a = samplePoints(char, slot, W, H, dpr);
-        const b = samplePoints(alt, slot, W, H, dpr);
+        const A = samplePoints(char, slot, W, H, dpr);
+        const B = samplePoints(alt, slot, W, H, dpr);
+        const a = A.pts;
+        const b = B.pts;
         if (a.length < 40 || b.length < 40) {
           busy.current = false;
           return;
@@ -150,10 +168,8 @@ export default function DustLetter({
           };
         });
 
-        const dark = document.documentElement.classList.contains('dark');
         const root = getComputedStyle(document.documentElement);
         const brand = root.getPropertyValue('--brand').trim() || '#b4440e';
-        const gold = dark ? '#ffd36b' : '#d98a00';
         const ctx = canvas.getContext('2d');
         if (!ctx) {
           busy.current = false;
@@ -171,10 +187,33 @@ export default function DustLetter({
           const tDisp = tHold - T.hold;
           const tGather = tDisp - T.disperse;
 
-          // Colour: brand -> gold while it is a dollar, gold -> brand on return.
-          let color = brand;
-          if (tMorph > 0 && tGather < 0) color = gold;
-          ctx.fillStyle = color;
+          // Solid outlines (same stroke as the real text) for the letter and the dollar.
+          prepare(ctx, slot);
+          ctx.strokeStyle = brand;
+          const solid = (glyph: string, at: { x: number; y: number }, k: number) => {
+            if (k <= 0) return;
+            ctx.globalAlpha = Math.min(1, k);
+            ctx.strokeText(glyph, at.x, at.y);
+            ctx.globalAlpha = 1;
+          };
+          const solidS =
+            tMorph < 0
+              ? 1
+              : tGather > T.gather - 300
+                ? clamp01((tGather - (T.gather - 300)) / 300)
+                : tMorph < 180
+                  ? 1 - tMorph / 180
+                  : 0;
+          const solidD =
+            tHold >= 0 && tDisp < 0
+              ? clamp01(tHold / 300)
+              : tDisp >= 0 && tDisp < 200
+                ? 1 - tDisp / 200
+                : 0;
+          solid(char, A, solidS);
+          solid(alt, B, solidD);
+          const dots = tMorph < 0 ? 0 : tHold >= 0 && tDisp < 0 ? 1 - solidD : 1;
+          ctx.fillStyle = brand;
 
           for (const p of particles) {
             let x = p.sx;
@@ -206,7 +245,7 @@ export default function DustLetter({
               alpha = 0.35 + 0.65 * k;
               size = 2 - 0.3 * k;
             }
-            ctx.globalAlpha = alpha;
+            ctx.globalAlpha = alpha * dots;
             ctx.fillRect(x - size / 2, y - size / 2, size, size);
           }
           ctx.globalAlpha = 1;
