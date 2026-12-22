@@ -64,95 +64,95 @@
 :root {
   --radius: 0.2rem;
 
-  --background: #f3efe7; /* warm paper */
-  --sheet: #faf7f0; /* raised sheet */
-  --foreground: #170f2e; /* violet-black ink */
-  --ink: #170f2e;
-  --construct: #a58fe0; /* construction-line violet */
-  --brand: #6a2bd9; /* electric violet */
-  --brand-foreground: #ffffff;
-  --brand-muted: rgb(106 43 217 / 9%);
+  --background: #e7e8e3; /* vellum */
+  --sheet: #eeefea; /* raised sheet */
+  --foreground: #1c1f23; /* graphite ink */
+  --ink: #1c1f23;
+  --construct: #8db6cf; /* construction-line blue */
+  --brand: #1f56a5; /* drafting-ink blue */
+  --brand-foreground: #f4f5f1;
+  --brand-muted: rgb(31 86 165 / 9%);
 
   --pending: #a86d12;
   --paid: #2c7a4b;
   --denied: #b0392c;
 
-  --card: #faf7f0;
-  --card-foreground: #170f2e;
-  --popover: #fdfbf6;
-  --popover-foreground: #170f2e;
-  --primary: #170f2e;
-  --primary-foreground: #faf7f0;
-  --secondary: #e6e0d3;
-  --secondary-foreground: #170f2e;
-  --muted: #e6e0d3;
-  --muted-foreground: #5d5670;
-  --accent: #e6e0d3;
-  --accent-foreground: #170f2e;
+  --card: #eeefea;
+  --card-foreground: #1c1f23;
+  --popover: #f4f5f1;
+  --popover-foreground: #1c1f23;
+  --primary: #1c1f23;
+  --primary-foreground: #eeefea;
+  --secondary: #dcded8;
+  --secondary-foreground: #1c1f23;
+  --muted: #dcded8;
+  --muted-foreground: #565c63;
+  --accent: #dcded8;
+  --accent-foreground: #1c1f23;
   --destructive: #b0392c;
-  --border: #cfc6b4;
-  --input: #cfc6b4;
-  --ring: #6a2bd9;
+  --border: #c3c7c2;
+  --input: #c3c7c2;
+  --ring: #1f56a5;
 
-  --chart-1: #6a2bd9;
+  --chart-1: #1f56a5;
   --chart-2: #2c7a4b;
   --chart-3: #a86d12;
   --chart-4: #b0392c;
-  --chart-5: #5d5670;
-  --sidebar: #faf7f0;
-  --sidebar-foreground: #170f2e;
-  --sidebar-primary: #170f2e;
-  --sidebar-primary-foreground: #faf7f0;
-  --sidebar-accent: #e6e0d3;
-  --sidebar-accent-foreground: #170f2e;
-  --sidebar-border: #cfc6b4;
-  --sidebar-ring: #6a2bd9;
+  --chart-5: #565c63;
+  --sidebar: #eeefea;
+  --sidebar-foreground: #1c1f23;
+  --sidebar-primary: #1c1f23;
+  --sidebar-primary-foreground: #eeefea;
+  --sidebar-accent: #dcded8;
+  --sidebar-accent-foreground: #1c1f23;
+  --sidebar-border: #c3c7c2;
+  --sidebar-ring: #1f56a5;
 }
 
 .dark {
-  --background: #0b0716; /* deep violet-black */
-  --sheet: #140d26;
-  --foreground: #efeaff;
-  --ink: #efeaff;
-  --construct: #5a4a9c;
-  --brand: #c8ff3d; /* electric lime */
-  --brand-foreground: #0b0716;
-  --brand-muted: rgb(200 255 61 / 11%);
+  --background: #0e2940; /* blueprint */
+  --sheet: #113150;
+  --foreground: #e6eef5;
+  --ink: #e6eef5;
+  --construct: #3d6a91;
+  --brand: #8fd0ff;
+  --brand-foreground: #0e2940;
+  --brand-muted: rgb(143 208 255 / 12%);
 
   --pending: #f0bd5e;
   --paid: #74d6a1;
   --denied: #ff9483;
 
-  --card: #140d26;
-  --card-foreground: #efeaff;
-  --popover: #140d26;
-  --popover-foreground: #efeaff;
-  --primary: #efeaff;
-  --primary-foreground: #0b0716;
-  --secondary: #1e1538;
-  --secondary-foreground: #efeaff;
-  --muted: #1e1538;
-  --muted-foreground: #a99fc7;
-  --accent: #1e1538;
-  --accent-foreground: #efeaff;
+  --card: #113150;
+  --card-foreground: #e6eef5;
+  --popover: #113150;
+  --popover-foreground: #e6eef5;
+  --primary: #e6eef5;
+  --primary-foreground: #0e2940;
+  --secondary: #173b5c;
+  --secondary-foreground: #e6eef5;
+  --muted: #173b5c;
+  --muted-foreground: #9db7cc;
+  --accent: #173b5c;
+  --accent-foreground: #e6eef5;
   --destructive: #ff9483;
-  --border: #3a2d63;
-  --input: #3a2d63;
-  --ring: #c8ff3d;
+  --border: #2b5377;
+  --input: #2b5377;
+  --ring: #8fd0ff;
 
-  --chart-1: #c8ff3d;
+  --chart-1: #8fd0ff;
   --chart-2: #74d6a1;
   --chart-3: #f0bd5e;
   --chart-4: #ff9483;
-  --chart-5: #a99fc7;
-  --sidebar: #140d26;
-  --sidebar-foreground: #efeaff;
-  --sidebar-primary: #efeaff;
-  --sidebar-primary-foreground: #0b0716;
-  --sidebar-accent: #1e1538;
-  --sidebar-accent-foreground: #efeaff;
-  --sidebar-border: #3a2d63;
-  --sidebar-ring: #c8ff3d;
+  --chart-5: #9db7cc;
+  --sidebar: #113150;
+  --sidebar-foreground: #e6eef5;
+  --sidebar-primary: #e6eef5;
+  --sidebar-primary-foreground: #0e2940;
+  --sidebar-accent: #173b5c;
+  --sidebar-accent-foreground: #e6eef5;
+  --sidebar-border: #2b5377;
+  --sidebar-ring: #8fd0ff;
 }
 
 @layer base {
@@ -411,8 +411,8 @@ html[data-bg='aurora'] body::before {
   filter: blur(48px);
   background:
     radial-gradient(38% 38% at 18% 22%, color-mix(in srgb, var(--brand) 38%, transparent), transparent 70%),
-    radial-gradient(34% 34% at 82% 28%, rgb(255 61 180 / 24%), transparent 70%),
-    radial-gradient(40% 40% at 55% 88%, rgb(120 80 255 / 24%), transparent 70%);
+    radial-gradient(34% 34% at 82% 28%, rgb(139 108 255 / 26%), transparent 70%),
+    radial-gradient(40% 40% at 55% 88%, rgb(0 200 190 / 20%), transparent 70%);
   animation: aurora-drift 26s ease-in-out infinite alternate;
 }
 @keyframes aurora-drift {
@@ -434,10 +434,10 @@ html[data-bg='network'] body {
   border: 1px solid var(--writing-card-border);
 }
 :root {
-  --writing-card-bg: #fffdf8; /* lighter than the paper page */
-  --writing-card-border: #c4b9a2;
+  --writing-card-bg: #fbfbf8; /* lighter than the vellum page */
+  --writing-card-border: #b9bdb7;
 }
 .dark {
-  --writing-card-bg: #060310; /* darker than the violet page */
-  --writing-card-border: #3a2d63;
+  --writing-card-bg: #071624; /* darker than the blueprint page */
+  --writing-card-border: #2b5377;
 }
