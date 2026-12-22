@@ -57,108 +57,114 @@
 
 /*
  * Workflow schematic design system.
- * Light = aged kraft paper with brown ink and stamp-red accent; dark = dark kraft with amber. Static paper texture only.
+ * Dune theme. Light = Arrakis day (sand, sun, spice-orange accent); dark = Arrakis night (indigo, twin moons, amber rim light).
  * Claim-state colours (pending / paid / denied) carry meaning — use them only
  * for state, never as decoration.
  */
 :root {
+  --sky: linear-gradient(180deg, #f6e8c8 0%, #efdab0 55%, #e6c690 100%);
+  --glow: radial-gradient(circle at 82% 13%, rgb(255 226 160 / 0.95) 0 34px, rgb(255 214 140 / 0.45) 35px 90px, transparent 360px);
+  --dunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath d='M0 230C180 170 330 205 520 172S900 118 1100 168 1350 212 1440 160V400H0Z' fill='%23e6c994' stroke='%23fff1cf' stroke-opacity='.6' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 292C200 232 380 302 600 252S1000 204 1200 262 1400 282 1440 250V400H0Z' fill='%23dcb880' stroke='%23fff1cf' stroke-opacity='.6' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 352C240 302 420 362 700 322S1100 292 1300 337 1420 352 1440 340V400H0Z' fill='%23d2a96c' stroke='%23fff1cf' stroke-opacity='.6' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --dust: rgb(120 70 20 / 0.28);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --vignette: radial-gradient(ellipse at 50% 40%, transparent 50%, rgb(90 55 20 / 0.22) 100%);
   --radius: 0.2rem;
 
-  --background: #dccaa5; /* kraft paper */
-  --sheet: #e9dcbf; /* raised sheet */
-  --foreground: #2b2016; /* graphite ink */
-  --ink: #2b2016;
-  --construct: #a58a5a; /* construction-line blue */
-  --brand: #8c2a17; /* drafting-ink blue */
-  --brand-foreground: #efe4cb;
-  --brand-muted: rgb(140 42 23 / 9%);
+  --background: #efdcb4; /* Arrakis day sand */
+  --sheet: #f7ecd0; /* raised sheet */
+  --foreground: #2a1608; /* graphite ink */
+  --ink: #2a1608;
+  --construct: #b88a52; /* construction-line blue */
+  --brand: #b4440e; /* drafting-ink blue */
+  --brand-foreground: #faf2dc;
+  --brand-muted: rgb(180 68 14 / 9%);
 
   --pending: #a86d12;
   --paid: #2c7a4b;
   --denied: #b0392c;
 
-  --card: #e9dcbf;
-  --card-foreground: #2b2016;
-  --popover: #efe4cb;
-  --popover-foreground: #2b2016;
-  --primary: #2b2016;
-  --primary-foreground: #e9dcbf;
-  --secondary: #cdb98f;
-  --secondary-foreground: #2b2016;
-  --muted: #cdb98f;
-  --muted-foreground: #5e4d3a;
-  --accent: #cdb98f;
-  --accent-foreground: #2b2016;
+  --card: #f7ecd0;
+  --card-foreground: #2a1608;
+  --popover: #faf2dc;
+  --popover-foreground: #2a1608;
+  --primary: #2a1608;
+  --primary-foreground: #f7ecd0;
+  --secondary: #e5cd9d;
+  --secondary-foreground: #2a1608;
+  --muted: #e5cd9d;
+  --muted-foreground: #644626;
+  --accent: #e5cd9d;
+  --accent-foreground: #2a1608;
   --destructive: #b0392c;
-  --border: #b39e74;
-  --input: #b39e74;
-  --ring: #8c2a17;
+  --border: #cfae78;
+  --input: #cfae78;
+  --ring: #b4440e;
 
-  --chart-1: #8c2a17;
+  --chart-1: #b4440e;
   --chart-2: #2c7a4b;
   --chart-3: #a86d12;
   --chart-4: #b0392c;
-  --chart-5: #5e4d3a;
-  --sidebar: #e9dcbf;
-  --sidebar-foreground: #2b2016;
-  --sidebar-primary: #2b2016;
-  --sidebar-primary-foreground: #e9dcbf;
-  --sidebar-accent: #cdb98f;
-  --sidebar-accent-foreground: #2b2016;
-  --sidebar-border: #b39e74;
-  --sidebar-ring: #8c2a17;
+  --chart-5: #644626;
+  --sidebar: #f7ecd0;
+  --sidebar-foreground: #2a1608;
+  --sidebar-primary: #2a1608;
+  --sidebar-primary-foreground: #f7ecd0;
+  --sidebar-accent: #e5cd9d;
+  --sidebar-accent-foreground: #2a1608;
+  --sidebar-border: #cfae78;
+  --sidebar-ring: #b4440e;
 }
 
 .dark {
+  --sky: linear-gradient(180deg, #0b0816 0%, #170f22 55%, #3a1b27 100%);
+  --glow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMaxYMin slice'%3E%3Cdefs%3E%3CradialGradient id='g' cx='1210' cy='125' r='300' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffbe78' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23ffbe78' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='1210' cy='125' r='300' fill='url(%23g)'/%3E%3Ccircle cx='1210' cy='125' r='15' fill='%23fff0da'/%3E%3Ccircle cx='1300' cy='200' r='8' fill='%23bed2ff' fill-opacity='.8'/%3E%3C/svg%3E");
+  --dunes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='none'%3E%3Cpath d='M0 230C180 170 330 205 520 172S900 118 1100 168 1350 212 1440 160V400H0Z' fill='%232b1a2c' stroke='%23ff9a3c' stroke-opacity='.3' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 292C200 232 380 302 600 252S1000 204 1200 262 1400 282 1440 250V400H0Z' fill='%231d1222' stroke='%23ff9a3c' stroke-opacity='.3' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 352C240 302 420 362 700 322S1100 292 1300 337 1420 352 1440 340V400H0Z' fill='%23110a16' stroke='%23ff9a3c' stroke-opacity='.3' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --dust: rgb(255 170 90 / 0.55);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --vignette: radial-gradient(ellipse at 50% 40%, transparent 50%, rgb(0 0 0 / 0.35) 100%);
-  --background: #1d1812; /* dark kraft */
-  --sheet: #262016;
-  --foreground: #eadcbc;
-  --ink: #eadcbc;
-  --construct: #6b5a3c;
-  --brand: #e3a857;
-  --brand-foreground: #1d1812;
-  --brand-muted: rgb(227 168 87 / 12%);
+  --background: #130d18; /* Arrakis night */
+  --sheet: #1c1322;
+  --foreground: #f1e4cc;
+  --ink: #f1e4cc;
+  --construct: #6a4a52;
+  --brand: #ff9a3c;
+  --brand-foreground: #130d18;
+  --brand-muted: rgb(255 154 60 / 12%);
 
   --pending: #f0bd5e;
   --paid: #74d6a1;
   --denied: #ff9483;
 
-  --card: #262016;
-  --card-foreground: #eadcbc;
-  --popover: #262016;
-  --popover-foreground: #eadcbc;
-  --primary: #eadcbc;
-  --primary-foreground: #1d1812;
-  --secondary: #30281c;
-  --secondary-foreground: #eadcbc;
-  --muted: #30281c;
-  --muted-foreground: #a99877;
-  --accent: #30281c;
-  --accent-foreground: #eadcbc;
+  --card: #1c1322;
+  --card-foreground: #f1e4cc;
+  --popover: #1c1322;
+  --popover-foreground: #f1e4cc;
+  --primary: #f1e4cc;
+  --primary-foreground: #130d18;
+  --secondary: #271a2d;
+  --secondary-foreground: #f1e4cc;
+  --muted: #271a2d;
+  --muted-foreground: #b2a08a;
+  --accent: #271a2d;
+  --accent-foreground: #f1e4cc;
   --destructive: #ff9483;
-  --border: #4a3e2b;
-  --input: #4a3e2b;
-  --ring: #e3a857;
+  --border: #43304a;
+  --input: #43304a;
+  --ring: #ff9a3c;
 
-  --chart-1: #e3a857;
+  --chart-1: #ff9a3c;
   --chart-2: #74d6a1;
   --chart-3: #f0bd5e;
   --chart-4: #ff9483;
-  --chart-5: #a99877;
-  --sidebar: #262016;
-  --sidebar-foreground: #eadcbc;
-  --sidebar-primary: #eadcbc;
-  --sidebar-primary-foreground: #1d1812;
-  --sidebar-accent: #30281c;
-  --sidebar-accent-foreground: #eadcbc;
-  --sidebar-border: #4a3e2b;
-  --sidebar-ring: #e3a857;
+  --chart-5: #b2a08a;
+  --sidebar: #1c1322;
+  --sidebar-foreground: #f1e4cc;
+  --sidebar-primary: #f1e4cc;
+  --sidebar-primary-foreground: #130d18;
+  --sidebar-accent: #271a2d;
+  --sidebar-accent-foreground: #f1e4cc;
+  --sidebar-border: #43304a;
+  --sidebar-ring: #ff9a3c;
 }
 
 @layer base {
@@ -173,18 +179,41 @@
     font-family: var(--font-sans);
     font-stretch: 100%;
     line-height: 1.6;
-    /* Aged kraft paper: edge ageing + horizontal fibres + fine grain (all generated, static). */
-    background-image: var(--fibre), var(--grain);
-    background-size: 420px 420px, 220px 220px;
   }
-  /* Edge ageing: a single fixed overlay, so scrolling never repaints the textures */
+  /* Arrakis backdrop: sky + sun/moons + dunes in one fixed layer (no scroll repaints) */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    /* top to bottom: sun/moons, wind-swept sand fibres, fine grain, dunes, sky */
+    background-image: var(--glow), var(--fibre), var(--grain), var(--dunes), var(--sky);
+    background-size: 100% 100%, 420px 420px, 220px 220px, 100% 34%, 100% 100%;
+    background-position: 0 0, 0 0, 0 0, center bottom, 0 0;
+    background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat;
+  }
+  /* Drifting spice dust: transform-only animation, one tile wide, seamless */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0 -640px;
     z-index: -1;
     pointer-events: none;
-    background: var(--vignette);
+    background-image:
+      radial-gradient(1.5px 1.5px at 40px 90px, var(--dust), transparent),
+      radial-gradient(1px 1px at 210px 300px, var(--dust), transparent),
+      radial-gradient(2px 2px at 420px 160px, var(--dust), transparent),
+      radial-gradient(1px 1px at 560px 460px, var(--dust), transparent),
+      radial-gradient(1.5px 1.5px at 130px 540px, var(--dust), transparent);
+    background-size: 640px 640px;
+    animation: spice-drift 70s linear infinite;
+  }
+  @keyframes spice-drift {
+    to { transform: translate3d(-640px, 0, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::after { animation: none; }
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -385,10 +414,10 @@ a.tech-chip:hover {
   border: 1px solid var(--writing-card-border);
 }
 :root {
-  --writing-card-bg: #f1e6cc; /* lighter than the page */
-  --writing-card-border: #a8935f;
+  --writing-card-bg: #fbf3df; /* lighter than the page */
+  --writing-card-border: #c29c60;
 }
 .dark {
-  --writing-card-bg: #2a2318; /* lighter than the page */
-  --writing-card-border: #4a3e2b;
+  --writing-card-bg: #231829; /* lighter than the page */
+  --writing-card-border: #43304a;
 }

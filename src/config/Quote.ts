@@ -21,4 +21,8 @@ export const quotes = [
     quote: 'Premature optimization is the root of all evil.',
     author: 'Donald Knuth',
   },
+  {
+    quote: 'I must not fear. Fear is the mind-killer.',
+    author: 'Frank Herbert, Dune',
+  },
 ];
