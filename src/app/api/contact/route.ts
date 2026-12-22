@@ -34,10 +34,6 @@ function getClientIP(request: NextRequest): string {
   return 'unknown';
 }
 
-function escapeMarkdown(text: string): string {
-  return text.replace(/([_*[\]`])/g, '\\$1');
-}
-
 function checkRateLimit(clientIP: string): {
   allowed: boolean;
   remaining: number;
@@ -87,16 +83,16 @@ async function sendToTelegram(data: {
   }
 
   const message = `
-🔔 *New Contact Form Submission*
+🔔 New portfolio message
 
-👤 *Name:* ${escapeMarkdown(data.name.trim())}
-📧 *Email:* ${escapeMarkdown(data.email.trim())}
+👤 Name: ${data.name.trim()}
+📧 Email: ${data.email.trim()}
 
-💬 *Message:*
-${escapeMarkdown(data.message.trim())}
+💬 Message:
+${data.message.trim()}
 
-⏰ *Submitted:* ${new Date().toISOString()}
-📍 *Timezone:* ${Intl.DateTimeFormat().resolvedOptions().timeZone}
+⏰ Time: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST
+↩️ Reply to: ${data.email.trim()}
   `.trim();
 
   try {
@@ -110,7 +106,6 @@ ${escapeMarkdown(data.message.trim())}
       body: JSON.stringify({
         chat_id: telegramChatId,
         text: message,
-        parse_mode: 'Markdown',
       }),
     });
 

@@ -1,4 +1,4 @@
-import { systemPrompt } from '@/config/ChatPrompt';
+import { buildSystemPrompt } from '@/config/ChatPrompt';
 import { createParser } from 'eventsource-parser';
 import { NextRequest, NextResponse } from 'next/server';
 import * as z from 'zod';
@@ -95,9 +95,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      console.error('GEMINI_API_KEY not configured');
+    const llmKey = process.env.LLM_API_KEY;
+    const geminiKey = process.env.GEMINI_API_KEY;
+    if (!llmKey && !geminiKey) {
+      console.error('Neither LLM_API_KEY nor GEMINI_API_KEY is configured');
       return NextResponse.json(
         { error: 'AI service not configured' },
         { status: 500 },
@@ -116,48 +117,72 @@ export async function POST(request: NextRequest) {
 
     const body = JSON.parse(rawBody);
     const validatedData = chatSchema.parse(body);
+    const systemPrompt = buildSystemPrompt();
 
-    // Prepare the request body for Gemini REST API
-    const requestBody = {
-      contents: [
-        {
-          parts: [{ text: systemPrompt }],
-          role: 'user',
+    let response: Response;
+    let provider: 'openai' | 'gemini';
+
+    if (llmKey) {
+      // Open-weight model (Llama, gpt-oss, ...) behind any OpenAI-compatible API, e.g. Groq.
+      provider = 'openai';
+      const baseUrl = (
+        process.env.LLM_BASE_URL ?? 'https://api.groq.com/openai/v1'
+      ).replace(/\/$/, '');
+      response = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${llmKey}`,
         },
-        {
-          parts: [
-            { text: 'I understand. I will act as your portfolio assistant.' },
+        body: JSON.stringify({
+          model: process.env.LLM_MODEL ?? 'llama-3.3-70b-versatile',
+          stream: true,
+          max_tokens: 400,
+          temperature: 0.6,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...validatedData.history.map((h) => ({
+              role: h.role === 'model' ? 'assistant' : 'user',
+              content: h.parts.map((p) => p.text).join(''),
+            })),
+            { role: 'user', content: validatedData.message },
           ],
-          role: 'model',
-        },
-        // Add conversation history
-        ...validatedData.history,
-        // Add current message
+        }),
+      });
+    } else {
+      provider = 'gemini';
+      const model = process.env.GEMINI_MODEL ?? 'gemini-flash-latest';
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
         {
-          parts: [{ text: validatedData.message }],
-          role: 'user',
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            // Header instead of ?key= so the key never lands in URLs or logs.
+            'x-goog-api-key': geminiKey as string,
+          },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [
+              ...validatedData.history,
+              { parts: [{ text: validatedData.message }], role: 'user' },
+            ],
+            generationConfig: {
+              maxOutputTokens: 512,
+              temperature: 0.7,
+              topP: 0.8,
+              topK: 40,
+            },
+          }),
         },
-      ],
-      generationConfig: {
-        maxOutputTokens: 512,
-        temperature: 0.7,
-        topP: 0.8,
-        topK: 40,
-      },
-    };
-
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:streamGenerateContent?alt=sse&key=${apiKey}`;
-
-    const response = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(requestBody),
-    });
+      );
+    }
 
     if (!response.ok) {
-      throw new Error(`Gemini API error: ${response.status}`);
+      const detail = await response.text().catch(() => '');
+      throw new Error(
+        `${provider} API error: ${response.status} ${detail.slice(0, 300)}`,
+      );
     }
 
     const encoder = new TextEncoder();
@@ -167,9 +192,13 @@ export async function POST(request: NextRequest) {
         try {
           const parser = createParser({
             onEvent: (event) => {
+              if (event.data === '[DONE]') return;
               try {
                 const data = JSON.parse(event.data);
-                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                const text =
+                  provider === 'openai'
+                    ? data?.choices?.[0]?.delta?.content
+                    : data?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (text) {
                   // Send as Server-Sent Event format
                   const sseData = `data: ${JSON.stringify({ text })}\n\n`;

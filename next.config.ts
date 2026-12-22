@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // The chat route reads content/chatbot-knowledge.md at runtime; make sure Vercel ships it.
+  outputFileTracingIncludes: { '/api/chat': ['./content/**/*'] },
   async headers() {
     return [
       {
