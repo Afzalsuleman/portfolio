@@ -11,16 +11,16 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="border-border bg-background/90 sticky top-0 z-50 border-b backdrop-blur-sm">
-      <nav className="container mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+    <header className="sticky top-0 z-50 px-3 pt-3">
+      <nav className="border-border bg-background/75 mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border px-4 py-2 shadow-sm backdrop-blur-md sm:px-5">
         <Link
           href="/"
           className="inline-flex shrink-0 items-center text-[1.05rem] font-semibold tracking-tight whitespace-nowrap sm:[font-stretch:125%]"
         >
-          <span className="border-foreground mr-2 inline-flex size-8 items-center justify-center border-2 text-xs font-bold tracking-tight">
+          <span className="border-foreground sm:mr-2 inline-flex size-8 items-center justify-center border-2 text-xs font-bold tracking-tight">
             {navbarConfig.mark}
           </span>
-          <span>{navbarConfig.wordmark}</span>
+          <span className="hidden sm:inline">{navbarConfig.wordmark}</span>
           <span className="text-muted-foreground hidden font-normal sm:inline">
             {' '}
             / {navbarConfig.subtitle}

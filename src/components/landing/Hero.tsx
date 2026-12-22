@@ -4,133 +4,106 @@ import React from 'react';
 
 import Container from '../common/Container';
 import { Button } from '../ui/button';
-import WorkflowSchematic from './WorkflowSchematic';
 
 export default function Hero() {
   const { name, kicker, role, headline, subheadline, buttons, skills } =
     heroConfig;
+  const [first, ...rest] = name.split(' ');
+  const last = rest.join(' ');
 
   return (
-    <Container className="max-w-5xl pt-12 md:pt-20">
-      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
-        {/* Left: introduction + stack */}
-        <div>
-          <p className="font-narrow text-brand text-sm font-semibold tracking-wide uppercase">
-            {kicker}
-          </p>
-          <h1 className="font-wide mt-3 text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02] font-semibold tracking-[-0.025em] text-balance">
-            {name}
-          </h1>
-          <p className="font-wide mt-3 text-lg font-medium sm:text-xl">{role}</p>
+    <section aria-label="Introduction">
+      <Container className="max-w-6xl pt-14 md:pt-24">
+        <p className="font-narrow text-brand flex items-center gap-3 text-sm font-semibold tracking-widest uppercase">
+          <span className="bg-brand h-px w-10" />
+          {kicker}
+        </p>
+        <h1 className="font-wide mt-5 text-[clamp(3.2rem,11.5vw,8rem)] leading-[0.92] font-semibold tracking-[-0.035em]">
+          <span className="block">{first}</span>
+          <span className="text-outline block md:ml-[7vw]">{last}</span>
+        </h1>
 
-          <p className="mt-6 max-w-[52ch] text-xl leading-snug font-semibold">
-            {headline}
+        <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1fr_1.15fr] md:items-start md:gap-14">
+          <p className="font-wide max-w-[20ch] text-xl leading-snug font-medium sm:text-2xl">
+            {role}
           </p>
-          <p className="text-muted-foreground mt-3 max-w-[58ch] leading-relaxed">
-            {subheadline}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {buttons.map((button) => (
-              <Button
-                key={button.text}
-                variant={button.variant as 'outline' | 'default'}
-                asChild
-              >
-                <Link href={button.href}>{button.text}</Link>
-              </Button>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <p className="font-narrow text-brand text-xs font-semibold tracking-wide uppercase">
-              Tech I work with
+          <div>
+            <p className="text-lg leading-snug font-semibold">{headline}</p>
+            <p className="text-muted-foreground mt-3 max-w-[58ch] leading-relaxed">
+              {subheadline}
             </p>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {skills.map((skill) => (
-                <li key={skill.name}>
-                  <a
-                    href={skill.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="border-brand/30 bg-brand-muted hover:border-brand hover:text-brand inline-block border px-2.5 py-1 text-xs font-medium transition-colors"
-                  >
-                    {skill.name}
-                  </a>
-                </li>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {buttons.map((button) => (
+                <Button
+                  key={button.text}
+                  variant={button.variant as 'outline' | 'default'}
+                  asChild
+                >
+                  <Link href={button.href}>{button.text}</Link>
+                </Button>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
+      </Container>
 
-        {/* Right: outcomes */}
-        <aside className="sheet flex flex-col p-6" aria-label="Outcomes">
-          <p className="font-narrow text-brand text-xs font-semibold tracking-wide uppercase">
+      {/* Outcomes ribbon */}
+      <Container className="mt-16 max-w-6xl md:mt-24" aria-label="Outcomes">
+        <div className="flex items-baseline justify-between gap-6">
+          <p className="font-narrow text-brand text-xs font-semibold tracking-widest uppercase">
             {outcomesConfig.kicker}
           </p>
-          <h2 className="font-wide mt-2 text-2xl leading-tight font-semibold tracking-tight text-balance">
+          <p className="font-wide text-right text-base font-medium sm:text-lg">
             {outcomesConfig.title}
-          </h2>
-
-          <dl className="mt-5 grid grid-cols-2 gap-px">
-            {outcomesConfig.stats.map((stat) => (
-              <div key={stat.label} className="border-border border p-3">
-                <dt className="font-wide text-brand text-2xl font-semibold">
-                  {stat.value}
-                </dt>
-                <dd className="text-muted-foreground mt-1 text-xs leading-snug">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-5 space-y-4">
-            {outcomesConfig.blocks.map((block) => (
-              <div key={block.title}>
-                <p className="text-brand font-semibold">{block.title}</p>
-                <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-                  {block.text}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <p className="border-border text-muted-foreground mt-auto border-t border-dashed pt-4 text-sm italic">
-            {outcomesConfig.tagline}
-          </p>
-        </aside>
-      </div>
-
-      <section className="mt-20 md:mt-28" aria-labelledby="featured-heading">
-        <div className="section-rule mb-8" />
-        <div className="mb-8 grid gap-4 md:grid-cols-[14rem_1fr] md:gap-12">
-          <div>
-            <p className="font-narrow text-brand text-xs font-semibold tracking-wide uppercase">
-              Featured work
-            </p>
-            <h2
-              id="featured-heading"
-              className="font-wide mt-2 text-2xl leading-tight font-semibold tracking-tight text-balance md:text-[1.7rem]"
-            >
-              The Unified Authentication Gateway
-            </h2>
-          </div>
-          <p className="text-muted-foreground max-w-[60ch] self-end leading-relaxed">
-            The module I designed, built and rolled out: one authentication
-            layer for a multi-market workforce platform. The figure below shows
-            how a worker signs in through it. Select any step for detail, or
-            read the full case study.
           </p>
         </div>
-        <WorkflowSchematic />
-        <Link
-          href="/projects/unified-authentication-gateway"
-          className="link-ink mt-5 inline-block text-sm font-medium"
-        >
-          Read the case study
-        </Link>
-      </section>
-    </Container>
+        <dl className="border-border divide-border mt-4 grid grid-cols-2 divide-x divide-y border-y md:grid-cols-4 md:divide-y-0">
+          {outcomesConfig.stats.map((stat) => (
+            <div key={stat.label} className="px-4 py-6 first:pl-0 md:px-6">
+              <dt className="font-wide text-brand text-[clamp(2rem,4.5vw,3.4rem)] leading-none font-semibold tracking-tight">
+                {stat.value}
+              </dt>
+              <dd className="text-muted-foreground mt-3 max-w-[22ch] text-sm leading-snug">
+                {stat.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1fr_1fr] md:gap-10">
+          {outcomesConfig.blocks.map((block) => (
+            <div key={block.title}>
+              <p className="font-semibold">{block.title}</p>
+              <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+                {block.text}
+              </p>
+            </div>
+          ))}
+          <p className="text-muted-foreground self-end text-sm italic">
+            {outcomesConfig.tagline}
+          </p>
+        </div>
+      </Container>
+
+      {/* Tech marquee */}
+      <div
+        className="marquee border-border mt-14 border-y py-4 md:mt-20"
+        aria-label="Tech I work with"
+      >
+        <ul className="marquee-track font-narrow text-muted-foreground text-sm font-semibold tracking-widest uppercase">
+          {[...skills, ...skills].map((skill, i) => (
+            <li
+              key={`${skill.name}-${i}`}
+              aria-hidden={i >= skills.length ? true : undefined}
+              className="flex items-center"
+            >
+              {skill.name}
+              <span className="text-brand mx-8" aria-hidden="true">
+                ✦
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

@@ -1,30 +1,31 @@
 import { philosophy } from '@/config/Philosophy';
 import React from 'react';
 
-import Section from '../common/Section';
+import Chapter from '../common/Chapter';
 
 export default function Philosophy() {
   return (
-    <Section
+    <Chapter
       id="notes"
-      heading="General notes"
-      description="Every drawing set carries its notes. These are the ones that apply to everything I build."
+      num="V"
+      label="General notes"
+      title="Principles that apply to everything I build"
     >
-      <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+      <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
         {philosophy.map((principle, index) => (
-          <li key={principle.title} className="grid grid-cols-[1.75rem_1fr]">
-            <span className="metric-value text-muted-foreground font-semibold">
-              {index + 1}.
+          <li key={principle.title} className="border-border border-t pt-6">
+            <span className="font-wide text-outline block text-6xl leading-none font-semibold">
+              {String(index + 1).padStart(2, '0')}
             </span>
-            <div>
-              <h3 className="font-semibold">{principle.title}</h3>
-              <p className="text-muted-foreground mt-1.5 text-[0.95rem] leading-relaxed">
-                {principle.description}
-              </p>
-            </div>
+            <h3 className="font-wide mt-6 text-xl leading-snug font-semibold tracking-tight">
+              {principle.title}
+            </h3>
+            <p className="text-muted-foreground mt-2 leading-relaxed">
+              {principle.description}
+            </p>
           </li>
         ))}
       </ol>
-    </Section>
+    </Chapter>
   );
 }
