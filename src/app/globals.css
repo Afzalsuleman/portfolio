@@ -57,101 +57,101 @@
 
 /*
  * Workflow schematic design system.
- * Light = drafting vellum with graphite ink; dark = blueprint.
+ * Light = soft off-white with graphite ink; dark = calm slate. Flat, static, no texture.
  * Claim-state colours (pending / paid / denied) carry meaning — use them only
  * for state, never as decoration.
  */
 :root {
   --radius: 0.2rem;
 
-  --background: #e7e8e3; /* vellum */
-  --sheet: #eeefea; /* raised sheet */
+  --background: #f4f4f1; /* soft off-white */
+  --sheet: #fafaf8; /* raised sheet */
   --foreground: #1c1f23; /* graphite ink */
   --ink: #1c1f23;
-  --construct: #8db6cf; /* construction-line blue */
+  --construct: #a9b8c6; /* construction-line blue */
   --brand: #1f56a5; /* drafting-ink blue */
-  --brand-foreground: #f4f5f1;
+  --brand-foreground: #fcfcfb;
   --brand-muted: rgb(31 86 165 / 9%);
 
   --pending: #a86d12;
   --paid: #2c7a4b;
   --denied: #b0392c;
 
-  --card: #eeefea;
+  --card: #fafaf8;
   --card-foreground: #1c1f23;
-  --popover: #f4f5f1;
+  --popover: #fcfcfb;
   --popover-foreground: #1c1f23;
   --primary: #1c1f23;
-  --primary-foreground: #eeefea;
-  --secondary: #dcded8;
+  --primary-foreground: #fafaf8;
+  --secondary: #e8e8e3;
   --secondary-foreground: #1c1f23;
-  --muted: #dcded8;
-  --muted-foreground: #565c63;
-  --accent: #dcded8;
+  --muted: #e8e8e3;
+  --muted-foreground: #5c636b;
+  --accent: #e8e8e3;
   --accent-foreground: #1c1f23;
   --destructive: #b0392c;
-  --border: #c3c7c2;
-  --input: #c3c7c2;
+  --border: #d9dad5;
+  --input: #d9dad5;
   --ring: #1f56a5;
 
   --chart-1: #1f56a5;
   --chart-2: #2c7a4b;
   --chart-3: #a86d12;
   --chart-4: #b0392c;
-  --chart-5: #565c63;
-  --sidebar: #eeefea;
+  --chart-5: #5c636b;
+  --sidebar: #fafaf8;
   --sidebar-foreground: #1c1f23;
   --sidebar-primary: #1c1f23;
-  --sidebar-primary-foreground: #eeefea;
-  --sidebar-accent: #dcded8;
+  --sidebar-primary-foreground: #fafaf8;
+  --sidebar-accent: #e8e8e3;
   --sidebar-accent-foreground: #1c1f23;
-  --sidebar-border: #c3c7c2;
+  --sidebar-border: #d9dad5;
   --sidebar-ring: #1f56a5;
 }
 
 .dark {
-  --background: #0e2940; /* blueprint */
-  --sheet: #113150;
-  --foreground: #e6eef5;
-  --ink: #e6eef5;
-  --construct: #3d6a91;
+  --background: #10151b; /* calm slate */
+  --sheet: #161c24;
+  --foreground: #e8ecf0;
+  --ink: #e8ecf0;
+  --construct: #46566a;
   --brand: #8fd0ff;
-  --brand-foreground: #0e2940;
+  --brand-foreground: #10151b;
   --brand-muted: rgb(143 208 255 / 12%);
 
   --pending: #f0bd5e;
   --paid: #74d6a1;
   --denied: #ff9483;
 
-  --card: #113150;
-  --card-foreground: #e6eef5;
-  --popover: #113150;
-  --popover-foreground: #e6eef5;
-  --primary: #e6eef5;
-  --primary-foreground: #0e2940;
-  --secondary: #173b5c;
-  --secondary-foreground: #e6eef5;
-  --muted: #173b5c;
-  --muted-foreground: #9db7cc;
-  --accent: #173b5c;
-  --accent-foreground: #e6eef5;
+  --card: #161c24;
+  --card-foreground: #e8ecf0;
+  --popover: #161c24;
+  --popover-foreground: #e8ecf0;
+  --primary: #e8ecf0;
+  --primary-foreground: #10151b;
+  --secondary: #1d2530;
+  --secondary-foreground: #e8ecf0;
+  --muted: #1d2530;
+  --muted-foreground: #9aa6b3;
+  --accent: #1d2530;
+  --accent-foreground: #e8ecf0;
   --destructive: #ff9483;
-  --border: #2b5377;
-  --input: #2b5377;
+  --border: #2c3642;
+  --input: #2c3642;
   --ring: #8fd0ff;
 
   --chart-1: #8fd0ff;
   --chart-2: #74d6a1;
   --chart-3: #f0bd5e;
   --chart-4: #ff9483;
-  --chart-5: #9db7cc;
-  --sidebar: #113150;
-  --sidebar-foreground: #e6eef5;
-  --sidebar-primary: #e6eef5;
-  --sidebar-primary-foreground: #0e2940;
-  --sidebar-accent: #173b5c;
-  --sidebar-accent-foreground: #e6eef5;
-  --sidebar-border: #2b5377;
+  --chart-5: #9aa6b3;
+  --sidebar: #161c24;
+  --sidebar-foreground: #e8ecf0;
+  --sidebar-primary: #e8ecf0;
+  --sidebar-primary-foreground: #10151b;
+  --sidebar-accent: #1d2530;
+  --sidebar-accent-foreground: #e8ecf0;
+  --sidebar-border: #2c3642;
   --sidebar-ring: #8fd0ff;
 }
 
@@ -167,33 +167,13 @@
     font-family: var(--font-sans);
     font-stretch: 100%;
     line-height: 1.6;
-    /* Drafting grid: fine 8px construction lines with a stronger 64px major grid */
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--construct) 16%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--construct) 16%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--construct) 7%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--construct) 7%, transparent) 1px,
-        transparent 1px
-      );
-    background-size:
-      64px 64px,
-      64px 64px,
-      8px 8px,
-      8px 8px;
+    /* Calm, flat surface: one soft, static light at the top, nothing else */
+    background-image: radial-gradient(
+      80% 50% at 50% -10%,
+      color-mix(in srgb, var(--brand) 7%, transparent),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
     background-attachment: fixed;
   }
   :focus-visible {
@@ -389,55 +369,16 @@ a.tech-chip:hover {
   border-radius: 0;
 }
 
-/* ---- Alternative page backgrounds (chosen with the switcher, html[data-bg]) ---- */
-html[data-bg='aurora'] body {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in srgb, var(--brand) 22%, transparent) 1px,
-    transparent 0
-  );
-  background-size: 26px 26px;
-  background-attachment: fixed;
-}
-html[data-bg='aurora'] body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-html[data-bg='aurora'] body::before {
-  inset: -25%;
-  filter: blur(48px);
-  background:
-    radial-gradient(38% 38% at 18% 22%, color-mix(in srgb, var(--brand) 38%, transparent), transparent 70%),
-    radial-gradient(34% 34% at 82% 28%, rgb(139 108 255 / 26%), transparent 70%),
-    radial-gradient(40% 40% at 55% 88%, rgb(0 200 190 / 20%), transparent 70%);
-  animation: aurora-drift 26s ease-in-out infinite alternate;
-}
-@keyframes aurora-drift {
-  from { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); }
-  to { transform: translate3d(5%, 4%, 0) rotate(8deg) scale(1.12); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-bg='aurora'] body::before { animation: none; }
-}
-
-/* Canvas backgrounds draw their own effect; drop the static grid behind them. */
-html[data-bg='network'] body {
-  background-image: none;
-}
-
 /* Writing cards: a flat surface that is clearly a different shade from the page, in both themes */
 .writing-card {
   background: var(--writing-card-bg);
   border: 1px solid var(--writing-card-border);
 }
 :root {
-  --writing-card-bg: #fbfbf8; /* lighter than the vellum page */
-  --writing-card-border: #b9bdb7;
+  --writing-card-bg: #ffffff; /* lighter than the page */
+  --writing-card-border: #cfd1cb;
 }
 .dark {
-  --writing-card-bg: #071624; /* darker than the blueprint page */
-  --writing-card-border: #2b5377;
+  --writing-card-bg: #1a212b; /* lighter than the page */
+  --writing-card-border: #2c3642;
 }

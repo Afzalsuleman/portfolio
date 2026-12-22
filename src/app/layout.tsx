@@ -1,7 +1,6 @@
 import ChatBubble from '@/components/common/ChatBubble';
 import Footer from '@/components/common/Footer';
 import Navbar from '@/components/common/Navbar';
-import BackgroundManager from '@/components/common/BackgroundManager';
 import { Quote } from '@/components/common/Quote';
 import { Toaster } from '@/components/ui/sonner';
 import { generateMetadata as getMetadata, siteConfig } from '@/config/Meta';
@@ -70,7 +69,6 @@ export default function RootLayout({
             <Footer />
             <ChatBubble />
             <Toaster />
-            <BackgroundManager />
           </SmoothScroll>
         </body>
       </html>
