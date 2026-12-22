@@ -57,104 +57,108 @@
 
 /*
  * Workflow schematic design system.
- * Light = sage paper with deep-teal accent; dark = green-charcoal with mint accent. Fine static paper grain only.
+ * Light = aged kraft paper with brown ink and stamp-red accent; dark = dark kraft with amber. Static paper texture only.
  * Claim-state colours (pending / paid / denied) carry meaning — use them only
  * for state, never as decoration.
  */
 :root {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --vignette: radial-gradient(ellipse at 50% 40%, transparent 50%, rgb(90 55 20 / 0.22) 100%);
   --radius: 0.2rem;
 
-  --background: #e8ebe3; /* sage paper */
-  --sheet: #f1f3ec; /* raised sheet */
-  --foreground: #1b2421; /* graphite ink */
-  --ink: #1b2421;
-  --construct: #8fb0a6; /* construction-line blue */
-  --brand: #14695f; /* drafting-ink blue */
-  --brand-foreground: #f6f8f2;
-  --brand-muted: rgb(20 105 95 / 9%);
+  --background: #dccaa5; /* kraft paper */
+  --sheet: #e9dcbf; /* raised sheet */
+  --foreground: #2b2016; /* graphite ink */
+  --ink: #2b2016;
+  --construct: #a58a5a; /* construction-line blue */
+  --brand: #8c2a17; /* drafting-ink blue */
+  --brand-foreground: #efe4cb;
+  --brand-muted: rgb(140 42 23 / 9%);
 
   --pending: #a86d12;
   --paid: #2c7a4b;
   --denied: #b0392c;
 
-  --card: #f1f3ec;
-  --card-foreground: #1b2421;
-  --popover: #f6f8f2;
-  --popover-foreground: #1b2421;
-  --primary: #1b2421;
-  --primary-foreground: #f1f3ec;
-  --secondary: #dadfd5;
-  --secondary-foreground: #1b2421;
-  --muted: #dadfd5;
-  --muted-foreground: #55605a;
-  --accent: #dadfd5;
-  --accent-foreground: #1b2421;
+  --card: #e9dcbf;
+  --card-foreground: #2b2016;
+  --popover: #efe4cb;
+  --popover-foreground: #2b2016;
+  --primary: #2b2016;
+  --primary-foreground: #e9dcbf;
+  --secondary: #cdb98f;
+  --secondary-foreground: #2b2016;
+  --muted: #cdb98f;
+  --muted-foreground: #5e4d3a;
+  --accent: #cdb98f;
+  --accent-foreground: #2b2016;
   --destructive: #b0392c;
-  --border: #c3cabe;
-  --input: #c3cabe;
-  --ring: #14695f;
+  --border: #b39e74;
+  --input: #b39e74;
+  --ring: #8c2a17;
 
-  --chart-1: #14695f;
+  --chart-1: #8c2a17;
   --chart-2: #2c7a4b;
   --chart-3: #a86d12;
   --chart-4: #b0392c;
-  --chart-5: #55605a;
-  --sidebar: #f1f3ec;
-  --sidebar-foreground: #1b2421;
-  --sidebar-primary: #1b2421;
-  --sidebar-primary-foreground: #f1f3ec;
-  --sidebar-accent: #dadfd5;
-  --sidebar-accent-foreground: #1b2421;
-  --sidebar-border: #c3cabe;
-  --sidebar-ring: #14695f;
+  --chart-5: #5e4d3a;
+  --sidebar: #e9dcbf;
+  --sidebar-foreground: #2b2016;
+  --sidebar-primary: #2b2016;
+  --sidebar-primary-foreground: #e9dcbf;
+  --sidebar-accent: #cdb98f;
+  --sidebar-accent-foreground: #2b2016;
+  --sidebar-border: #b39e74;
+  --sidebar-ring: #8c2a17;
 }
 
 .dark {
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --background: #151a18; /* green-charcoal */
-  --sheet: #1b221f;
-  --foreground: #ece9de;
-  --ink: #ece9de;
-  --construct: #4f6a60;
-  --brand: #7ed6b8;
-  --brand-foreground: #151a18;
-  --brand-muted: rgb(126 214 184 / 12%);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .4' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .7 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --vignette: radial-gradient(ellipse at 50% 40%, transparent 50%, rgb(0 0 0 / 0.35) 100%);
+  --background: #1d1812; /* dark kraft */
+  --sheet: #262016;
+  --foreground: #eadcbc;
+  --ink: #eadcbc;
+  --construct: #6b5a3c;
+  --brand: #e3a857;
+  --brand-foreground: #1d1812;
+  --brand-muted: rgb(227 168 87 / 12%);
 
   --pending: #f0bd5e;
   --paid: #74d6a1;
   --denied: #ff9483;
 
-  --card: #1b221f;
-  --card-foreground: #ece9de;
-  --popover: #1b221f;
-  --popover-foreground: #ece9de;
-  --primary: #ece9de;
-  --primary-foreground: #151a18;
-  --secondary: #232c28;
-  --secondary-foreground: #ece9de;
-  --muted: #232c28;
-  --muted-foreground: #a0aba4;
-  --accent: #232c28;
-  --accent-foreground: #ece9de;
+  --card: #262016;
+  --card-foreground: #eadcbc;
+  --popover: #262016;
+  --popover-foreground: #eadcbc;
+  --primary: #eadcbc;
+  --primary-foreground: #1d1812;
+  --secondary: #30281c;
+  --secondary-foreground: #eadcbc;
+  --muted: #30281c;
+  --muted-foreground: #a99877;
+  --accent: #30281c;
+  --accent-foreground: #eadcbc;
   --destructive: #ff9483;
-  --border: #38433e;
-  --input: #38433e;
-  --ring: #7ed6b8;
+  --border: #4a3e2b;
+  --input: #4a3e2b;
+  --ring: #e3a857;
 
-  --chart-1: #7ed6b8;
+  --chart-1: #e3a857;
   --chart-2: #74d6a1;
   --chart-3: #f0bd5e;
   --chart-4: #ff9483;
-  --chart-5: #a0aba4;
-  --sidebar: #1b221f;
-  --sidebar-foreground: #ece9de;
-  --sidebar-primary: #ece9de;
-  --sidebar-primary-foreground: #151a18;
-  --sidebar-accent: #232c28;
-  --sidebar-accent-foreground: #ece9de;
-  --sidebar-border: #38433e;
-  --sidebar-ring: #7ed6b8;
+  --chart-5: #a99877;
+  --sidebar: #262016;
+  --sidebar-foreground: #eadcbc;
+  --sidebar-primary: #eadcbc;
+  --sidebar-primary-foreground: #1d1812;
+  --sidebar-accent: #30281c;
+  --sidebar-accent-foreground: #eadcbc;
+  --sidebar-border: #4a3e2b;
+  --sidebar-ring: #e3a857;
 }
 
 @layer base {
@@ -169,10 +173,18 @@
     font-family: var(--font-sans);
     font-stretch: 100%;
     line-height: 1.6;
-    /* Fine paper grain (generated, static). Tinted dark on light, light on dark. */
-    background-image: var(--grain);
-    background-size: 220px 220px;
-    background-attachment: fixed;
+    /* Aged kraft paper: edge ageing + horizontal fibres + fine grain (all generated, static). */
+    background-image: var(--fibre), var(--grain);
+    background-size: 420px 420px, 220px 220px;
+  }
+  /* Edge ageing: a single fixed overlay, so scrolling never repaints the textures */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--vignette);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -373,10 +385,10 @@ a.tech-chip:hover {
   border: 1px solid var(--writing-card-border);
 }
 :root {
-  --writing-card-bg: #f8f9f4; /* lighter than the page */
-  --writing-card-border: #b8c0b3;
+  --writing-card-bg: #f1e6cc; /* lighter than the page */
+  --writing-card-border: #a8935f;
 }
 .dark {
-  --writing-card-bg: #202925; /* lighter than the page */
-  --writing-card-border: #38433e;
+  --writing-card-bg: #2a2318; /* lighter than the page */
+  --writing-card-border: #4a3e2b;
 }
