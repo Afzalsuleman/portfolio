@@ -1,23 +1,14 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**
- * Review build: four Dune doodles on one fixed canvas, switchable from a small
- * dropdown (bottom left). All are decorative silhouettes with pointer-events
- * none. Remove the dropdown once one is chosen.
+ * Two decorative Dune silhouettes on one fixed canvas (pointer-events none):
+ *  - a Fremen in a stillsuit who walks the dune crest as you scroll, and
+ *  - a desert hawk that circles the sky, drawn toward the cursor.
+ * When the Fremen stands still he turns to watch the hawk.
+ * Off for reduced motion.
  */
-
-type Mode = 'off' | 'ornithopter' | 'mouse' | 'fremen' | 'hawk';
-
-const OPTIONS: Array<{ value: Mode; label: string }> = [
-  { value: 'off', label: 'Off' },
-  { value: 'ornithopter', label: 'Ornithopter (scroll)' },
-  { value: 'mouse', label: "Muad'Dib mouse (cursor)" },
-  { value: 'fremen', label: 'Fremen walker (scroll)' },
-  { value: 'hawk', label: 'Desert hawk (cursor)' },
-];
-const STORAGE_KEY = 'doodle';
 
 interface Env {
   ctx: CanvasRenderingContext2D;
@@ -28,215 +19,22 @@ interface Env {
   ink: string;
   paper: string;
   accent: string;
+  tube: string;
   mouse: { x: number; y: number; moved: number };
   scrollP: number;
-  scrollDir: number; // smoothed -1..1
-  scrollSpeed: number; // px per frame, smoothed absolute
-  scrollY: number;
+  /** 0.2..1: figures dim when the cursor is close, so they never hide what is being read */
+  fade: number;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(b, n));
 
 /* ------------------------------------------------------------------ */
-/* 1. Ornithopter: a dragonfly-winged flyer that crosses the sky as you scroll */
+/* Dune crest: the mid dune of the backdrop (viewBox 1440x400) as cubic segments */
 /* ------------------------------------------------------------------ */
-interface OrnState {
-  x: number;
-  y: number;
-  dir: number;
-  tilt: number;
-}
-function drawOrnithopter(env: Env, s: OrnState) {
-  const { ctx, W, H, t } = env;
-  const targetX = lerp(0.06, 0.9, env.scrollP) * W;
-  const targetY = H * (0.2 + 0.07 * Math.sin(env.scrollP * Math.PI * 3));
-  const px = s.x;
-  s.x = lerp(s.x, targetX, 0.05);
-  s.y = lerp(s.y, targetY + Math.sin(t * 0.0021) * 9, 0.08);
-  const vx = s.x - px;
-  if (Math.abs(env.scrollDir) > 0.15) s.dir = env.scrollDir > 0 ? 1 : -1;
-  s.tilt = lerp(s.tilt, clamp(vx * 0.05, -0.35, 0.35), 0.1);
-
-  ctx.save();
-  ctx.translate(s.x, s.y);
-  ctx.scale(s.dir, 1);
-  ctx.rotate(s.tilt * s.dir);
-  const sc = clamp(W / 1300, 0.7, 1.15) * 1.35;
-  ctx.scale(sc, sc);
-  ctx.fillStyle = env.ink;
-  ctx.strokeStyle = env.ink;
-
-  // wings: two pairs beating in alternation (a ghost frame shows the blur)
-  const wing = (px2: number, phase: number, len: number) => {
-    for (const ghost of [0.32, 0]) {
-      const a = -0.5 + 0.95 * Math.sin(t * 0.03 + phase - ghost * 2.2);
-      ctx.save();
-      ctx.translate(px2, -5);
-      ctx.rotate(a - Math.PI / 2 + 0.55);
-      ctx.globalAlpha = ghost ? 0.22 : 0.6;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(len * 0.55, -7, len, -1.5);
-      ctx.quadraticCurveTo(len * 0.55, 4, 0, 1.6);
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-  };
-  wing(8, 0, 50);
-  wing(-8, Math.PI, 46);
-
-  // tail boom + fin
-  ctx.beginPath();
-  ctx.moveTo(-18, -2.4);
-  ctx.lineTo(-62, -3.6);
-  ctx.lineTo(-62, -1.6);
-  ctx.lineTo(-18, 3);
-  ctx.closePath();
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(-62, -3.6);
-  ctx.lineTo(-68, -12);
-  ctx.lineTo(-57, -3.6);
-  ctx.closePath();
-  ctx.fill();
-
-  // fuselage
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 25, 8, 0, 0, Math.PI * 2);
-  ctx.fill();
-  // canopy (a lighter window)
-  ctx.globalAlpha = 0.9;
-  ctx.fillStyle = env.paper;
-  ctx.beginPath();
-  ctx.ellipse(13, -2.5, 8, 3.6, -0.15, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalAlpha = 1;
-  // skids
-  ctx.lineWidth = 1.6;
-  ctx.beginPath();
-  ctx.moveTo(-10, 8);
-  ctx.lineTo(-12, 13);
-  ctx.lineTo(10, 13);
-  ctx.moveTo(8, 8);
-  ctx.lineTo(10, 13);
-  ctx.stroke();
-  ctx.restore();
-}
-
-/* ------------------------------------------------------------------ */
-/* 2. Muad'Dib: the desert kangaroo mouse that follows the cursor */
-/* ------------------------------------------------------------------ */
-interface MouseState {
-  x: number;
-  y: number;
-  dir: number;
-  hop: number;
-  wander: number;
-}
-function drawMouse(env: Env, s: MouseState) {
-  const { ctx, W, H, t, dt } = env;
-  const idle = t - env.mouse.moved > 5000;
-  let tx = env.mouse.x;
-  let ty = env.mouse.y;
-  if (idle) {
-    tx = W * (0.5 + 0.38 * Math.sin(t * 0.0002));
-    ty = H - 40;
-  }
-  const dx = tx - s.x;
-  const dy = ty - s.y;
-  const dist = Math.hypot(dx, dy);
-  const stopAt = idle ? 8 : 64;
-  const moving = dist > stopAt;
-  if (moving) {
-    const sp = Math.min(7.5, 2 + dist * 0.02) * dt;
-    s.x += (dx / dist) * sp;
-    s.y += (dy / dist) * sp;
-    s.hop += 0.2 * dt * (sp / 4 + 0.6);
-    s.dir = dx >= 0 ? 1 : -1;
-  } else {
-    s.hop *= 0.9;
-  }
-  const bounce = moving ? Math.abs(Math.sin(s.hop)) : 0;
-  const lift = bounce * 15;
-  const squash = moving ? 1 - 0.14 * (1 - bounce) : 1;
-
-  ctx.save();
-  ctx.translate(s.x, s.y);
-  // ground shadow
-  ctx.globalAlpha = 0.22;
-  ctx.fillStyle = env.ink;
-  ctx.beginPath();
-  ctx.ellipse(0, 1, 10 - lift * 0.2, 2.4, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.translate(0, -lift);
-  ctx.scale(s.dir * 1.45, squash * 1.45);
-  ctx.fillStyle = env.ink;
-  ctx.strokeStyle = env.ink;
-  ctx.lineCap = 'round';
-
-  // tail with a tuft
-  ctx.lineWidth = 1.7;
-  ctx.beginPath();
-  ctx.moveTo(-8, -8);
-  ctx.bezierCurveTo(-18, -8, -18, -22, -26, -20);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.ellipse(-26.5, -20.5, 3.2, 1.7, -0.4, 0, Math.PI * 2);
-  ctx.fill();
-  // big hind leg
-  ctx.beginPath();
-  ctx.ellipse(-3, -6.5, 5.6, 3.6, -0.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.lineWidth = 2.3;
-  ctx.beginPath();
-  ctx.moveTo(-1, -4);
-  ctx.lineTo(3, -1);
-  ctx.lineTo(8, -0.6);
-  ctx.stroke();
-  // body
-  ctx.beginPath();
-  ctx.ellipse(1, -11, 9.5, 6.4, -0.25, 0, Math.PI * 2);
-  ctx.fill();
-  // head, snout
-  ctx.beginPath();
-  ctx.arc(10, -15.5, 5.4, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(13, -18);
-  ctx.lineTo(19, -14.6);
-  ctx.lineTo(13.5, -12.5);
-  ctx.closePath();
-  ctx.fill();
-  // ears (twitch while sitting)
-  const twitch = moving ? 0 : Math.sin(t * 0.009) * 0.18;
-  ctx.save();
-  ctx.translate(8, -19.5);
-  ctx.rotate(-0.35 + twitch);
-  ctx.beginPath();
-  ctx.ellipse(0, -4.4, 2.5, 5.4, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-  // eye
-  ctx.fillStyle = env.paper;
-  ctx.beginPath();
-  ctx.arc(12, -16.6, 1.1, 0, Math.PI * 2);
-  ctx.fill();
-  // little front paw
-  ctx.fillStyle = env.ink;
-  ctx.beginPath();
-  ctx.ellipse(9, -7.6, 2.2, 1.4, 0.4, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-}
-
-/* ------------------------------------------------------------------ */
-/* 3. Fremen walker: strolls along the dune crest as you scroll */
-/* ------------------------------------------------------------------ */
-// The mid dune path of the backdrop (viewBox 1440x400), as cubic segments.
-const DUNE: Array<[number, number, number, number, number, number, number, number]> = [
+const DUNE: Array<
+  [number, number, number, number, number, number, number, number]
+> = [
   [0, 292, 200, 232, 380, 302, 600, 252],
   [600, 252, 820, 202, 1000, 204, 1200, 262],
   [1200, 262, 1400, 320, 1400, 282, 1440, 250],
@@ -249,114 +47,22 @@ function duneY(x: number) {
     for (let i = 0; i < 24; i++) {
       const m = (lo + hi) / 2;
       const u = 1 - m;
-      const bx = u * u * u * x0 + 3 * u * u * m * x1 + 3 * u * m * m * x2 + m * m * m * x3;
+      const bx =
+        u * u * u * x0 + 3 * u * u * m * x1 + 3 * u * m * m * x2 + m * m * m * x3;
       if (bx < x) lo = m;
       else hi = m;
     }
     const m = (lo + hi) / 2;
     const u = 1 - m;
-    return u * u * u * y0 + 3 * u * u * m * y1 + 3 * u * m * m * y2 + m * m * m * y3;
+    return (
+      u * u * u * y0 + 3 * u * u * m * y1 + 3 * u * m * m * y2 + m * m * m * y3
+    );
   }
   return 280;
 }
 
-interface FremenState {
-  x: number;
-  dir: number;
-  phase: number;
-  look: number;
-}
-function drawFremen(env: Env, s: FremenState) {
-  const { ctx, W, H, t } = env;
-  const targetX = lerp(0.04, 0.93, env.scrollP) * W;
-  const prev = s.x;
-  s.x = lerp(s.x, targetX, 0.06);
-  const vx = s.x - prev;
-  const walking = Math.abs(vx) > 0.15;
-  if (Math.abs(vx) > 0.15) s.dir = vx > 0 ? 1 : -1;
-  // Fremen walk without rhythm: an irregular stride, so the worms do not notice
-  if (walking) s.phase += Math.abs(vx) * 0.09 * (1 + 0.45 * Math.sin(t * 0.0037));
-  s.look = lerp(s.look, walking ? 0 : 1, 0.05);
-
-  const dune = H * 0.28;
-  const gy = H - dune + (duneY(s.x / W * 1440) / 400) * dune;
-  const sc = clamp(W / 1300, 0.85, 1.3) * 1.5;
-
-  ctx.save();
-  ctx.translate(s.x, gy + 3);
-  ctx.scale(s.dir * sc, sc);
-  ctx.fillStyle = env.ink;
-  ctx.strokeStyle = env.ink;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  const bob = walking ? Math.abs(Math.sin(s.phase)) * 1.8 : Math.sin(t * 0.002) * 0.4;
-
-  // legs
-  ctx.lineWidth = 3.4;
-  const stride = walking ? 7 : 1.5;
-  for (const k of [0, Math.PI]) {
-    const sw = Math.sin(s.phase + k) * stride;
-    ctx.beginPath();
-    ctx.moveTo(0, -17 - bob);
-    ctx.lineTo(sw * 0.6, -8 - bob * 0.5);
-    ctx.lineTo(sw, 0);
-    ctx.stroke();
-  }
-  // staff
-  ctx.lineWidth = 1.7;
-  ctx.beginPath();
-  ctx.moveTo(10, -30 - bob);
-  ctx.lineTo(13 + Math.sin(s.phase) * 2, 0);
-  ctx.stroke();
-
-  // cloak (sways at the hem)
-  const sway = walking ? Math.sin(s.phase * 1.0) * 3 : Math.sin(t * 0.0016) * 1.2;
-  ctx.beginPath();
-  ctx.moveTo(-5, -35 - bob);
-  ctx.quadraticCurveTo(6, -37 - bob, 7, -31 - bob);
-  ctx.quadraticCurveTo(10, -18, 9 + sway, -9);
-  ctx.lineTo(-11 + sway, -8);
-  ctx.quadraticCurveTo(-8, -22, -5, -35 - bob);
-  ctx.closePath();
-  ctx.fill();
-
-  // hooded head, turns up to look at the sky when standing still
-  ctx.save();
-  ctx.translate(0.5, -39 - bob);
-  ctx.rotate(-0.5 * s.look);
-  ctx.beginPath();
-  ctx.arc(0, 0, 5.3, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.beginPath();
-  ctx.moveTo(-3, -3);
-  ctx.lineTo(-10, 2);
-  ctx.lineTo(-3, 4);
-  ctx.closePath();
-  ctx.fill();
-  // face slit with blue-within-blue eyes
-  ctx.fillStyle = env.paper;
-  ctx.fillRect(1.2, -2, 4.6, 2.2);
-  ctx.fillStyle = '#2f7bd6';
-  ctx.beginPath();
-  ctx.arc(3.6, -0.9, 0.9, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-  ctx.restore();
-
-  // footprints in the sand while walking
-  if (walking && Math.random() < 0.08) {
-    ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.fillStyle = env.ink;
-    ctx.beginPath();
-    ctx.ellipse(s.x - s.dir * 16, gy + 4, 2.4, 1, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-}
-
 /* ------------------------------------------------------------------ */
-/* 4. Desert hawk: circles in the sky, drawn toward the cursor */
+/* Desert hawk */
 /* ------------------------------------------------------------------ */
 interface HawkState {
   a: number;
@@ -365,16 +71,15 @@ interface HawkState {
   h: number;
   bank: number;
 }
+
 function drawHawk(env: Env, s: HawkState) {
   const { ctx, W, H, t, dt } = env;
   s.a += 0.0105 * dt;
   const near = t - env.mouse.moved < 6000;
   const cx = lerp(W * 0.68, near ? env.mouse.x : W * 0.68, 0.4);
   const cy = lerp(H * 0.28, near ? env.mouse.y : H * 0.28, 0.35);
-  const rx = W * 0.16;
-  const ry = H * 0.11;
-  const tx = cx + Math.cos(s.a) * rx;
-  const ty = cy + Math.sin(s.a * 1.25) * ry;
+  const tx = cx + Math.cos(s.a) * W * 0.16;
+  const ty = cy + Math.sin(s.a * 1.25) * H * 0.11;
   const px = s.x;
   const py = s.y;
   s.x = lerp(s.x, tx, 0.05);
@@ -392,78 +97,365 @@ function drawHawk(env: Env, s: HawkState) {
   ctx.save();
   ctx.translate(s.x, s.y);
   ctx.rotate(s.h);
-  const sc = clamp(W / 1300, 0.8, 1.2) * 1.4;
+  const sc = clamp(W / 1300, 0.8, 1.2) * 1.75;
   ctx.scale(sc, sc);
+  ctx.shadowColor = env.paper;
+  ctx.shadowBlur = 3;
   ctx.fillStyle = env.ink;
   const flap = Math.sin(t * 0.0065) * 0.12;
 
-  // wings seen from above, swept back; banking lengthens one and shortens the other
-  for (const side of [-1, 1]) {
-    const L = 40 * (1 + side * s.bank * 0.28) * (1 + flap * 0.4);
+  // ---- tail: five feathers in a fan, with two pale bars
+  ctx.beginPath();
+  ctx.moveTo(-11, -3.2);
+  ctx.lineTo(-29, -7);
+  ctx.lineTo(-32, -3.2);
+  ctx.lineTo(-33, 0);
+  ctx.lineTo(-32, 3.2);
+  ctx.lineTo(-29, 7);
+  ctx.lineTo(-11, 3.2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = env.paper;
+  ctx.globalAlpha = 0.4 * env.fade;
+  ctx.lineWidth = 0.8;
+  for (let i = -2; i <= 2; i++) {
     ctx.beginPath();
-    ctx.moveTo(6, side * 3);
-    ctx.quadraticCurveTo(10, side * L * 0.55, -6, side * L);
-    // finger feathers
-    ctx.lineTo(-9, side * (L - 4));
-    ctx.lineTo(-11, side * (L - 9));
-    ctx.lineTo(-14, side * (L - 13));
-    ctx.quadraticCurveTo(-20, side * L * 0.5, -12, side * 4);
+    ctx.moveTo(-11, i * 1.2);
+    ctx.lineTo(-31, i * 3.1);
+    ctx.stroke();
+  }
+  ctx.lineWidth = 1.6;
+  for (const bx of [-19, -25]) {
+    ctx.beginPath();
+    ctx.moveTo(bx, -((-bx - 8) * 0.34 + 2));
+    ctx.lineTo(bx, (-bx - 8) * 0.34 + 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = env.fade;
+
+  // ---- wings, seen from above: swept back, scalloped trailing edge, splayed primaries
+  for (const side of [-1, 1]) {
+    const L = 42 * (1 + side * s.bank * 0.17) * (1 + flap * 0.4);
+    const leX = (u: number) => 6 - 15 * Math.pow(u / L, 1.35);
+    const chord = (u: number) => 19 * (1 - 0.5 * (u / L));
+    const teX = (u: number) =>
+      leX(u) - chord(u) - 1.3 * Math.abs(Math.sin(u * 0.85 + side));
+    const N = 22;
+
+    ctx.shadowColor = env.paper;
+    ctx.shadowBlur = 3;
+    ctx.fillStyle = env.ink;
+    ctx.beginPath();
+    ctx.moveTo(leX(0), side * 3);
+    for (let i = 1; i <= N; i++) {
+      const u = (i / N) * L * 0.9;
+      ctx.lineTo(leX(u), side * (3 + u));
+    }
+    for (let i = N; i >= 0; i--) {
+      const u = (i / N) * L * 0.9;
+      ctx.lineTo(teX(u), side * (3 + u));
+    }
     ctx.closePath();
     ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // primaries: five separate finger feathers that fan out at the tip
+    for (let k = 0; k < 5; k++) {
+      const u = L * (0.62 + 0.075 * k);
+      const baseX = leX(u) - chord(u) * (0.2 + 0.1 * k);
+      const spread = (k - 2) * 0.1 + flap * 0.6;
+      const len = 13 + (k === 2 ? 3 : 0) - k * 0.6;
+      ctx.save();
+      ctx.translate(baseX, side * (3 + u));
+      ctx.rotate(Math.PI + side * (0.42 + spread));
+      ctx.beginPath();
+      ctx.moveTo(0, -1.4);
+      ctx.quadraticCurveTo(len * 0.6, -2.2, len, 0);
+      ctx.quadraticCurveTo(len * 0.6, 2.2, 0, 1.4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // pale leading-edge band (coverts) and the feather lines on the secondaries
+    ctx.strokeStyle = env.paper;
+    ctx.globalAlpha = 0.3 * env.fade;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let i = 2; i <= N; i++) {
+      const u = (i / N) * L * 0.78;
+      const x = leX(u) - 3.4;
+      if (i === 2) ctx.moveTo(x, side * (3 + u));
+      else ctx.lineTo(x, side * (3 + u));
+    }
+    ctx.stroke();
+    ctx.lineWidth = 0.8;
+    ctx.globalAlpha = 0.28 * env.fade;
+    for (let i = 2; i < 9; i++) {
+      const u = (i / 10) * L * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(leX(u) - 6, side * (3 + u));
+      ctx.lineTo(teX(u) + 0.5, side * (3 + u));
+      ctx.stroke();
+    }
+    ctx.globalAlpha = env.fade;
   }
-  // tail fan
+
+  // ---- body, head, hooked beak, eye
+  ctx.fillStyle = env.ink;
+  ctx.shadowColor = env.paper;
+  ctx.shadowBlur = 3;
   ctx.beginPath();
-  ctx.moveTo(-10, -3);
-  ctx.lineTo(-27, -6);
-  ctx.lineTo(-30, 0);
-  ctx.lineTo(-27, 6);
-  ctx.lineTo(-10, 3);
-  ctx.closePath();
-  ctx.fill();
-  // body and head
-  ctx.beginPath();
-  ctx.ellipse(0, 0, 14, 4.8, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, 0, 14.5, 5.2, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(14, 0, 3.6, 0, Math.PI * 2);
+  ctx.arc(14.5, 0, 3.9, 0, Math.PI * 2);
   ctx.fill();
+  ctx.shadowBlur = 0;
   ctx.fillStyle = env.accent;
   ctx.beginPath();
-  ctx.moveTo(17, -1.3);
-  ctx.lineTo(22, 0.6);
-  ctx.lineTo(17, 1.7);
+  ctx.moveTo(17.6, -1.6);
+  ctx.quadraticCurveTo(23, -1, 23.2, 2.2);
+  ctx.quadraticCurveTo(21, 0.6, 17.6, 1.8);
   ctx.closePath();
   ctx.fill();
+  ctx.fillStyle = env.paper;
+  ctx.beginPath();
+  ctx.arc(15.6, -1.5, 0.9, 0, Math.PI * 2);
+  ctx.arc(15.6, 1.5, 0.9, 0, Math.PI * 2);
+  ctx.fill();
+  // pale chest streaks
+  ctx.strokeStyle = env.paper;
+  ctx.globalAlpha = 0.3 * env.fade;
+  ctx.lineWidth = 0.9;
+  for (let i = -2; i <= 2; i++) {
+    ctx.beginPath();
+    ctx.moveTo(8, i * 1.3);
+    ctx.lineTo(-6, i * 1.9);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = env.fade;
   ctx.restore();
+}
+
+/* ------------------------------------------------------------------ */
+/* Fremen in a stillsuit */
+/* ------------------------------------------------------------------ */
+interface FremenState {
+  x: number;
+  dir: number;
+  phase: number;
+  look: number;
+  headTilt: number;
+  cy: number;
+}
+
+function drawFremen(env: Env, s: FremenState, hawk: HawkState) {
+  const { ctx, W, H, t } = env;
+  const targetX = lerp(0.04, 0.93, env.scrollP) * W;
+  const prev = s.x;
+  s.x = lerp(s.x, targetX, 0.06);
+  const vx = s.x - prev;
+  const walking = Math.abs(vx) > 0.15;
+  if (walking) s.dir = vx > 0 ? 1 : -1;
+  // Fremen walk without rhythm, so the worms do not notice: an irregular stride
+  if (walking) s.phase += Math.abs(vx) * 0.09 * (1 + 0.45 * Math.sin(t * 0.0037));
+  s.look = lerp(s.look, walking ? 0 : 1, 0.05);
+
+  const dune = H * 0.28;
+  const gy = H - dune + (duneY((s.x / W) * 1440) / 400) * dune;
+  const sc = clamp(W / 1300, 0.85, 1.3) * 2.35;
+  s.cy = gy - 22 * sc;
+
+  // when standing still he turns to watch the hawk
+  if (!walking && s.look > 0.6) s.dir = hawk.x >= s.x ? 1 : -1;
+  const headY = gy - 44 * sc;
+  const toHawkY = clamp((headY - hawk.y) / H, -0.2, 1);
+  const wantTilt = s.look * clamp(toHawkY * 1.1, 0.05, 0.38);
+  s.headTilt = lerp(s.headTilt, wantTilt, 0.06);
+
+  ctx.save();
+  ctx.translate(s.x, gy + 3);
+  ctx.scale(s.dir * sc, sc);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.shadowColor = env.paper;
+  ctx.shadowBlur = 3;
+  ctx.fillStyle = env.ink;
+  ctx.strokeStyle = env.ink;
+  const bob = walking ? Math.abs(Math.sin(s.phase)) * 1.6 : Math.sin(t * 0.002) * 0.35;
+  const stride = walking ? 6.5 : 3;
+
+  // ---- walking staff (behind the body)
+  ctx.lineWidth = 1.6;
+  const staffSway = Math.sin(s.phase) * 2;
+  ctx.beginPath();
+  ctx.moveTo(9.5, -29 - bob);
+  ctx.lineTo(12.5 + staffSway, 0);
+  ctx.stroke();
+
+  // ---- stillsuit leggings and boots
+  ctx.lineWidth = 3.8;
+  for (const k of [Math.PI, 0]) {
+    const sw = Math.sin(s.phase + k + 1.1) * stride;
+    ctx.beginPath();
+    ctx.moveTo(0, -17 - bob);
+    ctx.lineTo(sw * 0.55, -8.5 - bob * 0.5);
+    ctx.lineTo(sw, -2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(sw + 1.6, -1.2, 3.6, 1.9, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---- stillsuit torso (a shade lighter than the cloak so the two read apart)
+  ctx.globalAlpha = 0.72 * env.fade;
+  ctx.beginPath();
+  ctx.moveTo(-4.4, -33 - bob);
+  ctx.quadraticCurveTo(0, -35 - bob, 4.6, -33 - bob);
+  ctx.lineTo(4, -16 - bob);
+  ctx.lineTo(-4, -16 - bob);
+  ctx.closePath();
+  ctx.fill();
+  ctx.globalAlpha = env.fade;
+
+  // ---- cloak (burnous): hangs from the shoulders, hem sways, back catches the wind
+  const sway = walking ? Math.sin(s.phase) * 3 : Math.sin(t * 0.0016) * 1.2;
+  const wind = Math.sin(t * 0.0042) * 1.4 + (walking ? 2.4 : 0);
+  ctx.beginPath();
+  ctx.moveTo(-6, -34.5 - bob);
+  ctx.quadraticCurveTo(0, -37 - bob, 5.5, -34 - bob);
+  ctx.quadraticCurveTo(8.5, -24, 8 + sway * 0.6, -10);
+  ctx.lineTo(5 + sway * 0.4, -9);
+  ctx.quadraticCurveTo(2, -20, -1, -30 - bob); // opening at the front
+  ctx.quadraticCurveTo(-9, -26, -13 - wind, -9 + sway * 0.4);
+  ctx.lineTo(-15 - wind, -8.4);
+  ctx.quadraticCurveTo(-9, -22, -6, -34.5 - bob);
+  ctx.closePath();
+  ctx.fill();
+  // folds
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = env.paper;
+  ctx.globalAlpha = 0.26 * env.fade;
+  ctx.lineWidth = 0.9;
+  for (const fx of [-9, -5.5, -2]) {
+    ctx.beginPath();
+    ctx.moveTo(fx * 0.5 - 2, -30 - bob);
+    ctx.quadraticCurveTo(fx - 3, -20, fx - 2 - wind * 0.4 + sway * 0.3, -9.4);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = env.fade;
+
+  // ---- belt, pouches and crysknife
+  ctx.strokeStyle = env.tube;
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(-5, -17.5 - bob);
+  ctx.lineTo(6.5, -17.5 - bob);
+  ctx.stroke();
+  ctx.fillStyle = env.paper;
+  ctx.globalAlpha = 0.5 * env.fade;
+  ctx.fillRect(-4.6, -17 - bob, 2.6, 3);
+  ctx.fillRect(-0.8, -17 - bob, 2.2, 2.6);
+  ctx.globalAlpha = env.fade;
+  // crysknife: a milky blade with a dark hilt
+  ctx.save();
+  ctx.translate(5.8, -17 - bob);
+  ctx.rotate(0.55);
+  ctx.fillStyle = env.paper;
+  ctx.beginPath();
+  ctx.moveTo(-0.9, 1);
+  ctx.lineTo(0.9, 1);
+  ctx.lineTo(0, 8.2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = env.tube;
+  ctx.fillRect(-1.3, -1.4, 2.6, 2.4);
+  ctx.restore();
+
+  // ---- hand on the staff
+  ctx.fillStyle = env.ink;
+  ctx.beginPath();
+  ctx.arc(10.2, -26.5 - bob, 1.7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ---- head: hood, face cloth, eyes, and the two nose tubes into the collar
+  ctx.save();
+  ctx.translate(0.5, -39.5 - bob);
+  ctx.rotate(-s.headTilt);
+  ctx.shadowColor = env.paper;
+  ctx.shadowBlur = 3;
+  ctx.fillStyle = env.ink;
+  // hood with a point at the back
+  ctx.beginPath();
+  ctx.arc(0, 0, 5.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-3, -4.2);
+  ctx.lineTo(-11, 1.2);
+  ctx.lineTo(-3.6, 4.6);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  // small nose
+  ctx.beginPath();
+  ctx.moveTo(5, -1.4);
+  ctx.lineTo(7.1, 0.5);
+  ctx.lineTo(5, 1.8);
+  ctx.closePath();
+  ctx.fill();
+  // the eye band: blue-within-blue, with a spark
+  ctx.fillStyle = env.paper;
+  ctx.globalAlpha = 0.9 * env.fade;
+  ctx.fillRect(1.1, -2.6, 4.7, 2.5);
+  ctx.globalAlpha = env.fade;
+  ctx.fillStyle = '#1f64c8';
+  ctx.fillRect(2.1, -2.2, 3.4, 1.7);
+  ctx.fillStyle = '#9cc8ff';
+  ctx.fillRect(4.4, -2.1, 0.8, 0.7);
+  // nose tubes: two thin pipes from the nostrils down into the suit collar
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(0.5, -39.5 - bob);
+  ctx.rotate(-s.headTilt);
+  ctx.strokeStyle = env.tube;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(5.3, 0.8);
+  ctx.bezierCurveTo(5.4, 4, 2.6, 5.6, 1.5, 8.6);
+  ctx.moveTo(4.8, 1.6);
+  ctx.bezierCurveTo(4.0, 4.6, 0.8, 5.8, -0.5, 8.8);
+  ctx.stroke();
+  ctx.restore();
+  // collar clips where the tubes enter
+  ctx.fillStyle = env.tube;
+  ctx.fillRect(1.6, -31.2 - bob, 1.6, 1.4);
+  ctx.fillRect(-1.2, -31 - bob, 1.6, 1.4);
+  ctx.restore();
+
+  // footprints in the sand while walking
+  if (walking && Math.random() < 0.08) {
+    ctx.save();
+    ctx.globalAlpha = 0.35 * env.fade;
+    ctx.fillStyle = env.ink;
+    ctx.beginPath();
+    ctx.ellipse(s.x - s.dir * 18, gy + 4, 2.6, 1, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 }
 
 /* ------------------------------------------------------------------ */
 
 export default function DoodleLayer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [mode, setMode] = useState<Mode>('ornithopter');
-  const [ready, setReady] = useState(false);
-  const modeRef = useRef<Mode>('ornithopter');
-  const [reduced, setReduced] = useState(false);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY) as Mode | null;
-    if (saved && OPTIONS.some((o) => o.value === saved)) {
-      setMode(saved);
-      modeRef.current = saved;
-    }
-    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    setReady(true);
-  }, []);
-
-  useEffect(() => {
-    modeRef.current = mode;
-    if (ready) localStorage.setItem(STORAGE_KEY, mode);
-  }, [mode, ready]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || reduced) return;
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -480,15 +472,14 @@ export default function DoodleLayer() {
     resize();
 
     const mouse = { x: W * 0.6, y: H * 0.5, moved: -99999 };
-    let lastScroll = window.scrollY;
-    let scrollDir = 0;
-    let scrollSpeed = 0;
-
-    const states = {
-      ornithopter: { x: W * 0.06, y: H * 0.2, dir: 1, tilt: 0 } as OrnState,
-      mouse: { x: W * 0.3, y: H - 40, dir: 1, hop: 0, wander: 0 } as MouseState,
-      fremen: { x: W * 0.04, dir: 1, phase: 0, look: 1 } as FremenState,
-      hawk: { a: 0, x: W * 0.7, y: H * 0.3, h: 0, bank: 0 } as HawkState,
+    const hawk: HawkState = { a: 0, x: W * 0.7, y: H * 0.3, h: 0, bank: 0 };
+    const fremen: FremenState = {
+      x: W * 0.04,
+      dir: 1,
+      phase: 0,
+      look: 1,
+      headTilt: 0,
+      cy: H * 0.9,
     };
 
     const onMove = (e: PointerEvent) => {
@@ -503,28 +494,16 @@ export default function DoodleLayer() {
     let last = performance.now();
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
-      const m = modeRef.current;
-      if (m === 'off' || document.hidden) {
-        if (canvas.dataset.on === '1') {
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.dataset.on = '0';
-        }
+      if (document.hidden) {
         last = now;
         return;
       }
-      canvas.dataset.on = '1';
       const dt = Math.min(48, now - last) / 16.67;
       last = now;
-
-      const y = window.scrollY;
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const d = y - lastScroll;
-      lastScroll = y;
-      scrollDir = lerp(scrollDir, clamp(d / 12, -1, 1), 0.12);
-      if (d === 0) scrollDir *= 0.96;
-      scrollSpeed = lerp(scrollSpeed, Math.abs(d), 0.15);
-
+      const max = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
       const dark = document.documentElement.classList.contains('dark');
       const env: Env = {
         ctx,
@@ -534,20 +513,25 @@ export default function DoodleLayer() {
         dt,
         ink: dark ? '#f1e4cc' : '#2a1608',
         paper: dark ? '#1a1024' : '#f3e2b8',
-        accent: dark ? '#ff9a3c' : '#8a2a06',
+        accent: dark ? '#ff9a3c' : '#a8420c',
+        tube: dark ? '#ff9a3c' : '#e0a030',
         mouse,
-        scrollP: clamp(y / max, 0, 1),
-        scrollDir,
-        scrollSpeed,
-        scrollY: y,
+        scrollP: clamp(window.scrollY / max, 0, 1),
+        fade: 1,
       };
+      const recent = now - mouse.moved < 8000;
+      const fadeFor = (x: number, y: number) =>
+        recent
+          ? clamp((Math.hypot(mouse.x - x, mouse.y - y) - 55) / 120, 0.2, 1)
+          : 1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      ctx.globalAlpha = 0.92;
-      if (m === 'ornithopter') drawOrnithopter(env, states.ornithopter);
-      else if (m === 'mouse') drawMouse(env, states.mouse);
-      else if (m === 'fremen') drawFremen(env, states.fremen);
-      else if (m === 'hawk') drawHawk(env, states.hawk);
+      env.fade = 0.94 * fadeFor(hawk.x, hawk.y);
+      ctx.globalAlpha = env.fade;
+      drawHawk(env, hawk);
+      env.fade = 0.94 * fadeFor(fremen.x, fremen.cy);
+      ctx.globalAlpha = env.fade;
+      drawFremen(env, fremen, hawk);
       ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(tick);
@@ -557,34 +541,13 @@ export default function DoodleLayer() {
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('resize', resize);
     };
-  }, [reduced]);
+  }, []);
 
   return (
-    <>
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[45] h-full w-full"
-      />
-      {ready && (
-        <label className="border-border bg-background/85 text-foreground fixed bottom-16 left-4 z-[60] flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs shadow-sm backdrop-blur-md">
-          <span className="font-narrow font-semibold tracking-widest uppercase">
-            Doodle
-          </span>
-          <select
-            value={mode}
-            onChange={(e) => setMode(e.target.value as Mode)}
-            className="bg-transparent text-xs font-medium outline-none"
-            aria-label="Choose a doodle (review option)"
-          >
-            {OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-    </>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[45] h-full w-full"
+    />
   );
 }
