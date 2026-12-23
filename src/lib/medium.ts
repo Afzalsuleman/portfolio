@@ -2,9 +2,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import savedPosts from '@/data/medium-posts.json';
+
 // Reads the public Medium RSS feed for the profile below. Server-side only.
 // The Next.js fetch cache refreshes it every hour, so new Medium posts appear
-// on /blog without any code change.
+// on /blog without any code change. If Medium cannot be reached, the last cached
+// feed is used, then the saved copy in src/data/medium-posts.json, so the cards
+// always show.
 
 export const MEDIUM_PROFILE_URL = 'https://medium.com/@afzalsulemani9939';
 const FEED_URL = 'https://medium.com/feed/@afzalsulemani9939';
@@ -79,9 +83,12 @@ const FEED_CACHE = path.join(tmpdir(), 'portfolio-medium-feed.json');
 
 async function readFeedCache(): Promise<MediumPost[]> {
   try {
-    return JSON.parse(await readFile(FEED_CACHE, 'utf8')) as MediumPost[];
+    const cached = JSON.parse(
+      await readFile(FEED_CACHE, 'utf8'),
+    ) as MediumPost[];
+    return cached.length > 0 ? cached : savedPosts;
   } catch {
-    return [];
+    return savedPosts;
   }
 }
 
