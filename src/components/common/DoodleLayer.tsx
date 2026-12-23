@@ -7,6 +7,9 @@ import React, { useEffect, useRef } from 'react';
  *  - a Fremen in a stillsuit who walks the dune crest as you scroll, and
  *  - a desert hawk that circles the sky, drawn toward the cursor.
  * When the Fremen stands still he turns to watch the hawk.
+ * The layer sits behind the content. Figures are bold in the hero, quieter
+ * further down, and drop to a faint silhouette wherever text is over them. On
+ * the home page the Fremen walks to `data-doodle-stop` in the closing scene.
  * Off for reduced motion.
  */
 
@@ -22,8 +25,24 @@ interface Env {
   tube: string;
   mouse: { x: number; y: number; moved: number };
   scrollP: number;
-  /** 0.2..1: figures dim when the cursor is close, so they never hide what is being read */
+  /** Current opacity of the figure being drawn */
   fade: number;
+  /** 0 at the top of the page, 1 once the first screen has scrolled away */
+  past: number;
+  /** Where the Fremen comes to rest, in viewport pixels, when it is on screen */
+  stop: { x: number; y: number } | null;
+}
+
+/** Opacity in the hero, further down the page, and underneath text. */
+const BOLD = 0.94;
+const QUIET = 0.4;
+const FAINT = 0.13;
+
+interface Box {
+  l: number;
+  t: number;
+  r: number;
+  b: number;
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -76,10 +95,15 @@ function drawHawk(env: Env, s: HawkState) {
   const { ctx, W, H, t, dt } = env;
   s.a += 0.0105 * dt;
   const near = t - env.mouse.moved < 6000;
-  const cx = lerp(W * 0.68, near ? env.mouse.x : W * 0.68, 0.4);
-  const cy = lerp(H * 0.28, near ? env.mouse.y : H * 0.28, 0.35);
-  const tx = cx + Math.cos(s.a) * W * 0.16;
-  const ty = cy + Math.sin(s.a * 1.25) * H * 0.11;
+  const small = W < 640;
+  // Circles the empty right-hand sky, then keeps to the margin past the hero.
+  const homeX = W * lerp(small ? 0.885 : 0.8, small ? 0.88 : 0.92, env.past);
+  const homeY = H * (small ? 0.225 : 0.3);
+  const pull = 0.25 * (1 - env.past);
+  const cx = lerp(homeX, near ? env.mouse.x : homeX, pull);
+  const cy = lerp(homeY, near ? env.mouse.y : homeY, pull);
+  const tx = cx + Math.cos(s.a) * W * lerp(small ? 0.03 : 0.1, 0.04, env.past);
+  const ty = cy + Math.sin(s.a * 1.25) * H * (small ? 0.02 : 0.11);
   const px = s.x;
   const py = s.y;
   s.x = lerp(s.x, tx, 0.05);
@@ -97,7 +121,7 @@ function drawHawk(env: Env, s: HawkState) {
   ctx.save();
   ctx.translate(s.x, s.y);
   ctx.rotate(s.h);
-  const sc = clamp(W / 1300, 0.8, 1.2) * 1.75;
+  const sc = clamp(W / 1300, small ? 0.5 : 0.8, 1.2) * 1.75;
   ctx.scale(sc, sc);
   ctx.shadowColor = env.paper;
   ctx.shadowBlur = 3;
@@ -253,7 +277,13 @@ interface FremenState {
 
 function drawFremen(env: Env, s: FremenState, hawk: HawkState) {
   const { ctx, W, H, t } = env;
-  const targetX = lerp(0.04, 0.93, env.scrollP) * W;
+  // k goes 0 -> 1 as the closing dune rises into view
+  const k = env.stop ? clamp((H - env.stop.y) / (H * 0.3), 0, 1) : 0;
+  const targetX = lerp(
+    lerp(0.04, 0.93, env.scrollP) * W,
+    env.stop ? env.stop.x : 0,
+    k,
+  );
   const prev = s.x;
   s.x = lerp(s.x, targetX, 0.06);
   const vx = s.x - prev;
@@ -264,8 +294,9 @@ function drawFremen(env: Env, s: FremenState, hawk: HawkState) {
   s.look = lerp(s.look, walking ? 0 : 1, 0.05);
 
   const dune = H * 0.28;
-  const gy = H - dune + (duneY((s.x / W) * 1440) / 400) * dune;
-  const sc = clamp(W / 1300, 0.85, 1.3) * 2.35;
+  const crest = H - dune + (duneY((s.x / W) * 1440) / 400) * dune;
+  const gy = lerp(crest, env.stop ? env.stop.y : 0, k);
+  const sc = clamp(W / 1300, W < 640 ? 0.6 : 0.85, 1.3) * 2.35;
   s.cy = gy - 22 * sc;
 
   // when standing still he turns to watch the hawk
@@ -482,6 +513,50 @@ export default function DoodleLayer() {
       cy: H * 0.9,
     };
 
+    // Text under a figure: collected about once a second, measured five times a
+    // second against the two figure boxes, off-screen text skipped early.
+    let texts: Text[] = [];
+    let stopEl: Element | null = null;
+    let lastCollect = -Infinity;
+    let lastTest = -Infinity;
+    const collect = () => {
+      texts = [];
+      stopEl = document.querySelector('[data-doodle-stop]');
+      const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT,
+      );
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        if (!node.data.trim()) continue;
+        if (node.parentElement?.closest('header, script, style, .sr-only'))
+          continue;
+        texts.push(node);
+      }
+    };
+    const range = document.createRange();
+    const covered = (boxes: Box[]) => {
+      const hit = boxes.map(() => false);
+      const top = Math.min(...boxes.map((b) => b.t));
+      const bottom = Math.max(...boxes.map((b) => b.b));
+      for (const node of texts) {
+        const parent = node.parentElement;
+        if (!parent) continue;
+        const p = parent.getBoundingClientRect();
+        if (p.bottom < top || p.top > bottom) continue;
+        range.selectNodeContents(node);
+        for (const r of range.getClientRects()) {
+          boxes.forEach((b, i) => {
+            if (r.right > b.l && r.left < b.r && r.bottom > b.t && r.top < b.b)
+              hit[i] = true;
+          });
+        }
+      }
+      return hit;
+    };
+    let over = [true, true];
+    const alpha = [0, 0];
+
     const onMove = (e: PointerEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
@@ -518,7 +593,36 @@ export default function DoodleLayer() {
         mouse,
         scrollP: clamp(window.scrollY / max, 0, 1),
         fade: 1,
+        past: clamp(window.scrollY / (window.innerHeight * 0.7), 0, 1),
+        stop: null,
       };
+      if (now - lastCollect > 1000) {
+        lastCollect = now;
+        collect();
+      }
+      if (stopEl) {
+        const r = stopEl.getBoundingClientRect();
+        if (r.top < H) env.stop = { x: r.left, y: r.top };
+      }
+      if (now - lastTest > 200) {
+        lastTest = now;
+        const hs = W < 640 ? 36 : clamp(W / 1300, 0.8, 1.2) * 78;
+        const fs = clamp(W / 1300, W < 640 ? 0.6 : 0.85, 1.3) * 2.35;
+        over = covered([
+          { l: hawk.x - hs, r: hawk.x + hs, t: hawk.y - hs, b: hawk.y + hs },
+          {
+            l: fremen.x - 18 * fs,
+            r: fremen.x + 18 * fs,
+            t: fremen.cy - 28 * fs,
+            b: fremen.cy + 24 * fs,
+          },
+        ]);
+      }
+      const settle = (i: number, open: number) => {
+        alpha[i] = lerp(alpha[i], over[i] ? FAINT : open, 1 - 0.88 ** dt);
+        return alpha[i];
+      };
+      const open = lerp(BOLD, QUIET, env.past);
       const recent = now - mouse.moved < 8000;
       const fadeFor = (x: number, y: number) =>
         recent
@@ -526,10 +630,11 @@ export default function DoodleLayer() {
           : 1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      env.fade = 0.94 * fadeFor(hawk.x, hawk.y);
+      env.fade = settle(0, open) * fadeFor(hawk.x, hawk.y);
       ctx.globalAlpha = env.fade;
       drawHawk(env, hawk);
-      env.fade = 0.94 * fadeFor(fremen.x, fremen.cy);
+      env.fade =
+        settle(1, env.stop ? BOLD : open) * fadeFor(fremen.x, fremen.cy);
       ctx.globalAlpha = env.fade;
       drawFremen(env, fremen, hawk);
       ctx.globalAlpha = 1;
@@ -547,7 +652,7 @@ export default function DoodleLayer() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[45] h-full w-full"
+      className="pointer-events-none fixed inset-0 -z-1 h-full w-full"
     />
   );
 }
