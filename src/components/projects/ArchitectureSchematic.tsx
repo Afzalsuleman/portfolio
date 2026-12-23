@@ -121,7 +121,7 @@ export function ArchitectureSchematic({ id }: { id: string }) {
         {/* Mobile: the same components as a list */}
         <ol className="border-border bg-border grid grid-cols-2 gap-px border-b md:hidden">
           {spec.nodes.map((node) => (
-            <li key={node.id}>
+            <li key={node.id} className="last:odd:col-span-2">
               <button
                 type="button"
                 onClick={() => setSelected(node.id)}

@@ -28,27 +28,33 @@ export function Diagram({ id }: { id: string }) {
 
   return (
     <figure className="sheet not-prose my-8 w-[min(56rem,calc(100vw-2rem))] p-4">
-      <div className="overflow-x-auto">
+      <div
+        className="focus-visible:outline-ring overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label="Diagram, scrolls sideways on small screens"
+      >
         <div className={wide ? 'mx-auto w-max min-w-full' : 'mx-auto'}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/diagrams/${id}-light.svg`}
             alt={caption}
             {...dims}
-            className={`mx-auto block dark:hidden ${wide ? 'max-w-none' : 'h-auto max-w-full'}`}
+            className={`mx-auto block dark:hidden ${wide ? 'max-w-none' : 'h-auto max-w-none min-w-[720px] md:max-w-full md:min-w-0'}`}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/diagrams/${id}-dark.svg`}
             alt={caption}
             {...dims}
-            className={`mx-auto hidden dark:block ${wide ? 'max-w-none' : 'h-auto max-w-full'}`}
+            className={`mx-auto hidden dark:block ${wide ? 'max-w-none' : 'h-auto max-w-none min-w-[720px] md:max-w-full md:min-w-0'}`}
           />
         </div>
       </div>
       <figcaption className="font-narrow text-muted-foreground mt-3 text-sm">
         {caption}
         {wide && <span> Scroll sideways to see the full diagram.</span>}
+        {!wide && <span className="md:hidden"> Swipe sideways to see it all.</span>}
       </figcaption>
     </figure>
   );

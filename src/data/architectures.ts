@@ -44,9 +44,9 @@ export const architectures: Record<string, ArchSpec> = {
     caption: 'Fig. 1 — Conceptual: how a request finds its firm’s database',
     hint: 'Select a component to see how it works',
     ariaLabel: 'Multi-tenant microservices architecture schematic',
-    viewBox: [1120, 400],
+    viewBox: [1120, 410],
     initial: 'interceptor',
-    group: { x: 440, y: 50, w: 210, h: 330, label: 'Four microservices' },
+    group: { x: 440, y: 50, w: 210, h: 348, label: 'Four microservices' },
     notes: [{ x: 270, y: 336, text: 'tenant exists? get its DB config' }],
     nodes: [
       {
