@@ -16,9 +16,9 @@ export const siteConfig = {
   name: heroConfig.name,
   title: `${heroConfig.name} — ${heroConfig.title}`,
   description:
-    'Afzal Sulemani is a backend engineer building production Java and Spring Boot systems: authentication, integrations, multi-tenant architecture, and event-driven services.',
+    'Afzal Sulemani is a product-oriented full-stack engineer building production Java and Spring Boot systems: authentication, integrations, multi-tenant architecture, and event-driven services.',
   url: process.env.NEXT_PUBLIC_URL || 'http://localhost:3004',
-  ogImage: '/meta/opengraph-image.png', // TODO: add /public/meta/opengraph-image.png
+  ogImage: '/meta/opengraph-image.png',
   author: {
     name: about.name,
     twitter: '', // TODO: add if you create an X profile
@@ -29,6 +29,7 @@ export const siteConfig = {
   keywords: [
     'Afzal Sulemani',
     'software engineer',
+    'full-stack engineer',
     'backend engineer',
     'distributed systems',
     'event-driven architecture',
@@ -45,7 +46,7 @@ export const pageMetadata: Record<string, PageMeta> = {
   // Home page
   '/': {
     title: `${heroConfig.name} - ${heroConfig.title}`,
-    description: `${about.description.split('\n\n')[0]} Explore my projects, experience, and technical expertise.`,
+    description: siteConfig.description,
     keywords: [
       'portfolio',
       'developer',
