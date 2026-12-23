@@ -126,7 +126,7 @@ export function ArchitectureSchematic({ id }: { id: string }) {
                 type="button"
                 onClick={() => setSelected(node.id)}
                 aria-pressed={selected === node.id}
-                className={`flex w-full items-center px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                className={`flex h-full w-full items-center px-4 py-3 text-left text-sm font-semibold transition-colors ${
                   selected === node.id
                     ? 'bg-ink text-background'
                     : 'bg-sheet text-foreground hover:bg-muted'
