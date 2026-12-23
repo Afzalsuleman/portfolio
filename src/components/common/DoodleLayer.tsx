@@ -97,12 +97,12 @@ function drawHawk(env: Env, s: HawkState) {
   const near = t - env.mouse.moved < 6000;
   const small = W < 640;
   // Circles the empty right-hand sky, then keeps to the margin past the hero.
-  const homeX = W * lerp(small ? 0.885 : 0.8, small ? 0.88 : 0.92, env.past);
+  const homeX = W * lerp(small ? 0.885 : 0.83, small ? 0.88 : 0.92, env.past);
   const homeY = H * (small ? 0.225 : 0.3);
   const pull = 0.25 * (1 - env.past);
   const cx = lerp(homeX, near ? env.mouse.x : homeX, pull);
   const cy = lerp(homeY, near ? env.mouse.y : homeY, pull);
-  const tx = cx + Math.cos(s.a) * W * lerp(small ? 0.03 : 0.1, 0.04, env.past);
+  const tx = cx + Math.cos(s.a) * W * lerp(small ? 0.03 : 0.07, 0.04, env.past);
   const ty = cy + Math.sin(s.a * 1.25) * H * (small ? 0.02 : 0.11);
   const px = s.x;
   const py = s.y;

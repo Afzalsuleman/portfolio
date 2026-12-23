@@ -4,7 +4,13 @@ import React from 'react';
 import Chapter from '../common/Chapter';
 
 export default function About() {
-  const [lead, ...more] = about.description.split('\n\n');
+  const [intro, ...paragraphs] = about.description.split('\n\n');
+  // Same text, but only the first sentence is set large.
+  const end = intro.indexOf('. ') + 1;
+  const lead = end > 0 ? intro.slice(0, end) : intro;
+  const more = [end > 0 ? intro.slice(end).trim() : '', ...paragraphs].filter(
+    Boolean,
+  );
 
   return (
     <Chapter id="about" num="VI" label="About" title="A little about me">
