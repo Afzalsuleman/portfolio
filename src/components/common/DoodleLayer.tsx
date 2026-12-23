@@ -529,7 +529,7 @@ export default function DoodleLayer() {
       while (walker.nextNode()) {
         const node = walker.currentNode as Text;
         if (!node.data.trim()) continue;
-        if (node.parentElement?.closest('header, script, style, .sr-only'))
+        if (node.parentElement?.closest('header > nav, script, style, .sr-only'))
           continue;
         texts.push(node);
       }

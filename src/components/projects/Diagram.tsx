@@ -40,14 +40,14 @@ export function Diagram({ id }: { id: string }) {
             src={`/diagrams/${id}-light.svg`}
             alt={caption}
             {...dims}
-            className={`mx-auto block dark:hidden ${wide ? 'max-w-none' : 'h-auto max-w-none min-w-[720px] md:max-w-full md:min-w-0'}`}
+            className={`mx-auto block dark:hidden ${wide ? 'max-w-none' : 'h-auto w-[720px] max-w-none md:w-auto md:max-w-full'}`}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`/diagrams/${id}-dark.svg`}
             alt={caption}
             {...dims}
-            className={`mx-auto hidden dark:block ${wide ? 'max-w-none' : 'h-auto max-w-none min-w-[720px] md:max-w-full md:min-w-0'}`}
+            className={`mx-auto hidden dark:block ${wide ? 'max-w-none' : 'h-auto w-[720px] max-w-none md:w-auto md:max-w-full'}`}
           />
         </div>
       </div>
