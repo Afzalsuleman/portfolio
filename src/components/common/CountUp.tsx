@@ -2,7 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-/** Counts the first number in `value` up from zero when it scrolls into view. */
+// Where the count starts, as a share of the target: never a misleading zero.
+const START = 0.6;
+
+/** Shows `value`, and replays the last stretch of the count when it scrolls into view. */
 export default function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const match = value.match(/\d+(\.\d+)?/);
@@ -18,7 +21,6 @@ export default function CountUp({ value }: { value: string }) {
     const suffix = value.slice((match.index ?? 0) + match[0].length);
     const render = (n: number) =>
       setShown(`${prefix}${n.toFixed(decimals)}${suffix}`);
-    render(0);
 
     let raf = 0;
     const observer = new IntersectionObserver(
@@ -28,7 +30,7 @@ export default function CountUp({ value }: { value: string }) {
         const t0 = performance.now();
         const run = (now: number) => {
           const k = Math.min(1, (now - t0) / 1400);
-          render(target * (1 - Math.pow(1 - k, 3)));
+          render(target * (START + (1 - START) * (1 - Math.pow(1 - k, 3))));
           if (k < 1) raf = requestAnimationFrame(run);
           else setShown(value);
         };

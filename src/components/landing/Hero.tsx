@@ -14,7 +14,7 @@ export default function Hero() {
   const last = rest.join(' ');
 
   return (
-    <section aria-label="Introduction">
+    <section aria-label="Introduction" className="overflow-x-clip">
       <Container className="max-w-6xl pt-14 md:pt-24">
         <p className="font-narrow text-brand flex items-center gap-3 text-sm font-semibold tracking-widest uppercase">
           <span className="bg-brand h-px w-10" />

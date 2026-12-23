@@ -5,8 +5,8 @@ import Chapter from '../common/Chapter';
 
 // Bento spans on a 6-column grid; cycles if more pillars are added.
 const spans = [
-  'md:col-span-4',
-  'md:col-span-2',
+  'md:col-span-3',
+  'md:col-span-3',
   'md:col-span-2',
   'md:col-span-4',
   'md:col-span-3',

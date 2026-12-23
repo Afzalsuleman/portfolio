@@ -22,7 +22,7 @@ export default function Chapter({
   children,
 }: ChapterProps) {
   return (
-    <Container className="mt-28 max-w-6xl md:mt-40">
+    <Container className="mt-20 max-w-6xl md:mt-28">
       <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24">
         <Reveal>
         <div className="flex items-center gap-4">

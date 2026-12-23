@@ -10,13 +10,16 @@ export interface RailItem {
 
 /** Fixed chapter index on wide screens; highlights the chapter in view. */
 export default function ChapterRail({ items }: { items: RailItem[] }) {
-  const [active, setActive] = useState(items[0]?.id);
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) setActive(e.target.id);
+          // Scrolled back above the first chapter: nothing is active in the hero.
+          else if (e.target.id === items[0]?.id && e.boundingClientRect.top > 0)
+            setActive(null);
         });
       },
       { rootMargin: '-35% 0px -60% 0px' },
@@ -40,6 +43,7 @@ export default function ChapterRail({ items }: { items: RailItem[] }) {
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                aria-label={item.label}
                 aria-current={on ? 'true' : undefined}
                 className="group flex items-center gap-2"
               >
@@ -56,7 +60,7 @@ export default function ChapterRail({ items }: { items: RailItem[] }) {
                   }`}
                 />
                 <span
-                  className={`font-narrow text-xs tracking-widest uppercase transition-opacity ${
+                  className={`font-narrow hidden text-xs tracking-widest uppercase transition-opacity min-[1560px]:inline ${
                     on
                       ? 'text-brand opacity-100'
                       : 'text-muted-foreground opacity-0 group-hover:opacity-100'
