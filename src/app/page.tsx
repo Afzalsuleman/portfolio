@@ -1,4 +1,5 @@
 import ChapterRail from '@/components/common/ChapterRail';
+import Contact from '@/components/landing/Contact';
 import About from '@/components/landing/About';
 import Experience from '@/components/landing/Experience';
 import Expertise from '@/components/landing/Expertise';
@@ -15,11 +16,12 @@ const chapters = [
   { id: 'experience', num: 'IV', label: 'Experience' },
   { id: 'notes', num: 'V', label: 'Notes' },
   { id: 'about', num: 'VI', label: 'About' },
+  { id: 'contact', num: 'VII', label: 'Contact' },
 ];
 
 export default function Page() {
   return (
-    <main className="min-h-screen pb-24">
+    <main className="min-h-screen">
       <ChapterRail items={chapters} />
       <Hero />
       <Featured />
@@ -28,6 +30,7 @@ export default function Page() {
       <Experience />
       <Philosophy />
       <About />
+      <Contact />
     </main>
   );
 }

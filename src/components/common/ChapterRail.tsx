@@ -17,10 +17,11 @@ export default function ChapterRail({ items }: { items: RailItem[] }) {
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) setActive(e.target.id);
-          // Scrolled back above the first chapter: nothing is active in the hero.
-          else if (e.target.id === items[0]?.id && e.boundingClientRect.top > 0)
-            setActive(null);
         });
+        // Back above the first chapter: nothing is active in the hero.
+        const first = document.getElementById(items[0]?.id);
+        if (first && first.getBoundingClientRect().top > window.innerHeight * 0.4)
+          setActive(null);
       },
       { rootMargin: '-35% 0px -60% 0px' },
     );

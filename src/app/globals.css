@@ -574,3 +574,44 @@ a.tech-chip:hover {
 main :where(p, li, dd, dt, h1, h2, h3) {
   text-shadow: 0 0 14px color-mix(in srgb, var(--background) 85%, transparent);
 }
+
+/* ---- Closing contact scene: its own dune, faded into the page below ---- */
+.closing-dune {
+  position: relative;
+  height: clamp(150px, 20vw, 240px);
+  margin-top: 4rem;
+  --dune-back: #e8cb94;
+  --dune-front: #dfba7d;
+  --dune-line: rgb(255 241 207 / 0.7);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.dark .closing-dune {
+  --dune-back: #2b1a2c;
+  --dune-front: #1d1222;
+  --dune-line: rgb(255 154 60 / 0.28);
+}
+.closing-dune svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.closing-dune path {
+  stroke: var(--dune-line);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.closing-dune-back {
+  fill: var(--dune-back);
+}
+.closing-dune-front {
+  fill: var(--dune-front);
+}
+/* On the crest of the back dune, where the Fremen comes to rest */
+.closing-dune-stop {
+  position: absolute;
+  left: 78%;
+  top: 23%;
+  width: 0;
+  height: 0;
+}

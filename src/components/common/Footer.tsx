@@ -1,4 +1,5 @@
 import { socialLinks } from '@/config/Hero';
+import { Link } from 'next-view-transitions';
 import React from 'react';
 
 import Container from './Container';
@@ -13,7 +14,7 @@ export default function Footer() {
         </div>
         <div className="border-border border-b px-5 py-4 sm:border-r sm:border-b-0">
           <p className="font-narrow text-muted-foreground text-xs">Contact</p>
-          <ul className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1">
+          <ul className="flex flex-wrap gap-x-4">
             {socialLinks.map((link) => (
               <li key={link.name}>
                 <a
@@ -21,12 +22,17 @@ export default function Footer() {
                   {...(link.href.startsWith('mailto:')
                     ? {}
                     : { target: '_blank', rel: 'noopener noreferrer' })}
-                  className="link-ink font-medium"
+                  className="link-ink inline-block py-1 font-medium"
                 >
                   {link.name === 'X' ? 'X (Twitter)' : link.name}
                 </a>
               </li>
             ))}
+            <li className="sm:hidden">
+              <Link href="/blog" className="link-ink inline-block py-1 font-medium">
+                Writing
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="px-5 py-4">

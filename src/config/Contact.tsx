@@ -1,3 +1,19 @@
+// Shared by the contact page and the closing scene on the home page.
+export const contactLinks = {
+  email: 'afzalsulemani9939@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/afzalsulemani/',
+};
+
+export const availability = {
+  status: 'Open to opportunities',
+  detail: 'Backend / Full-stack · Remote · Full-time or contract',
+};
+
+export const closingScene = {
+  title: 'Walk without rhythm. Write without hesitation.',
+  text: 'Send a message about roles, backend and distributed-systems work, or an interesting problem.',
+};
+
 export const contactConfig = {
   title: 'Contact',
   description:

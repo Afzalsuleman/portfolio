@@ -12,7 +12,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 px-3 pt-3">
-      <nav className="border-border bg-background/75 mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border px-4 py-2 shadow-sm backdrop-blur-md sm:px-5">
+      <nav className="border-border bg-background/75 mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border px-3 py-2 shadow-sm backdrop-blur-md sm:px-5">
         <Link
           href="/"
           className="inline-flex shrink-0 items-center text-[1.05rem] font-semibold tracking-tight whitespace-nowrap sm:[font-stretch:125%]"
@@ -26,17 +26,20 @@ export default function Navbar() {
             / {navbarConfig.subtitle}
           </span>
         </Link>
-        <div className="flex items-center gap-2 sm:gap-6">
-          <ul className="flex items-center gap-2.5 text-sm sm:gap-5">
+        <div className="flex items-center gap-1 min-[380px]:gap-2 sm:gap-6">
+          <ul className="flex items-center gap-2 text-sm max-[359px]:text-xs min-[380px]:gap-3 sm:gap-5">
             {navbarConfig.navItems.map((item) => {
               const active =
                 pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
-                <li key={item.label}>
+                <li
+                  key={item.label}
+                  className={item.hideOnMobile ? 'hidden sm:block' : undefined}
+                >
                   <Link
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`font-narrow font-semibold transition-colors ${
+                    className={`font-narrow inline-block py-2 font-semibold transition-colors ${
                       active
                         ? 'text-foreground underline decoration-2 underline-offset-[6px]'
                         : 'text-muted-foreground hover:text-foreground'

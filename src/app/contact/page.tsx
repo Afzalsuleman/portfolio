@@ -1,6 +1,7 @@
 import Container from '@/components/common/Container';
 import PageHeader from '@/components/common/PageHeader';
 import ContactForm from '@/components/contact/ContactForm';
+import { availability, contactLinks } from '@/config/Contact';
 import { generateMetadata as getMetadata } from '@/config/Meta';
 import { Github, Linkedin, Mail, MapPin, MessageSquare } from 'lucide-react';
 import { Metadata } from 'next';
@@ -13,14 +14,14 @@ const channels = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'afzalsulemani9939@gmail.com',
-    href: 'mailto:afzalsulemani9939@gmail.com',
+    value: contactLinks.email,
+    href: `mailto:${contactLinks.email}`,
   },
   {
     icon: Linkedin,
     label: 'LinkedIn',
     value: 'linkedin.com/in/afzalsulemani',
-    href: 'https://www.linkedin.com/in/afzalsulemani//',
+    href: contactLinks.linkedin,
   },
   {
     icon: Github,
@@ -96,10 +97,10 @@ export default function ContactPage() {
               </p>
               <p className="mt-2 flex items-center gap-2 text-sm font-medium">
                 <span className="size-2 animate-pulse rounded-full bg-green-500" />
-                Open to opportunities
+                {availability.status}
               </p>
               <p className="text-muted-foreground mt-1 text-xs">
-                Backend / Full-stack · Remote · Full-time or contract
+                {availability.detail}
               </p>
             </div>
           </div>
