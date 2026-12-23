@@ -16,8 +16,8 @@ export default function Hero() {
   return (
     <section aria-label="Introduction" className="overflow-x-clip">
       <Container className="max-w-6xl pt-14 md:pt-24">
-        <p className="font-narrow text-brand flex items-center gap-3 text-sm font-semibold tracking-widest uppercase">
-          <span className="bg-brand h-px w-10" />
+        <p className="font-narrow text-brand flex items-center gap-3 text-xs font-semibold tracking-wider whitespace-nowrap uppercase sm:text-sm sm:tracking-widest">
+          <span className="bg-brand h-px w-6 sm:w-10" />
           {kicker}
         </p>
         <h1 className="font-wide mt-5 text-[clamp(3.2rem,11.5vw,8rem)] leading-[0.92] font-semibold tracking-[-0.035em]">
@@ -53,7 +53,7 @@ export default function Hero() {
       </Container>
 
       {/* Outcomes ribbon */}
-      <Container className="mt-16 max-w-6xl md:mt-24" aria-label="Outcomes">
+      <Container className="mt-28 max-w-6xl md:mt-24" aria-label="Outcomes">
         <div className="flex items-baseline justify-between gap-6">
           <p className="font-narrow text-brand text-xs font-semibold tracking-widest uppercase">
             {outcomesConfig.kicker}

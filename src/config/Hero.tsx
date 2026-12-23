@@ -10,13 +10,13 @@ export const heroConfig = {
   avatar: '/assets/logo.svg',
 
   // Kicker + role line shown above/below the name
-  kicker: 'Engineer / Builder / Problem Solver',
+  kicker: 'Java · Spring Boot · AI tooling · Bangalore',
   role: 'Product-oriented full-stack engineer',
 
   // Headline + subheadline
-  headline: 'I build and operate systems end to end.',
+  headline: 'I build the backend that has to work in every market.',
   subheadline:
-    'I build and operate end-to-end systems where product workflows, backend architecture, asynchronous processing, external integrations, data, code and cloud infrastructure meet.',
+    'Consultant Developer at Thoughtworks. I designed, built and rolled out an authentication gateway through a six-market migration. Mostly Java and Spring Boot, plus AI tools for the engineers on call.',
 
   // Skills (names used by the AI assistant prompt + hero stack line)
   skills: [
@@ -44,7 +44,7 @@ export const heroConfig = {
 // Right-hand panel in the hero: real outcomes and impact (all figures from the resume)
 export const outcomesConfig = {
   kicker: 'Outcomes',
-  title: 'Complex workflows, made reliable.',
+  title: 'What changed after I shipped.',
   blocks: [
     {
       title: 'End-to-end ownership',
