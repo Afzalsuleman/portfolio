@@ -5,17 +5,22 @@ import { Link } from 'next-view-transitions';
 export default function NotFound() {
   return (
     <Container className="flex min-h-[60vh] flex-col items-center justify-center gap-6 py-24 text-center">
-      <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">
-        404
+      <p className="font-narrow text-brand text-sm font-semibold tracking-widest uppercase">
+        404 / Page not found
       </p>
-      <h1 className="text-3xl font-semibold sm:text-4xl">Page not found</h1>
+      <h1 className="font-wide text-4xl font-semibold tracking-tight sm:text-6xl">No water here.</h1>
       <p className="text-muted-foreground max-w-md">
-        The page you&apos;re looking for doesn&apos;t exist or may have been
-        moved.
+        This page doesn&apos;t exist, or the sand has moved it. The trail
+        goes back to the work.
       </p>
-      <Button asChild size="lg">
-        <Link href="/">Back to home</Link>
-      </Button>
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button asChild size="lg">
+          <Link href="/projects">See the work</Link>
+        </Button>
+        <Button asChild size="lg" variant="outline">
+          <Link href="/">Back to home</Link>
+        </Button>
+      </div>
     </Container>
   );
 }

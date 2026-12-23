@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         {/* Header */}
         <PageHeader
           title="Work"
-          description="Systems I've designed and built: event-driven logistics platforms and multi-tenant SaaS backends. Client work is described at a high level to respect confidentiality."
+          description="Five systems: what was broken, what I decided, and what changed. Client names are left out on purpose."
         />
 
         <section className="space-y-6">

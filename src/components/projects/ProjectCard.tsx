@@ -59,9 +59,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
         {stages && stages.length > 0 && (
           <div>
             <p className="font-narrow text-muted-foreground text-xs">
-              Where in the cycle
+              How it flows
             </p>
-            <p className="mt-0.5 font-semibold">{stages.join(', ')}</p>
+            <p className="mt-0.5 font-semibold">{stages.join(' → ')}</p>
           </div>
         )}
         <div>

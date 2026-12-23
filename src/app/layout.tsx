@@ -26,7 +26,7 @@ const personJsonLd = {
   '@type': 'Person',
   name: siteConfig.author.name,
   url: siteConfig.url,
-  jobTitle: 'Backend Engineer',
+  jobTitle: 'Full-Stack Engineer',
   sameAs: [
     `https://github.com/${siteConfig.author.github}`,
     `https://linkedin.com/in/${siteConfig.author.linkedin}`,
