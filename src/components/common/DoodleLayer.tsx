@@ -544,6 +544,12 @@ export default function DoodleLayer() {
         if (!parent) continue;
         const p = parent.getBoundingClientRect();
         if (p.bottom < top || p.top > bottom) continue;
+        // e.g. the closed chat panel, which is in the page but hidden
+        const shown = parent.checkVisibility?.({
+          opacityProperty: true,
+          visibilityProperty: true,
+        });
+        if (shown === false) continue;
         range.selectNodeContents(node);
         for (const r of range.getClientRects()) {
           boxes.forEach((b, i) => {
