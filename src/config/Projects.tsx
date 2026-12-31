@@ -77,6 +77,7 @@ export const projects: Project[] = [
     projectDetailsPageSlug: '/projects/z-notch',
     details: true,
     isWorking: true,
+    hideOnHome: true,
   },
   {
     title: 'Master Data Migration',

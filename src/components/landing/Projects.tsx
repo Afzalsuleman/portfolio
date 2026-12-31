@@ -7,7 +7,7 @@ import Chapter from '../common/Chapter';
 export default function Projects() {
   const featured = projects
     .filter((p) => p.details && !p.earlier && !p.hideOnHome)
-    .slice(0, 4);
+    .slice(0, 3);
 
   return (
     <Chapter
