@@ -1,0 +1,81 @@
+---
+title: 'Z Notch: a Mac Notch That Does Something'
+category: 'Free macOS app for developers'
+description: 'A native Mac app that turns the notch into 14 everyday tools, and taps you on the shoulder when Claude Code or Copilot is waiting for your answer. Free, with the full source on GitHub.'
+problem: 'Coding agents stop and wait for permission in a terminal you are not looking at, and small tools like timers, the clipboard and the calendar each cost you a switch to another window.'
+technologies: ['Swift', 'SwiftUI', 'AppKit', 'Metal', 'EventKit', 'Swift Package Manager']
+github: 'https://github.com/Afzalsuleman/z-notch'
+live: 'https://z-notch.vercel.app'
+image: '/projects/z-notch/share.jpg'
+timeline: 'December 2026, ongoing'
+role: 'Product, design direction and testing'
+team: 'Solo, built with Claude Code'
+featured: true
+challenges:
+  - 'Noticing that an agent is waiting without changing its settings'
+  - 'Opening from the notch without taking the keyboard away from the app in use'
+  - 'Staying quiet in the background: moving scenes have to stop when nobody looks'
+  - 'Getting a free app without a paid certificate to run on other people’s Macs'
+learnings:
+  - 'An alert is only useful if it knows when to stay silent'
+  - 'Test the install on someone else’s machine, not only your own'
+  - 'Reading a status file is simpler than asking every user to set up a hook'
+  - 'Small tools earn their place by saving a window switch'
+isPublished: true
+---
+
+## Context
+
+The notch is always in view and does nothing. I wanted it to hold the things that need a glance and not a window: the next meeting, a running timer, the last thing I copied. It also suits coding agents, which are quick until they need a yes or no and then wait quietly in a tab I am not looking at.
+
+<Clip src="/projects/z-notch/agent" caption="Claude Code asks for permission, and the notch says so. One click goes to the right terminal tab. Recorded with sample data." />
+
+## Problem
+
+- **Agents wait unseen.** A permission question in a background tab can cost more time than the work itself.
+- **Small tasks need big switches.** Checking the next meeting, starting a timer or finding something copied earlier each means leaving the editor.
+- **Plan limits are hidden.** What is left of an AI plan sits behind a command or a web page.
+
+## Architecture
+
+The whole design on one page. Select any component for what it does.
+
+<Architecture id="znotch" />
+
+## What is inside
+
+Fourteen tools share one panel: home, to-dos, timers, calendar, weather, Mac stats, screen time, clipboard, files, notes, emoji, a message ticker, focus sounds and AI usage. Meetings announce themselves 5 and 2 minutes before they start, with a Join button for video calls.
+
+<Clip src="/projects/z-notch/home" caption="The home screen: music, the next meeting, today’s tasks and what is left of the Claude and Copilot plans. Recorded with sample data." />
+
+## Key decisions
+
+- **Read, never configure.** Both tools already keep status files on the Mac. Z Notch reads those and changes nothing in their settings. They are not a documented interface, so an update could break the alerts; the README says so.
+- **Know when to stay silent.** Requests that are approved automatically are skipped, and if the terminal is already in front, the alert waits five seconds first.
+- **No accounts, no tracking, no dependencies.** Data stays in files on the Mac. The app goes online for the weather forecast and city names, and asks the signed-in command-line tools for plan limits without reading their credentials.
+- **Logic apart from the interface.** A core module without any UI holds the rules and is unit tested; a separate self-test drives the real window.
+- **Build it on your own Mac.** Without a paid Apple certificate, macOS blocks a downloaded app. Cloning the repo and running one script avoids that, and developers get the source at the same time.
+
+## Try it
+
+You need macOS 14 or later. Skip the first line if you already have Apple’s Command Line Tools.
+
+```bash
+xcode-select --install
+git clone https://github.com/Afzalsuleman/z-notch.git
+cd z-notch && scripts/install.sh
+```
+
+The [product site](https://z-notch.vercel.app) shows every tool in a short video.
+
+## Results
+
+- 14 tools, meeting alerts and agent alerts in one native app.
+- One command builds and installs it from source, for Apple silicon and Intel.
+- The full source is public, with no third-party packages to audit.
+
+## Takeaways
+
+- **Alerts need manners.** Deciding when not to speak mattered as much as the alert itself.
+- **Installing is part of the product.** The first download failed on a friend’s Mac, and that changed how the app is shared.
+- **Idle cost matters.** An app that is always there must do almost nothing until you look at it.

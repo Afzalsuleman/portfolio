@@ -61,6 +61,24 @@ export const projects: Project[] = [
     isWorking: true,
   },
   {
+    title: 'Z Notch',
+    category: 'Free macOS app for developers',
+    stages: ['Agent status files', 'Alert rules', 'Notch panel'],
+    description:
+      'A native Mac app that turns the notch into 14 everyday tools, and tells you when Claude Code or Copilot is waiting for your answer. Anyone can read the source, build it and use it.',
+    problem:
+      'Coding agents wait for permission in a terminal nobody is looking at, and every small tool costs a switch to another window.',
+    metric: 'Free, 14 tools, full source on GitHub',
+    technologies: ['Swift', 'SwiftUI', 'AppKit', 'Metal'],
+    github: 'https://github.com/Afzalsuleman/z-notch',
+    live: 'https://z-notch.vercel.app',
+    link: '',
+    image: '/projects/z-notch/share.jpg',
+    projectDetailsPageSlug: '/projects/z-notch',
+    details: true,
+    isWorking: true,
+  },
+  {
     title: 'Master Data Migration',
     category: 'Production data engineering',
     stages: ['Consolidate schema', 'Cron migration', 'Master data service'],

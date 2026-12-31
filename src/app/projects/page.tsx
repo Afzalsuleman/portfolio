@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         {/* Header */}
         <PageHeader
           title="Work"
-          description="Five systems: what was broken, what I decided, and what changed. Client names are left out on purpose."
+          description="Six systems: what was broken, what I decided, and what changed. Client names are left out on purpose."
         />
 
         <section className="space-y-6">

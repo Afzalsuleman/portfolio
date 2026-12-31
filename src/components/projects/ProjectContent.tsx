@@ -140,7 +140,7 @@ export function ProjectContent({ frontmatter, content }: ProjectContentProps) {
       </div>
 
       {/* Content */}
-      <div className="prose prose-neutral dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:[font-stretch:112%] prose-a:text-brand prose-pre:rounded-none prose-pre:border prose-pre:border-border prose-blockquote:border-construct max-w-[68ch]">
+      <div className="prose prose-neutral dark:prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-headings:[font-stretch:112%] prose-a:text-brand prose-pre:rounded-none [&_pre_code]:p-0! prose-pre:border prose-pre:border-border prose-blockquote:border-construct max-w-[68ch]">
         <MDXRemote
           source={content}
           components={ProjectComponents}

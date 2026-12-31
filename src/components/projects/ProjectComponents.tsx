@@ -14,6 +14,7 @@ import React from 'react';
 
 import { CodeCopyButton } from '../blog/CodeCopyButton';
 import { ArchitectureSchematic } from './ArchitectureSchematic';
+import { Clip } from './Clip';
 import { Diagram } from './Diagram';
 
 // Technology mapping for dynamic components
@@ -169,6 +170,7 @@ const Learnings = ({ learnings }: { learnings: string[] }) => {
 export const ProjectComponents = {
   Diagram,
   Architecture: ArchitectureSchematic,
+  Clip,
   // Inherit blog components for basic markdown
   img: ({
     src,

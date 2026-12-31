@@ -34,7 +34,8 @@ so this file is for everything those do not cover: personal facts, availability,
 
 ## Common questions
 - Q: Can I see the source code of your projects?
-  A: Most projects are client work, so the site shows case studies and architecture schematics instead of code.
+  A: Z Notch, my free Mac app, has its full source at https://github.com/Afzalsuleman/z-notch (site: https://z-notch.vercel.app).
+     Most other projects are client work, so the site shows case studies and architecture schematics instead of code.
 - Q: Are you available for work?
   A: <FILL IN>. Best is to send a note through the contact form.
 - Q: What is your tech stack?
